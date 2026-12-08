@@ -1,0 +1,302 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getExamConfig, getQuestionCountOptions, getAvailableQuestionCount } from '@data/mock-exams';
+
+export async function getStaticPaths() {
+  return ['norcet', 'rrb', 'esic'].map((examId) => ({
+    params: { exam: examId },
+    props: { exam: examId },
+  }));
+}
+
+const exam = Astro.props.exam ?? Astro.params.exam;
+const examConfig = getExamConfig(exam as string);
+
+if (!examConfig) {
+  return new Response(null, { status: 404 });
+}
+
+const questionOptions = getQuestionCountOptions(getAvailableQuestionCount(exam));
+---
+
+<BaseLayout title={`Mock Test - ${examConfig.name} | Nursing Exam Prep`} description={`Configure and start ${examConfig.fullName} mock test with previous year questions.`}>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Mock Exams', href: '/mock-exams/' },
+        { label: examConfig.name },
+        { label: 'Configure Test' },
+      ]}
+    />
+
+    <header class="page-head">
+      <span class="eyebrow">Mock Test Setup · {examConfig.name}</span>
+      <h1>Configure Your Test</h1>
+      <p class="lede">{examConfig.fullName}</p>
+    </header>
+
+    <section class="config-section">
+      <div class="config-card">
+        <h2>Test Settings</h2>
+
+        <div class="config-field">
+          <label class="field-label">Number of Questions</label>
+          <p class="field-help">Choose how many questions you want to attempt.</p>
+          <div class="option-grid">
+            {questionOptions.map((n) => (
+              <label class="option-card">
+                <input type="radio" name="questionCount" value={String(n)} checked={n === 10} />
+                <span class="option-text">{n} Questions</span>
+                {n === 10 && <span class="option-badge">Default</span>}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div class="config-field">
+          <label class="field-label">Time Per Question</label>
+          <p class="field-help">Choose how much time (in minutes) is allowed for each question.</p>
+          <div class="option-grid">
+            <label class="option-card">
+              <input type="radio" name="minutesPerQuestion" value="1" checked />
+              <span class="option-text">1 minute per question</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="minutesPerQuestion" value="2" />
+              <span class="option-text">2 minutes per question</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="minutesPerQuestion" value="3" />
+              <span class="option-text">3 minutes per question</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="timerMode" value="none" />
+              <span class="option-text">No Timer (Practice)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-actions" style="margin-top:24px; display:flex; gap:12px">
+          <a href="/mock-exams/" class="btn btn-ghost">← Back to Exams</a>
+          <button class="btn btn-brand" id="startBtn" 
+            data-exam-id={exam}
+            data-default-questions={String(examConfig.defaultQuestions)}
+            data-default-mpq="1">
+            Start Mock Test
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const btn = document.getElementById('startBtn');
+      const qCount = document.querySelector('input[name="questionCount"]:checked')?.value || btn.dataset.defaultQuestions;
+      const mpq = document.querySelector('input[name="minutesPerQuestion"]:checked')?.value || btn.dataset.defaultMpq;
+      const timerMode = document.querySelector('input[name="timerMode"]:checked')?.value || '';
+      const shuffle = true; // Always shuffle so first question isn't always the same
+
+      const params = new URLSearchParams({
+        q: qCount,
+        mpq: mpq,
+        t: timerMode === 'none' ? 'none' : 'timed',
+        s: '1',
+      });
+
+      window.location.href = `/mock-exams/${btn.dataset.examId}/take?${params.toString()}`;
+    });
+  </script>
+
+  <style>
+    .config-section {
+      margin-top: 24px;
+    }
+
+    .config-card {
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .config-card h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    .config-field {
+      margin-bottom: 26px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .field-help {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-card:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .option-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--brand);
+    }
+
+    .option-text {
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .option-badge {
+      font-size: 0.7rem;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .toggle-slider {
+      width: 44px;
+      height: 24px;
+      background: var(--border);
+      border-radius: 24px;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      display: none;
+    }
+
+    .toggle-label input[type="checkbox"]:checked + .toggle-slider {
+      background: var(--brand);
+    }
+
+    .toggle-slider::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .toggle-label input[type="checkbox"]:checked + .toggle-slider::after {
+      transform: translateX(20px);
+    }
+
+    .custom-time {
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+    }
+
+    .config-actions {
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-brand {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-brand:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-ghost {
+      background: var(--bg-sink);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .config-card {
+        padding: 20px;
+      }
+
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
+import PreviousQuestions from '@components/PreviousQuestions.astro';
 import { getCollection, render } from 'astro:content';
 import { chapterPath, parseChapterId, semPath, subjectBySlug } from '@data/subjects';
+import { getPyq } from '@data/pyq';
 
 export async function getStaticPaths() {
   const chapters = await getCollection('chapters');
@@ -25,6 +27,7 @@ const prev = subject && index > 0 ? subject.chapters[index - 1] : undefined;
 const next = subject && index >= 0 && index < subject.chapters.length - 1 ? subject.chapters[index + 1] : undefined;
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const pyq = getPyq(entry.id);
 ---
 <BaseLayout title={entry.data.title} description={entry.data.summary}>
   <div class="wrap">
@@ -46,6 +49,11 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
               </span>
             </li>
             <li><span class="pill">{entry.data.minutes} min read</span></li>
+            {pyq.length > 0 && (
+              <li>
+                <a class="pill pill-ready" href="#previous-year-questions">📝 {pyq.length} PYQs</a>
+              </li>
+            )}
             {entry.data.updated && <li><span class="pill">Updated {entry.data.updated}</span></li>}
           </ul>
           <h1>{entry.data.title}</h1>
@@ -64,6 +72,8 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <div class="prose">
           <Content />
         </div>
+
+        {pyq.length > 0 && <PreviousQuestions questions={pyq} />}
 
         <nav class="pager" aria-label="Chapter navigation">
           {prev ? (
@@ -86,6 +96,9 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
             {toc.map((h) => (
               <li class={`lvl-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
             ))}
+            {pyq.length > 0 && (
+              <li class="lvl-2"><a href="#previous-year-questions">📝 Previous Year Questions</a></li>
+            )}
           </ul>
         </div>
 

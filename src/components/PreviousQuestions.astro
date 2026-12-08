@@ -1,0 +1,379 @@
+---
+import type { PyqQuestion, PyqType } from '@data/pyq/types';
+
+interface Props {
+  questions: PyqQuestion[];
+}
+
+const { questions } = Astro.props;
+
+const typeLabel: Record<PyqType, string> = {
+  essay: 'Long answer',
+  'short-note': 'Short note',
+  'short-answer': 'Short answer',
+  case: 'Case study',
+  mcq: 'MCQ',
+};
+
+const answered = questions.filter((item) => item.answer).length;
+
+/** Convert **bold** markdown to <strong>bold</strong> HTML. */
+const md = (text: string) => text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+---
+
+<section class="pyq" id="previous-year-questions" aria-labelledby="pyq-heading">
+  <header class="pyq-head">
+    <div>
+      <h2 id="pyq-heading">📝 Previous Year Questions</h2>
+      <p>
+        Exam-pattern questions for this chapter — long answers, short notes and short answers
+        commonly set in university and college papers.
+        {answered > 0
+          ? ` ${answered} of ${questions.length} questions include a detailed full-marks model answer.`
+          : ' Detailed full-marks model answers are being added; the question list is ready now.'}
+      </p>
+    </div>
+    <span class="pill">{questions.length} questions</span>
+  </header>
+
+  <ol class="pyq-list">
+    {questions.map((item, index) => (
+      <li class="pyq-item">
+        <div class="pyq-meta">
+          <span class="pyq-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <span class="pyq-type">{typeLabel[item.type]}</span>
+          <span class="pyq-marks">{item.marks} marks</span>
+          {!item.answer && <span class="pyq-soon-pill">Answer coming soon</span>}
+        </div>
+        <p class="pyq-q">{item.q}</p>
+
+        {item.answer ? (
+          <details class="pyq-answer">
+            <summary class="pyq-answer-summary">
+              <span class="pyq-answer-label">Model answer — how to score full marks</span>
+              <span class="pyq-answer-toggle">▾</span>
+            </summary>
+            <div class="pyq-answer-body">
+              {item.answer.intro && (
+                <div class="pyq-answer-part pyq-answer-intro">
+                  <span class="pyq-part-label">Overview</span>
+                  <p set:html={md(item.answer.intro)} />
+                </div>
+              )}
+              {item.answer.points.length > 0 && (
+                <div class="pyq-answer-part pyq-answer-points">
+                  <span class="pyq-part-label">Marking points</span>
+                  <ol class="pyq-marking-list">
+                    {item.answer.points.map((point, i) => (
+                      <li class="pyq-marking-item">
+                        <span class="pyq-mark">{String(i + 1)}.</span>
+                        <span set:html={md(point)} />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+              {item.answer.conclusion && (
+                <div class="pyq-answer-part pyq-answer-conclusion">
+                  <span class="pyq-part-label">Key takeaway</span>
+                  <p set:html={md(item.answer.conclusion)} />
+                </div>
+              )}
+              {item.answer.examTip && (
+                <div class="pyq-answer-part pyq-answer-tip">
+                  <span class="pyq-part-label">Exam tip</span>
+                  <p set:html={md(item.answer.examTip)} />
+                </div>
+              )}
+            </div>
+          </details>
+        ) : (
+          <p class="pyq-pending">
+            Detailed answer with marking points will be published here. Until then, use the chapter
+            notes above to write the answer in your own words.
+          </p>
+        )}
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .pyq {
+    margin-top: 42px;
+    padding-top: 28px;
+    border-top: 2px solid var(--border);
+  }
+
+  .pyq-head {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .pyq-head h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+  }
+
+  .pyq-head p {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .pyq-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    counter-reset: pyq;
+  }
+
+  .pyq-item {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+
+  .pyq-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .pyq-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .pyq-type {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+  }
+
+  .pyq-marks {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .pyq-soon-pill {
+    margin-left: auto;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .pyq-q {
+    margin: 0 0 10px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .pyq-pending {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Model answer ---------- */
+
+  .pyq-answer {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .pyq-answer-summary {
+    cursor: pointer;
+    padding: 11px 16px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    list-style: none;
+  }
+
+  .pyq-answer-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pyq-answer-summary:hover {
+    background: color-mix(in srgb, var(--brand-soft) 70%, transparent);
+  }
+
+  .pyq-answer-label {
+    flex: 1;
+  }
+
+  .pyq-answer-toggle {
+    font-size: 0.7rem;
+    line-height: 1;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+
+  .pyq-answer[open] .pyq-answer-toggle {
+    transform: rotate(180deg);
+  }
+
+  .pyq-answer-body {
+    padding: 16px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .pyq-answer-part {
+    margin-bottom: 14px;
+  }
+
+  .pyq-answer-part:last-child {
+    margin-bottom: 0;
+  }
+
+  .pyq-part-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--brand-dark);
+    margin-bottom: 5px;
+  }
+
+  .pyq-answer-intro p {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* Marking points list */
+  .pyq-marking-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+
+  .pyq-marking-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  }
+
+  .pyq-mark {
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    background: var(--brand-soft);
+    border-radius: 6px;
+    padding: 1px 7px;
+    line-height: 1;
+  }
+
+  .pyq-marking-item span:not(.pyq-mark) {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* Conclusion */
+  .pyq-answer-conclusion p {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Exam tip */
+  .pyq-answer-tip {
+    margin-top: 4px;
+    background: var(--amber-soft);
+    border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+  }
+
+  .pyq-answer-tip .pyq-part-label {
+    color: var(--amber);
+  }
+
+  .pyq-answer-tip p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 640px) {
+    .pyq-head {
+      flex-direction: column;
+    }
+
+    .pyq-soon-pill {
+      margin-left: 0;
+    }
+
+    .pyq-answer-summary {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .pyq-answer-toggle {
+      align-self: flex-start;
+    }
+  }
+
+  @media print {
+    .pyq-answer {
+      display: block;
+      border: none;
+    }
+
+    .pyq-answer-summary {
+      display: block;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pyq-answer-body {
+      display: block;
+    }
+
+    .pyq-answer-toggle {
+      display: none;
+    }
+  }
+</style>

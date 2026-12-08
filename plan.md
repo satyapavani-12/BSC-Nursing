@@ -313,3 +313,5 @@
 | 2026-11-26 | Cycle D: Sem 7 complete (23 chapters) | Community Health Nursing II (10), Nursing Research & Statistics (8), OBG Nursing II (5) — build OK, 308 pages |
 | 2026-11-26 | Sem 8 complete (5 chapters) | Internship: community, adult, child, mental health, midwifery — build OK, 313 pages |
 | 2026-11-26 | **PROJECT COMPLETE** | All 257 chapter slots written; audit passes 257/257 (subject, semester, chapterNo, 5 MCQs, ExamPoints); 0 "Soon" rows anywhere on the site |
+| 2026-12-08 | Previous Year Question bank + model answers | 4 exam-pattern questions per chapter (10-mark essay/case, 5-mark short note, 2 × 3-mark short answers) across all 257 chapters = 1,028 questions, each with a detailed full-marks model answer (intro, numbered marking-scheme points, conclusion, examTip); rendered at the end of every chapter page and on /pyq/; build OK |
+| 2026-12-08 | Mock Exam section | Added NORCET, RRB Staff Nurse, and ESIC Nursing mock test banks with timed tests, configurable question counts, replica exam timer, answer review with explanations, and result scoring. 30+ questions per exam. |

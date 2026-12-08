@@ -7,3 +7,10 @@ npm-debug.log*
 # editor / OS
 .DS_Store
 .vscode/
+
+# PDF source files and extracted questions
+pdfs/
+extracted_questions/
+
+# Build output
+dist/

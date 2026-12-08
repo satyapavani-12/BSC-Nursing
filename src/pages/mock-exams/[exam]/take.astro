@@ -1,0 +1,506 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getExamConfig } from '@data/mock-exams';
+import { MASTER_QUESTIONS } from '../../../data/mock-exams/questions';
+
+export async function getStaticPaths() {
+  return ['norcet', 'rrb', 'esic'].map((examId) => ({
+    params: { exam: examId },
+    props: { exam: examId },
+  }));
+}
+
+const examParam = Astro.props.exam ?? Astro.params.exam;
+const examConfig = getExamConfig(examParam as string);
+
+if (!examConfig) {
+  return new Response(null, { status: 404 });
+}
+
+// All questions for this exam, shuffled once at build time
+let allQuestions = [...MASTER_QUESTIONS].filter((q) => q.examTags.includes(examParam));
+allQuestions = allQuestions.sort(() => Math.random() - 0.5);
+
+// Config defaults (will be overridden by URL params at runtime)
+const defaultQuestionCount = Math.min(examConfig.defaultQuestions, allQuestions.length, 50);
+const defaultMinutesPerQuestion = 1;
+const defaultTimerMode = 'none';
+const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 60;
+---
+<BaseLayout title={`Mock Test - ${examConfig.name} | Nursing Exam Prep`} noindex>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Mock Exams', href: '/mock-exams/' },
+        { label: examConfig.name },
+        { label: 'Take Test' },
+      ]}
+    />
+
+    <header class="page-head">
+      <span class="eyebrow">Mock Test · {examConfig.name}</span>
+      <h1 id="exam-title">{examConfig.name}</h1>
+      <p class="lede" id="exam-subtitle">{examConfig.fullName} · <span id="questionCountDisplay">0</span> Questions · <span id="minutesPerQuestionDisplay">1</span> min/q · <span id="totalMinutesDisplay">0</span> min total</p>
+    </header>
+
+    <section id="mock-exam-container">
+      <div class="exam-header-bar" id="examHeaderBar">
+        <div class="exam-timer">
+          <span class="timer-label">Time Remaining</span>
+          <span class="timer-value" id="timerDisplay">--:--</span>
+        </div>
+        <div class="exam-progress">
+          <span class="progress-text" id="progressText">Question <span id="currentQ">1</span> of <span id="totalQ">0</span></span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="flagBtn" title="Flag for review" style="padding:6px 12px; font-size:0.85rem">🚩 Flag</button>
+      </div>
+
+      <form id="mockExamForm">
+        <!-- Questions rendered client-side -->
+      </form>
+
+      <input type="hidden" id="examId" value={examParam} />
+      <input type="hidden" id="answersInput" name="answers" value="" />
+    </section>
+
+    <div id="examFinished" class="exam-overlay" style="display:none">
+      <div class="exam-overlay-content">
+        <h2>⏰ Time's Up!</h2>
+        <p>The exam time has ended. Your answers will be submitted automatically.</p>
+        <button class="btn btn-brand" onclick="submitExam()">View Results</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="exam-config-data" style="display:none" set:html={JSON.stringify({examId: examParam, durationSeconds: durationSecondsBuild, questionCount: defaultQuestionCount, timerMode: defaultTimerMode})}></div>
+  <div id="questions-data" style="display:none" set:html={JSON.stringify(allQuestions)}></div>
+
+  <script>
+    // Config and questions embedded as raw JSON (Astro does NOT process {expr} inside <script>)
+    const configEl = document.getElementById('exam-config-data');
+    const config = JSON.parse(configEl.innerHTML);
+    const EXAM_ID = config.examId;
+    const ALL_QUESTIONS = JSON.parse(document.getElementById('questions-data').innerHTML);
+
+    // Runtime URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const QUESTION_COUNT = Math.min(parseInt(urlParams.get('q') || String(defaultQuestionCount), 10) || defaultQuestionCount, ALL_QUESTIONS.length, 50);
+    const MINUTES_PER_QUESTION = Math.min(Math.max(parseInt(urlParams.get('mpq') || '1', 10) || 1, 1), 3);
+    const TIMER_MODE = urlParams.get('t') || 'none';
+
+    const DURATION_SECONDS = QUESTION_COUNT * MINUTES_PER_QUESTION * 60;
+
+    let timeLeft = DURATION_SECONDS;
+    let timerInterval = null;
+    let currentQuestionIndex = 0;
+    let answers = {};
+    let flaggedQuestions = new Set();
+    let examSubmitted = false;
+    let timerRunning = false;
+
+    const QUESTIONS = ALL_QUESTIONS.slice(0, QUESTION_COUNT);
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const currentQEl = document.getElementById('currentQ');
+    const totalQEl = document.getElementById('totalQ');
+    const examFinishedOverlay = document.getElementById('examFinished');
+    const flagBtn = document.getElementById('flagBtn');
+    const answersInput = document.getElementById('answersInput');
+    const mockExamForm = document.getElementById('mockExamForm');
+
+    function renderQuestions() {
+      mockExamForm.innerHTML = '';
+      QUESTIONS.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-${q.id}`;
+        card.style.display = index === 0 ? 'block' : 'none';
+        card.innerHTML = `
+          <div class="question-meta">
+            <span class="q-number">Q${index + 1}</span>
+            <span class="q-subject">${q.subject}</span>
+            <span class="q-marks">1 Mark</span>
+          </div>
+          <div class="question-text">${q.question}</div>
+          <div class="options-list">
+            ${q.options.map((opt, optIdx) => `
+              <label class="option-label">
+                <input type="radio" name="q_${q.id}" value="${optIdx}" class="option-input" />
+                <span class="option-letter">${String.fromCharCode(65 + optIdx)}.</span>
+                <span class="option-text">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="question-nav" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center">
+            ${index > 0 ? `<button type="button" class="btn btn-ghost btn-nav" onclick="goToQuestion(${index - 1})">← Previous</button>` : '<span style="padding:8px 16px; color:var(--muted); font-size:0.9rem">—</span>'}
+            ${index < QUESTION_COUNT - 1 ? `<button type="button" class="btn btn-brand btn-nav" onclick="goToQuestion(${index + 1})">Next →</button>` : `<button type="button" class="btn btn-brand btn-nav" onclick="submitExam()">Finish Exam →</button>`}
+          </div>
+        `;
+        mockExamForm.appendChild(card);
+      });
+    }
+
+    function initExam() {
+      document.getElementById('questionCountDisplay').textContent = QUESTION_COUNT;
+      document.getElementById('minutesPerQuestionDisplay').textContent = MINUTES_PER_QUESTION;
+      document.getElementById('totalMinutesDisplay').textContent = Math.floor(DURATION_SECONDS / 60);
+      renderQuestions();
+      updateTimerDisplay();
+      updateProgress();
+      setupOptionListeners();
+      if (TIMER_MODE !== 'none') {
+        startTimer();
+      } else {
+        timerDisplay.textContent = '--:--';
+        timerDisplay.style.color = 'var(--muted)';
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timeLeft = 0;
+          updateTimerDisplay();
+          showExamFinished();
+          setTimeout(submitExam, 1000);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      if (TIMER_MODE === 'none') return;
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      timerDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      if (timeLeft <= 300) {
+        timerDisplay.style.color = 'var(--red)';
+        timerDisplay.style.fontWeight = '700';
+      }
+    }
+
+    function updateProgress() {
+      const percent = ((currentQuestionIndex + 1) / QUESTION_COUNT) * 100;
+      progressFill.style.width = percent + '%';
+      currentQEl.textContent = currentQuestionIndex + 1;
+      totalQEl.textContent = QUESTION_COUNT;
+      const qId = QUESTIONS[currentQuestionIndex].id;
+      if (flaggedQuestions.has(qId)) {
+        flagBtn.classList.add('btn-brand');
+        flagBtn.textContent = '⚑ Unflag';
+      } else {
+        flagBtn.classList.remove('btn-brand');
+        flagBtn.textContent = '🚩 Flag';
+      }
+    }
+
+    function showQuestion(index) {
+      document.querySelectorAll('.question-card').forEach((card) => { card.style.display = 'none'; });
+      const target = document.getElementById(`q-${QUESTIONS[index].id}`);
+      if (target) target.style.display = 'block';
+      currentQuestionIndex = index;
+      updateProgress();
+      const qId = QUESTIONS[index].id;
+      const selected = answers[qId];
+      if (selected !== undefined) {
+        const radio = document.querySelector(`input[name="q_${qId}"][value="${selected}"]`);
+        if (radio) radio.checked = true;
+      } else {
+        document.querySelectorAll(`input[name="q_${qId}"]`).forEach((r) => r.checked = false);
+      }
+    }
+
+    function goToQuestion(index) {
+      if (index >= 0 && index < QUESTION_COUNT) {
+        showQuestion(index);
+        const target = document.getElementById(`q-${QUESTIONS[index].id}`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function setupOptionListeners() {
+      document.querySelectorAll('.option-input').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          const qId = e.target.name.replace('q_', '');
+          answers[qId] = parseInt(e.target.value, 10);
+        });
+      });
+    }
+
+    function toggleFlag() {
+      const qId = QUESTIONS[currentQuestionIndex].id;
+      if (flaggedQuestions.has(qId)) flaggedQuestions.delete(qId);
+      else flaggedQuestions.add(qId);
+      updateProgress();
+    }
+    flagBtn.addEventListener('click', toggleFlag);
+
+    function showExamFinished() {
+      examFinishedOverlay.style.display = 'block';
+      examFinishedOverlay.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function submitExam() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      answersInput.value = JSON.stringify(answers);
+
+      const correctAnswers = {};
+      QUESTIONS.forEach((q) => { correctAnswers[q.id] = q.correctAnswer; });
+      let correct = 0, incorrect = 0, unattempted = 0;
+      QUESTIONS.forEach((q) => {
+        const selected = answers[q.id];
+        if (selected === undefined) unattempted++;
+        else if (selected === q.correctAnswer) correct++;
+        else incorrect++;
+      });
+      const attempted = correct + incorrect;
+      const score = correct;
+      const percentage = QUESTION_COUNT > 0 ? Math.round((score / QUESTION_COUNT) * 100) : 0;
+      const timeTaken = DURATION_SECONDS - timeLeft;
+
+      const result = {
+        examId: EXAM_ID,
+        totalQuestions: QUESTION_COUNT,
+        attempted, correct, incorrect, unattempted,
+        score, percentage,
+        timeTakenSeconds: timeTaken,
+        durationMinutes: DURATION_SECONDS / 60,
+        answers, correctAnswers,
+        date: new Date().toISOString(),
+      };
+      sessionStorage.setItem('mockExamResult', JSON.stringify(result));
+
+      window.location.href = `/mock-exams/${EXAM_ID}/results`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && currentQuestionIndex < QUESTION_COUNT - 1) goToQuestion(currentQuestionIndex + 1);
+      else if (e.key === 'ArrowLeft' && currentQuestionIndex > 0) goToQuestion(currentQuestionIndex - 1);
+    });
+
+    window.goToQuestion = goToQuestion;
+    window.submitExam = submitExam;
+
+    initExam();
+  </script>
+
+  <style>
+    /* Static template elements (have Astro data attribute) */
+    .exam-header-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .exam-timer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .timer-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .timer-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      font-family: var(--mono);
+      color: var(--ink);
+    }
+    .exam-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .exam-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(18, 33, 29, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    .exam-overlay-content {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px -20px rgba(0,0,0,0.4);
+    }
+    .exam-overlay-content h2 {
+      margin-top: 0;
+      color: var(--red);
+    }
+    .exam-overlay-content p {
+      margin: 12px 0 20px;
+      color: var(--ink);
+    }
+
+    /* Dynamic elements created by JavaScript - need global selectors */
+    :global(.question-card) {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.3s ease;
+    }
+    :global(.question-meta) {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    :global(.q-number) {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    :global(.q-subject) {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f2f4f4;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    :global(.q-marks) {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    :global(.question-text) {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    :global(.options-list) {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    :global(.option-label) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    :global(.option-label:hover) {
+      background: #f1f5f9;
+      border-color: var(--brand);
+    }
+    :global(.option-label:has(input:checked)) {
+      background: #e0f2f1;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px var(--brand);
+    }
+    :global(.option-input) {
+      width: 0;
+      height: 0;
+      opacity: 0;
+      position: absolute;
+    }
+    :global(.option-letter) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    :global(.option-label:has(input:checked) .option-letter) {
+      background: var(--brand-dark);
+    }
+    :global(.option-text) {
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.5;
+      flex: 1;
+    }
+    :global(.question-nav) {
+      margin-top: 20px;
+    }
+    :global(.btn-nav) {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      :global(.question-card) {
+        padding: 16px;
+      }
+      :global(.option-label) {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</BaseLayout>

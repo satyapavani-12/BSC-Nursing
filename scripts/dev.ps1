@@ -1,0 +1,1 @@
+& "C:\Users\majay\AppData\Roaming\fnm\node-versions\v24.23.0\installation\node.exe" "C:\Users\majay\Desktop\SaaS\Nurse\BSC-Nursing/node_modules/astro/bin/astro.mjs" dev

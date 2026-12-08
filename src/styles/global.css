@@ -1342,3 +1342,74 @@ mark {
     margin: 14mm;
   }
 }
+
+/* ---------- career cards ---------- */
+
+.career-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.career-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  background: #fff;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.career-card:hover {
+  border-color: #b6d4cd;
+  box-shadow: 0 4px 12px -6px rgba(18, 33, 29, 0.35);
+}
+
+.career-link {
+  display: block;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.career-link h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.career-subtitle {
+  font-size: 0.8rem;
+  color: var(--brand-dark);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.career-link p {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+  flex: 1;
+}
+
+.career-arrow {
+  font-size: 0.7rem;
+  color: var(--brand-dark);
+  font-weight: 700;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 640px) {
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+}

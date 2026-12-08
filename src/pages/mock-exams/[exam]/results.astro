@@ -1,0 +1,436 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { getExamConfig } from '@data/mock-exams';
+import { MASTER_QUESTIONS } from '../../../data/mock-exams/questions';
+
+export async function getStaticPaths() {
+  return ['norcet', 'rrb', 'esic'].map((examId) => ({
+    params: { exam: examId },
+    props: { exam: examId },
+  }));
+}
+
+const examParam = Astro.props.exam ?? Astro.params.exam;
+const examConfig = getExamConfig(examParam as string);
+
+if (!examConfig) {
+  return new Response(null, { status: 404 });
+}
+
+// Filter questions for this exam for the results review page
+const examQuestions = MASTER_QUESTIONS.filter((q) => q.examTags.includes(examParam));
+---
+
+<BaseLayout title={`Mock Test Results - ${examConfig.name} | Nursing Exam Prep`} description={`Your mock test results for ${examConfig.fullName}.`}>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Mock Exams', href: '/mock-exams/' },
+        { label: examConfig.name },
+        { label: 'Results' },
+      ]}
+    />
+
+    <script>
+      const result = JSON.parse(sessionStorage.getItem('mockExamResult') || 'null');
+      if (!result) {
+        window.location.href = '/mock-exams/';
+      }
+    </script>
+
+    <div id="questions-data" style="display:none" set:html={JSON.stringify(examQuestions)}></div>
+
+    <header class="page-head" id="resultsHeader" style="display:none">
+      <span class="eyebrow">Mock Test Result · {examConfig.name}</span>
+      <h1 id="resultTitle">{examConfig.name} Result</h1>
+      <p class="lede" id="resultSubtitle">{examConfig.fullName}</p>
+    </header>
+
+    <section id="resultsContent" style="display:none">
+      <div class="result-summary">
+        <div class="score-circle">
+          <span class="score-percentage" id="scorePercentage">0%</span>
+          <span class="score-label">Score</span>
+        </div>
+        <div class="result-stats">
+          <div class="stat-card stat-correct">
+            <span class="stat-value" id="statCorrect">0</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat-card stat-incorrect">
+            <span class="stat-value" id="statIncorrect">0</span>
+            <span class="stat-label">Incorrect</span>
+          </div>
+          <div class="stat-card stat-unattempted">
+            <span class="stat-value" id="statUnattempted">0</span>
+            <span class="stat-label">Unattempted</span>
+          </div>
+          <div class="stat-card stat-time">
+            <span class="stat-value" id="statTime">0 min</span>
+            <span class="stat-label">Time Taken</span>
+          </div>
+        </div>
+        <div class="result-grade" id="resultGrade">
+          <span class="grade-text" id="gradeText">Keep practicing!</span>
+        </div>
+      </div>
+
+      <div class="result-actions" style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap">
+        <a href="/mock-exams/" class="btn btn-ghost">← Back to Exams</a>
+        <button class="btn btn-brand" onclick="reviewAnswers()">Review Answers</button>
+        <a href={`/mock-exams/${examParam}/configure`} class="btn btn-ghost">Retake Test</a>
+      </div>
+
+      <section id="reviewSection" style="display:none; margin-top:36px">
+        <div class="section-head">
+          <h2>📝 Answer Review</h2>
+          <p>Review each question with the correct answer and explanation.</p>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+        <div class="review-actions" style="margin-top:20px">
+          <button class="btn btn-ghost" onclick="hideReview()">Hide Review</button>
+        </div>
+      </section>
+    </section>
+
+    <div id="noResult" style="display:none; text-align:center; padding:60px 20px">
+      <h2>No Result Found</h2>
+      <p>Please take a mock test first to see your results.</p>
+      <a href="/mock-exams/" class="btn btn-brand">Start a Mock Test</a>
+    </div>
+
+    <script is:inline>
+      const result = JSON.parse(sessionStorage.getItem('mockExamResult') || 'null');
+      if (!result) {
+        document.getElementById('noResult').style.display = 'block';
+      } else {
+        document.getElementById('resultsHeader').style.display = 'block';
+        document.getElementById('resultsContent').style.display = 'block';
+
+        document.getElementById('scorePercentage').textContent = result.percentage + '%';
+        document.getElementById('statCorrect').textContent = result.correct;
+        document.getElementById('statIncorrect').textContent = result.incorrect;
+        document.getElementById('statUnattempted').textContent = result.unattempted;
+
+        const minutes = Math.floor(result.timeTakenSeconds / 60);
+        const seconds = result.timeTakenSeconds % 60;
+        document.getElementById('statTime').textContent = minutes + ' min ' + seconds + ' sec';
+
+        const gradeEl = document.getElementById('gradeText');
+        const pct = result.percentage;
+        if (pct >= 80) {
+          gradeEl.textContent = 'Excellent! Keep it up.';
+          gradeEl.style.color = 'var(--brand-dark)';
+        } else if (pct >= 60) {
+          gradeEl.textContent = 'Good work. A little more practice.';
+          gradeEl.style.color = 'var(--brand)';
+        } else if (pct >= 40) {
+          gradeEl.textContent = 'Fair. Review the weak areas.';
+          gradeEl.style.color = 'var(--amber)';
+        } else {
+          gradeEl.textContent = 'Needs improvement. Keep studying.';
+          gradeEl.style.color = 'var(--red)';
+        }
+
+        const questions = JSON.parse(document.getElementById('questions-data').innerHTML);
+        const reviewList = document.getElementById('reviewList');
+
+        // Only show questions that were in the test taken
+        const testQuestions = questions.filter(q => q.id in result.correctAnswers);
+
+        testQuestions.forEach((q) => {
+          const userAns = result.answers[q.id];
+          const isCorrect = userAns === q.correctAnswer;
+          const isAttempted = userAns !== undefined;
+
+          const item = document.createElement('div');
+          item.className = 'review-item ' + (isCorrect ? 'correct-item' : isAttempted ? 'incorrect-item' : 'unattempted-item');
+          item.innerHTML = `
+            <div class="review-header">
+              <span class="q-number">Q. ${q.question}</span>
+              <span class="review-status ${isCorrect ? 'correct' : isAttempted ? 'incorrect' : 'unattempted'}">
+                ${isCorrect ? '✓ Correct' : isAttempted ? '✗ Incorrect' : '○ Unattempted'}
+              </span>
+            </div>
+            <div class="review-options">
+              ${q.options.map((opt, i) => {
+                const isCorrectAns = i === q.correctAnswer;
+                const isUserAns = userAns === i;
+                let cls = 'review-option';
+                if (isCorrectAns) cls += ' correct';
+                if (isUserAns && !isCorrectAns) cls += ' incorrect';
+                return `<div class="${cls}">${String.fromCharCode(65+i)}. ${opt}</div>`;
+              }).join('')}
+            </div>
+            ${q.explanation ? `<div class="review-explanation"><strong>Explanation:</strong> ${q.explanation}</div>` : ''}
+          `;
+          reviewList.appendChild(item);
+        });
+      }
+
+      function reviewAnswers() {
+        document.getElementById('reviewSection').style.display = 'block';
+        document.getElementById('reviewSection').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function hideReview() {
+        document.getElementById('reviewSection').style.display = 'none';
+      }
+    </script>
+
+    <style>
+      .result-summary {
+        max-width: 700px;
+        margin: 24px auto 0;
+        text-align: center;
+      }
+
+      .score-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        width: 140px;
+        height: 140px;
+        border: 4px solid var(--border);
+        border-radius: 50%;
+        margin: 0 auto 16px;
+        position: relative;
+      }
+
+      .score-percentage {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .score-label {
+        font-size: 0.85rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .result-stats {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .stat-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 14px 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: #fff;
+        min-width: 110px;
+      }
+
+      .stat-value {
+        font-size: 1.6rem;
+        font-weight: 800;
+        font-family: var(--mono);
+      }
+
+      .stat-label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .stat-correct .stat-value { color: var(--brand-dark); }
+      .stat-incorrect .stat-value { color: var(--red); }
+      .stat-unattempted .stat-value { color: var(--muted); }
+      .stat-time .stat-value { color: var(--brand); }
+
+      .result-grade {
+        margin-top: 16px;
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .result-actions {
+        max-width: 700px;
+        margin: 24px auto 0;
+      }
+
+      .review-list {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      :global(.review-item) {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 16px;
+        background: #fff;
+        box-shadow: var(--shadow);
+        position: relative;
+      }
+
+      :global(.review-item::before) {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+
+      :global(.review-item.correct-item::before) { background: var(--brand-dark); }
+      :global(.review-item.incorrect-item::before) { background: var(--red); }
+      :global(.review-item.unattempted-item::before) { background: var(--muted); }
+
+      :global(.review-header) {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      :global(.q-number) {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      :global(.review-status) {
+        font-size: 0.8rem;
+        font-weight: 800;
+        padding: 6px 12px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      :global(.review-status.correct) {
+        background: var(--brand-soft);
+        color: var(--brand-dark);
+      }
+
+      :global(.review-status.incorrect) {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      :global(.review-status.unattempted) {
+        background: #f2f4f4;
+        color: var(--muted);
+      }
+
+      :global(.review-options) {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      :global(.review-option) {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        border: 1px solid var(--border);
+        background: #fff;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+
+      :global(.review-option:hover) {
+        background: #f8fafc;
+        border-color: var(--brand);
+      }
+
+      :global(.review-option.correct) {
+        background: #f0fdf4;
+        border-color: var(--brand-dark);
+        color: var(--brand-dark);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+      }
+
+      :global(.review-option.correct::before) {
+        content: '✓';
+        font-weight: 800;
+        color: var(--brand-dark);
+        margin-right: 4px;
+      }
+
+      :global(.review-option.incorrect) {
+        background: #fef2f2;
+        border-color: var(--red);
+        color: var(--red);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+      }
+
+      :global(.review-option.incorrect::before) {
+        content: '✗';
+        font-weight: 800;
+        color: var(--red);
+        margin-right: 4px;
+      }
+
+      :global(.review-explanation) {
+        margin-top: 12px;
+        padding: 14px;
+        background: #f8fafc;
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        color: var(--ink);
+        border-left: 4px solid var(--brand);
+      }
+
+      :global(.review-explanation strong) {
+        color: var(--brand-dark);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .review-actions {
+        max-width: 700px;
+        margin: 20px auto 0;
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        .result-stats {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .stat-card {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .score-circle {
+          width: 120px;
+          height: 120px;
+        }
+
+        .score-percentage {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </div>
+</BaseLayout>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SEMESTERS, chapterPath, parseChapterId, subjects } from '@data/subjects';
+import { getPyq, pyqChapterCount, pyqQuestionCount } from '@data/pyq';
+
+const chapters = await getCollection('chapters');
+const byId = new Map(chapters.map((entry) => [entry.id, entry]));
+
+const readyChapterCount = chapters.filter((entry) => getPyq(entry.id).length > 0).length;
+
+const semesters = SEMESTERS.map((sem) => ({
+  ...sem,
+  subjects: subjects
+    .filter((subject) => subject.semester === sem.n)
+    .map((subject) => ({
+      ...subject,
+      chapters: subject.chapters
+        .map((chapter) => {
+          const id = `sem-${subject.semester}/${subject.slug}/${chapter.slug}`;
+          const questions = getPyq(id);
+          return {
+            ...chapter,
+            entry: byId.get(id),
+            questionCount: questions.length,
+            answered: questions.filter((q) => q.answer).length,
+          };
+        })
+        .filter((chapter) => chapter.questionCount > 0),
+    }))
+    .filter((subject) => subject.chapters.length > 0),
+}));
+
+const totalChaptersWithPyq = semesters.reduce(
+  (sum, sem) => sum + sem.subjects.reduce((subjectSum, subject) => subjectSum + subject.chapters.length, 0),
+  0,
+);
+---
+
+<BaseLayout
+  title="Previous Year Questions"
+  description="Chapter-wise previous year exam questions for B.Sc. Nursing — long answers, short notes and short answers, ready for full-marks model answers."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Exam question bank · INC B.Sc. Nursing</span>
+      <h1>📝 Previous Year Questions</h1>
+      <p class="lede">
+        Chapter-wise questions set in the pattern of university and college papers. Every question is linked
+        to the chapter that answers it. Detailed full-marks model answers will be added question by question.
+      </p>
+      <ul class="stats" style="margin-top:18px">
+        <li><b>{readyChapterCount}</b><span>chapters covered</span></li>
+        <li><b>{pyqQuestionCount}</b><span>questions written</span></li>
+        <li><b>{subjects.length}</b><span>subjects</span></li>
+      </ul>
+    </header>
+
+    {totalChaptersWithPyq === 0 ? (
+      <p class="note-line">The question bank is being written. Please check back shortly.</p>
+    ) : (
+      semesters.map((sem) => (
+        <section class="pyq-sem">
+          <div class="section-head">
+            <h2>Semester {sem.n} <span class="pill">Year {sem.year}</span></h2>
+            <p>{sem.name}</p>
+          </div>
+
+          {sem.subjects.map((subject) => (
+            <div class="pyq-subject">
+              <h3>
+                <a href={`/sem/${sem.n}/${subject.slug}/`}>{subject.title}</a>
+                <span class="pill">{subject.chapters.reduce((sum, c) => sum + c.questionCount, 0)} questions</span>
+              </h3>
+              <ul class="list">
+                {subject.chapters.map((chapter) => (
+                  <li>
+                    <a
+                      class="chapter-row"
+                      href={`${chapterPath(sem.n, subject.slug, chapter.slug)}#previous-year-questions`}
+                    >
+                      <span class="chapter-num" aria-hidden="true">📝</span>
+                      <span>
+                        <span class="t">{chapter.title}</span>
+                        <span class="m">
+                          {chapter.questionCount} questions
+                          {chapter.answered > 0 ? ` · ${chapter.answered} with model answers` : ''}
+                        </span>
+                      </span>
+                      <span class="pill pill-ready" style="margin-left:auto">Open</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    )}
+
+    <p class="note-line mt-2">
+      Questions are grouped by chapter so you can revise the notes and then test yourself on the same page.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pyq-sem {
+    margin-top: 34px;
+  }
+
+  .pyq-subject {
+    margin-top: 22px;
+  }
+
+  .pyq-subject h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+  }
+
+  .pyq-subject h3 a {
+    text-decoration: none;
+  }
+</style>

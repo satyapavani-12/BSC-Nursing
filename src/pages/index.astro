@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, YEARS, chapterPath, parseChapterId, subjects } from '@data/subjects';
+import { CAREER_PATHS } from '@data/careers';
 
 const chapters = await getCollection('chapters');
 const ready = chapters.length;
@@ -63,45 +64,22 @@ const latest = chapters
     </ul>
 
     <div class="section-head">
-      <h2>Newly added chapters</h2>
-      <p><a href="/search/">Search all topics →</a></p>
+      <h2>Career plan after B.Sc. Nursing</h2>
+      <p>Explore career paths after completing your degree. Click any card to see details.</p>
     </div>
 
-    <ul class="list">
-      {latest.map((entry) => {
-        const { semester, subjectSlug, slug } = parseChapterId(entry.id);
-        return (
-        <li>
-          <a class="chapter-row" href={chapterPath(semester, subjectSlug, slug)}>
-            <span class="chapter-num" aria-hidden="true">📖</span>
-            <span>
-              <span class="t">{entry.data.title}</span>
-              <span class="m">Semester {entry.data.semester} · {entry.data.minutes} min read</span>
-            </span>
+    <ul class="grid grid-3 career-grid">
+      {CAREER_PATHS.map((item) => (
+        <li class="career-card">
+          <a class="career-link" href={`/career/${item.id}`}>
+            <h3>{item.title}</h3>
+            <span class="career-subtitle">{item.subtitle}</span>
+            <p>{item.body}</p>
+            <span class="career-arrow">▶</span>
           </a>
         </li>
-        );
-      })}
+      ))}
     </ul>
-
-    <div class="section-head">
-      <h2>How to use this site</h2>
-    </div>
-
-    <ol class="grid grid-3">
-      <li class="card">
-        <h3>1. Read the simple version</h3>
-        <p>Each chapter starts with a short explanation in plain English. Understand first, memorise later.</p>
-      </li>
-      <li class="card">
-        <h3>2. Look at the diagram</h3>
-        <p>One clear labelled picture per chapter. Most viva and MCQ questions come straight from it.</p>
-      </li>
-      <li class="card">
-        <h3>3. Use the exam points</h3>
-        <p>🔴 Most important and ⭐ Important boxes tell you exactly what to write in the answer sheet.</p>
-      </li>
-    </ol>
 
     <div class="section-head">
       <h2>Before your exam</h2>

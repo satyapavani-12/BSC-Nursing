@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { chapterPath, parseChapterId, subjectBySlug } from '@data/subjects';
+import { getPyq } from '@data/pyq';
 
 export const GET: APIRoute = async () => {
   const chapters = await getCollection('chapters');
@@ -8,6 +9,9 @@ export const GET: APIRoute = async () => {
   const items = chapters.map((entry) => {
     const { semester, subjectSlug, slug } = parseChapterId(entry.id);
     const subject = subjectBySlug.get(subjectSlug);
+    const pyqText = getPyq(entry.id)
+      .map((question) => question.q)
+      .join(' ');
     const text = (entry.body ?? '')
       .replace(/^import\s.+$/gm, ' ')
       .replace(/```[\s\S]*?```/g, ' ')
@@ -26,7 +30,7 @@ export const GET: APIRoute = async () => {
       level: entry.data.level,
       tags: entry.data.tags,
       url: chapterPath(semester, subjectSlug, slug),
-      text,
+      text: `${text} ${pyqText}`.trim().slice(0, 2000),
     };
   });
 
