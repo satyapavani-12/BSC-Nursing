@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getExamConfig } from '@data/mock-exams';
-import { MASTER_QUESTIONS } from '../../../data/mock-exams/questions';
+import { EXTRACTED_PDF_QUESTIONS } from '../../../data/mock-exams/extracted_questions';
 
 export async function getStaticPaths() {
   return ['norcet', 'rrb', 'esic'].map((examId) => ({
@@ -19,11 +19,32 @@ if (!examConfig) {
 }
 
 // All questions for this exam, shuffled once at build time
-let allQuestions = [...MASTER_QUESTIONS].filter((q) => q.examTags.includes(examParam));
-allQuestions = allQuestions.sort(() => Math.random() - 0.5);
+const extractedQuestions = EXTRACTED_PDF_QUESTIONS.map(q => ({
+  id: q.id,
+  question: q.question,
+  options: q.options,
+  correctAnswer: q.correctAnswer,
+  subject: q.subject,
+  examTags: q.examTags,
+  source: q.source,
+}));
 
-// Config defaults (will be overridden by URL params at runtime)
-const defaultQuestionCount = Math.min(examConfig.defaultQuestions, allQuestions.length, 50);
+// 70% from PDF (previous year questions), 30% from chapter questions
+// All questions are tagged 'norcet'; split is based on source
+const pdfQuestions = [...extractedQuestions].filter((q) => q.source.startsWith('pdf_') && q.correctAnswer !== -1);
+const chapterQuestions = [...extractedQuestions].filter((q) => q.source.startsWith('chapter_') && q.correctAnswer !== -1);
+
+const defaultQuestionCount = Math.min(examConfig.defaultQuestions, pdfQuestions.length + chapterQuestions.length, 50);
+const pdfTake = Math.ceil(defaultQuestionCount * 0.7);
+const chapterTake = defaultQuestionCount - pdfTake;
+
+const pdfAvailable = Math.min(pdfTake, pdfQuestions.length);
+const chapterAvailable = Math.min(chapterTake, chapterQuestions.length);
+
+const pdfShuffled = pdfQuestions.sort(() => Math.random() - 0.5).slice(0, pdfAvailable);
+const chapterShuffled = chapterQuestions.sort(() => Math.random() - 0.5).slice(0, chapterAvailable);
+
+let allQuestions = [...pdfShuffled, ...chapterShuffled].sort(() => Math.random() - 0.5);
 const defaultMinutesPerQuestion = 1;
 const defaultTimerMode = 'none';
 const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 60;
@@ -103,7 +124,14 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
     let examSubmitted = false;
     let timerRunning = false;
 
-    const QUESTIONS = ALL_QUESTIONS.slice(0, QUESTION_COUNT);
+    // Runtime 70/30 split based on chosen question count
+    const allPdfQuestions = ALL_QUESTIONS.filter(q => q.source.startsWith('pdf_'));
+    const allChapterQuestions = ALL_QUESTIONS.filter(q => q.source.startsWith('chapter_'));
+    const pdfTake = Math.ceil(QUESTION_COUNT * 0.7);
+    const chapterTake = QUESTION_COUNT - pdfTake;
+    const pdfSelected = allPdfQuestions.sort(() => Math.random() - 0.5).slice(0, Math.min(pdfTake, allPdfQuestions.length));
+    const chapterSelected = allChapterQuestions.sort(() => Math.random() - 0.5).slice(0, Math.min(chapterTake, allChapterQuestions.length));
+    const QUESTIONS = [...pdfSelected, ...chapterSelected].sort(() => Math.random() - 0.5).slice(0, QUESTION_COUNT);
 
     const timerDisplay = document.getElementById('timerDisplay');
     const progressFill = document.getElementById('progressFill');
@@ -125,7 +153,7 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
         card.innerHTML = `
           <div class="question-meta">
             <span class="q-number">Q${index + 1}</span>
-            <span class="q-subject">${q.subject}</span>
+            <span class="q-subject">${q.examTags?.[0]?.toUpperCase() || q.subject}</span>
             <span class="q-marks">1 Mark</span>
           </div>
           <div class="question-text">${q.question}</div>

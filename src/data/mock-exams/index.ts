@@ -1,5 +1,5 @@
 import type { ExamConfig } from './types';
-import { PYQ_QUESTIONS } from './extracted_questions';
+import { EXTRACTED_PDF_QUESTIONS } from './extracted_questions';
 
 export const MOCK_EXAMS: Record<string, any> = {
   norcet: {
@@ -48,17 +48,51 @@ export function getQuestionCountOptions(totalQuestions: number): number[] {
 }
 
 export function getQuestionsForExam(examId: string, count: number, shuffle = true): any[] {
-  const pool = PYQ_QUESTIONS.filter((q: any) => q.examTags.includes(examId));
-  const available = pool.length;
-  const take = Math.min(count, available);
+  const pdfPool = EXTRACTED_PDF_QUESTIONS.filter(
+    (q: any) => q.source.startsWith('pdf_') && q.correctAnswer !== -1
+  );
+  const chapterPool = EXTRACTED_PDF_QUESTIONS.filter(
+    (q: any) => q.source.startsWith('chapter_') && q.correctAnswer !== -1
+  );
 
-  let selected = [...pool];
+  // 70% from PDF (previous year questions), 30% from chapter questions
+  const pdfTake = Math.ceil(count * 0.7);
+  const chapterTake = count - pdfTake;
+
+  const pdfAvailable = Math.min(pdfTake, pdfPool.length);
+  const chapterAvailable = Math.min(chapterTake, chapterPool.length);
+
+  let pdfSelected = [...pdfPool];
+  let chapterSelected = [...chapterPool];
+
   if (shuffle) {
-    selected = selected.sort(() => Math.random() - 0.5);
+    pdfSelected = pdfSelected.sort(() => Math.random() - 0.5);
+    chapterSelected = chapterSelected.sort(() => Math.random() - 0.5);
   }
-  return selected.slice(0, take);
+
+  const result = [...pdfSelected.slice(0, pdfAvailable), ...chapterSelected.slice(0, chapterAvailable)];
+
+  if (shuffle) {
+    return result.sort(() => Math.random() - 0.5);
+  }
+  return result;
 }
 
 export function getAvailableQuestionCount(examId: string): number {
-  return PYQ_QUESTIONS.filter((q: any) => q.examTags.includes(examId)).length;
+  if (examId === 'norcet') {
+    return EXTRACTED_PDF_QUESTIONS.length;
+  }
+  return 0;
+}
+
+export function getPDFQuestionCount(): number {
+  return EXTRACTED_PDF_QUESTIONS.filter(
+    (q: any) => q.source.startsWith('pdf_') && q.correctAnswer !== -1
+  ).length;
+}
+
+export function getChapterQuestionCount(): number {
+  return EXTRACTED_PDF_QUESTIONS.filter(
+    (q: any) => q.source.startsWith('chapter_') && q.correctAnswer !== -1
+  ).length;
 }

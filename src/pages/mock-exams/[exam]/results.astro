@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getExamConfig } from '@data/mock-exams';
-import { MASTER_QUESTIONS } from '../../../data/mock-exams/questions';
+import { EXTRACTED_PDF_QUESTIONS } from '../../../data/mock-exams/extracted_questions';
 
 export async function getStaticPaths() {
   return ['norcet', 'rrb', 'esic'].map((examId) => ({
@@ -19,7 +19,7 @@ if (!examConfig) {
 }
 
 // Filter questions for this exam for the results review page
-const examQuestions = MASTER_QUESTIONS.filter((q) => q.examTags.includes(examParam));
+const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer !== -1);
 ---
 
 <BaseLayout title={`Mock Test Results - ${examConfig.name} | Nursing Exam Prep`} description={`Your mock test results for ${examConfig.fullName}.`}>
