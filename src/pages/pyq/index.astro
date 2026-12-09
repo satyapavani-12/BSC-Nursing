@@ -95,11 +95,14 @@ const semestersWithAccent = semesters.map((sem) => ({
       <p class="note-line">The question bank is being written. Please check back shortly.</p>
     ) : (
       semestersWithAccent.map((sem) => (
-          <section class="pyq-sem" style="--accent: {accentColor}">
-            <div class="section-head">
-              <h2>Semester {sem.n} <span class="pill pill-ready" style="--accent: {accentColor}; background: color-mix(in srgb, var(--accent) 12%, #fff); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); color: var(--accent)">Year {sem.year}</span></h2>
-              <p>{sem.name}</p>
+        <details class="pyq-sem" style={`--accent: ${sem.accent}`}>
+          <summary class="pyq-sem-head">
+            <div class="sem-head-flex">
+              <span class="sem-title">Semester {sem.n}</span>
+              <span class="pill pill-ready" style={`--accent: ${sem.accent}; background: color-mix(in srgb, var(--accent) 12%, #fff); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); color: var(--accent)`}>Year {sem.year}</span>
+              <span class="sem-count">{sem.subjects.reduce((s, sub) => s + sub.chapters.length, 0)} chapters</span>
             </div>
+          </summary>
 
           {sem.subjects.map((subject) => (
             <div class="pyq-subject">
@@ -129,7 +132,7 @@ const semestersWithAccent = semesters.map((sem) => ({
               </ul>
             </div>
           ))}
-        </section>
+        </details>
       ))
     )}
 
@@ -141,11 +144,74 @@ const semestersWithAccent = semesters.map((sem) => ({
 
 <style>
   .pyq-sem {
-    margin-top: 34px;
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .pyq-sem[open] {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .pyq-sem-head {
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 8%, #fff);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pyq-sem-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .pyq-sem-head::after {
+    content: '▾';
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .pyq-sem[open] .pyq-sem-head::after {
+    content: '▸';
+  }
+
+  .sem-head-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sem-title {
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .sem-count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: #f2f4f4;
+    padding: 3px 9px;
+    border-radius: 999px;
   }
 
   .pyq-subject {
-    margin-top: 22px;
+    margin-top: 0;
+    padding: 0;
   }
 
   .pyq-subject h3 {
@@ -153,11 +219,35 @@ const semestersWithAccent = semesters.map((sem) => ({
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin: 0 0 10px;
+    margin: 0;
+    padding: 14px 20px;
     font-size: 1.05rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   }
 
   .pyq-subject h3 a {
     text-decoration: none;
+  }
+
+  .pyq-subject h3:last-child {
+    border-bottom: 0;
+  }
+
+  .pyq-subject .list {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .pyq-subject .list li {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  }
+
+  .pyq-subject .list li:last-child {
+    border-bottom: 0;
+  }
+
+  .pyq-subject .chapter-row {
+    padding: 11px 20px;
   }
 </style>
