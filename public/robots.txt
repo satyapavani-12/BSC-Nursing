@@ -1,0 +1,13 @@
+# The Nursing Prep — robots.txt
+
+User-agent: *
+Allow: /
+
+# Private or non-content URLs
+Disallow: /404/
+Disallow: /mock-exams/*/take/
+Disallow: /mock-exams/*/results/
+Disallow: /search-index.json
+
+# Sitemap
+Sitemap: https://thenursingprep.com/sitemap-index.xml

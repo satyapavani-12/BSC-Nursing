@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, chapterPath, parseChapterId, subjectBySlug } from '@data/subjects';
+import { SITE } from '../../consts';
 
 export function getStaticPaths() {
   return SEMESTERS.map((semester) => ({ params: { sem: String(semester.n) }, props: { semester } }));
@@ -12,8 +13,30 @@ const { semester } = Astro.props;
 const chapters = (await getCollection('chapters'))
   .filter((c) => parseChapterId(c.id).semester === semester.n)
   .sort((a, b) => (a.data.chapterNo ?? 99) - (b.data.chapterNo ?? 99));
+
+const pageSchema = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/revision/${semester.n}/#webpage`,
+  url: `${SITE.url}/revision/${semester.n}/`,
+  name: `Semester ${semester.n} Nursing Revision Sheet`,
+  description: `Rapid revision of B.Sc. Nursing Semester ${semester.n} chapters: ${semester.name}.`,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: `B.Sc. Nursing Semester ${semester.n} revision` },
+  inLanguage: 'en-IN',
+};
 ---
-<BaseLayout title={`Semester ${semester.n} revision sheet`} description={`Rapid revision of Semester ${semester.n} chapters: ${semester.name}.`}>
+<BaseLayout
+  title={`Semester ${semester.n} Nursing Revision Sheet — ${semester.name}`}
+  description={`Rapid revision of B.Sc. Nursing Semester ${semester.n}: ${semester.name}. Every chapter summarised with its core idea for last-minute exam revision.`}
+  keywords={[
+    `BSc nursing semester ${semester.n} revision`,
+    `nursing semester ${semester.n} quick revision`,
+    `semester ${semester.n} nursing notes`,
+    'nursing last minute revision',
+    'free nursing revision sheet',
+  ]}
+  jsonLd={pageSchema}
+>
   <div class="wrap wrap-narrow">
     <Breadcrumbs
       items={[
@@ -22,7 +45,7 @@ const chapters = (await getCollection('chapters'))
       ]}
     />
     <header class="page-head">
-      <span class="eyebrow">Rapid revision</span>
+      <span class="eyebrow">Rapid revision · Semester {semester.n}</span>
       <h1>Semester {semester.n}: {semester.name}</h1>
       <p class="lede">Read the summary line. If it feels unfamiliar, open the chapter and study the diagram.</p>
     </header>

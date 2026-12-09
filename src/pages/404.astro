@@ -1,11 +1,24 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Page not found" noindex>
+<BaseLayout title="Page not found (404)" description="This page could not be found. Browse free nursing tutorials, notes and mock tests instead." noindex>
   <div class="wrap wrap-narrow center" style="padding-block:60px">
     <p class="eyebrow">404</p>
     <h1>This page is not here</h1>
-    <p class="lede" style="margin-inline:auto">The chapter may not be written yet, or the link is old.</p>
-    <p><a class="btn" href="/">Go to all semesters</a></p>
+    <p class="lede" style="margin-inline:auto">
+      The link may be old or the page may have moved. You can still find everything from the links below.
+    </p>
+    <p>
+      <a class="btn" href="/">Go to free nursing tutorials</a>
+    </p>
+    <p class="note-line">
+      Popular pages: <a href="/mock-exams/">free nursing mock tests</a> ·
+      <a href="/pyq/">previous year questions</a> ·
+      <a href="/revision/">revision sheets</a> ·
+      <a href="/search/">search all topics</a>
+    </p>
+    <p class="note-line">
+      Still stuck? <a href="/contact/">Contact us</a> and tell us which link is broken.
+    </p>
   </div>
 </BaseLayout>

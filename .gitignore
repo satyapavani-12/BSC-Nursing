@@ -12,5 +12,5 @@ npm-debug.log*
 pdfs/
 extracted_questions/
 
-# Build output
-dist/
+# Build output (dist/) is committed intentionally so the built site can be
+# served directly from the repository.

@@ -1,0 +1,63 @@
+---
+/**
+ * Lightweight cookie consent banner.
+ * Required before enabling advertising or analytics cookies in many regions.
+ */
+---
+<div class="cookie-banner" id="cookie-consent" hidden>
+  <div class="cookie-inner">
+    <p>
+      <strong>Cookies and privacy.</strong>
+      We use essential storage to remember this choice. If advertising is enabled in future, Google
+      and its partners may use cookies to show relevant ads. Read our
+      <a href="/privacy-policy/">Privacy Policy</a> and <a href="/cookie-policy/">Cookie Policy</a>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost" data-cookie-choice="rejected">Reject non-essential</button>
+      <button type="button" class="btn" data-cookie-choice="accepted">Accept all</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'tnp-cookie-consent';
+    var banner = document.getElementById('cookie-consent');
+
+    function show() {
+      if (banner) banner.hidden = false;
+    }
+
+    function choose(value) {
+      try {
+        localStorage.setItem(KEY, value);
+      } catch (error) {
+        /* Storage may be unavailable; the banner can simply close. */
+      }
+      if (banner) banner.hidden = true;
+      window.dispatchEvent(new CustomEvent('tnp:consent', { detail: value }));
+    }
+
+    try {
+      if (!localStorage.getItem(KEY)) show();
+    } catch (error) {
+      /* Ignore storage errors. */
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+
+      var choice = target.closest('[data-cookie-choice]');
+      if (choice) {
+        choose(choice.getAttribute('data-cookie-choice') || 'rejected');
+        return;
+      }
+
+      if (target.closest('[data-cookie-settings]')) {
+        event.preventDefault();
+        show();
+      }
+    });
+  })();
+</script>

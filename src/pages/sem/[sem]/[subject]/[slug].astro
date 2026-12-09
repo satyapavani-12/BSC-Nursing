@@ -5,6 +5,7 @@ import PreviousQuestions from '@components/PreviousQuestions.astro';
 import { getCollection, render } from 'astro:content';
 import { chapterPath, parseChapterId, semPath, subjectBySlug } from '@data/subjects';
 import { getPyq } from '@data/pyq';
+import { SITE } from '../../../../consts';
 
 export async function getStaticPaths() {
   const chapters = await getCollection('chapters');
@@ -28,8 +29,61 @@ const next = subject && index >= 0 && index < subject.chapters.length - 1 ? subj
 
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const pyq = getPyq(entry.id);
+
+const chapterUrl = `${SITE.url}${chapterPath(semester, subjectSlug, slug)}`;
+const updated = entry.data.updated;
+const keywords = [
+  entry.data.title,
+  `${entry.data.title} notes`,
+  `${entry.data.title} nursing notes`,
+  `${entry.data.title} MCQ`,
+  `${entry.data.title} previous year questions`,
+  `${entry.data.title} BSc nursing`,
+  `${subject?.title ?? subjectSlug} notes`,
+  `BSc nursing semester ${semester}`,
+  ...entry.data.tags,
+];
+
+const articleSchema = {
+  '@type': 'Article',
+  '@id': `${chapterUrl}#article`,
+  headline: entry.data.title,
+  name: entry.data.title,
+  description: entry.data.summary,
+  url: chapterUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': chapterUrl },
+  datePublished: updated ?? `${SITE.foundedYear}-11-25`,
+  dateModified: updated ?? undefined,
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  image: new URL(SITE.ogImage, SITE.url).href,
+  articleSection: subject?.title ?? `Semester ${semester}`,
+  keywords: keywords.join(', '),
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: entry.data.title },
+  educationalLevel: 'Undergraduate',
+  learningResourceType: 'Nursing tutorial',
+  audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+};
+
+/**
+ * Keep the <title> readable in search results. Long chapter names stand alone;
+ * short ones get a keyword tail when it still fits within the layout's limit.
+ */
+const seoTitle =
+  entry.data.title.length <= 38 ? `${entry.data.title} — Free Nursing Notes` : entry.data.title;
 ---
-<BaseLayout title={entry.data.title} description={entry.data.summary}>
+<BaseLayout
+  title={seoTitle}
+  description={`${entry.data.summary} Free B.Sc. Nursing tutorial with diagrams, exam points, mnemonics, previous year questions and MCQs.`}
+  keywords={keywords}
+  type="article"
+  section={subject?.title}
+  published={updated}
+  updated={updated}
+  jsonLd={articleSchema}
+>
   <div class="wrap">
     <Breadcrumbs
       items={[
@@ -58,6 +112,10 @@ const pyq = getPyq(entry.id);
           </ul>
           <h1>{entry.data.title}</h1>
           <p class="lede">{entry.data.summary}</p>
+          <p class="note-line">
+            Free {subject?.title ?? 'B.Sc. Nursing'} tutorial for Semester {semester} · with exam points,
+            a memory trick, revision notes and MCQs.
+          </p>
         </header>
 
         {entry.data.outcomes.length > 0 && (
@@ -120,4 +178,3 @@ const pyq = getPyq(entry.id);
     </div>
   </div>
 </BaseLayout>
-

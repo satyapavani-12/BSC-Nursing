@@ -1,33 +1,173 @@
 ---
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import CookieConsent from '@components/CookieConsent.astro';
+import { DEFAULT_KEYWORDS, SITE } from '../consts';
 import '@styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
-  /** Adds noindex for placeholder pages */
+  keywords?: string[];
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  /** Use the title exactly as given (still length-clamped) without the brand suffix. */
+  absoluteTitle?: boolean;
+  /** Adds noindex, nofollow for private or placeholder pages. */
   noindex?: boolean;
+  published?: string;
+  updated?: string;
+  section?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = 'Simple, exam-focused B.Sc. Nursing notes with diagrams, mnemonics and MCQs.', noindex } = Astro.props;
-const fullTitle = title === 'Home' ? 'Nursing Exam Prep — B.Sc. Nursing notes, simply explained' : `${title} · Nursing Exam Prep`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const {
+  title,
+  description = SITE.description,
+  keywords = [],
+  image = SITE.ogImage,
+  type = 'website',
+  absoluteTitle = false,
+  noindex = false,
+  published,
+  updated,
+  section,
+  jsonLd,
+} = Astro.props;
+
+const clamp = (value: string, max: number) => {
+  const clean = value.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  let out = (space > max * 0.55 ? cut.slice(0, space) : cut).trimEnd();
+  out = out
+    .replace(/[.,;:!?&/\\|+–—-]+$/, '')
+    .replace(/\s+(and|or|with|for|the|a|an|of|to|in|on|at|by|from|is|are|as|that)$/i, '')
+    .trimEnd();
+  return `${out}…`;
+};
+
+const isHome = title === 'Home';
+const brandSuffix = ` | ${SITE.name}`;
+const brandedTitle = `${title}${brandSuffix}`;
+const fullTitle = isHome
+  ? SITE.homeTitle
+  : absoluteTitle
+    ? clamp(title, 65)
+    : brandedTitle.length <= 65
+      ? brandedTitle
+      : title.length <= 65
+        ? title
+        : clamp(title, 62);
+const metaDescription = clamp(description, 158);
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(pathname, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+const keywordList = [...new Set([...keywords, ...DEFAULT_KEYWORDS])].join(', ');
+const robots = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+
+const organisationSchema = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.name,
+  url: SITE.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL('/favicon.svg', SITE.url).href,
+  },
+  description: SITE.shortDescription,
+  email: SITE.email,
+  foundingDate: String(SITE.foundedYear),
+  sameAs: SITE.social,
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  description: SITE.shortDescription,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${SITE.url}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE.url}/search/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const pageSchemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: fullTitle,
+        description: metaDescription,
+        isPartOf: { '@id': `${SITE.url}/#website` },
+        inLanguage: 'en-IN',
+      },
+    ];
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [organisationSchema, websiteSchema, ...pageSchemas],
+};
+const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
+    <meta name="keywords" content={keywordList} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content={robots} />
+    <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0c6b60" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} — free nursing tutorials, notes and mock tests`} />
+    <meta property="og:locale" content="en_IN" />
+    {published && <meta property="article:published_time" content={published} />}
+    {updated && <meta property="article:modified_time" content={updated} />}
+    {section && <meta property="article:section" content={section} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    {SITE.adsenseClient && <meta name="google-adsense-account" content={SITE.adsenseClient} />}
+
+    <script type="application/ld+json" set:html={serialise(schemaGraph)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +176,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).hr
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
+    {SITE.adsenseClient && (
+      <script is:inline define:vars={{ adsenseClient: SITE.adsenseClient }}>
+        (function () {
+          function loadAdSense() {
+            if (document.querySelector('script[data-adsense-loader]')) return;
+            var script = document.createElement('script');
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.src =
+              'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + adsenseClient;
+            script.setAttribute('data-adsense-loader', 'true');
+            document.head.appendChild(script);
+          }
+
+          try {
+            if (localStorage.getItem('tnp-cookie-consent') === 'accepted') loadAdSense();
+          } catch (error) {
+            /* Ignore storage errors. */
+          }
+
+          window.addEventListener('tnp:consent', function (event) {
+            if (event.detail === 'accepted') loadAdSense();
+          });
+        })();
+      </script>
+    )}
     <script>
       // Animations: pause / play
       document.addEventListener('click', (event) => {

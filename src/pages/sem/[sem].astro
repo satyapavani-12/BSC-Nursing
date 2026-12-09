@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, subjectsForSemester, subjectPath, parseChapterId } from '@data/subjects';
+import { SITE } from '../../consts';
 
 export function getStaticPaths() {
   return SEMESTERS.map((semester) => ({ params: { sem: String(semester.n) }, props: { semester } }));
@@ -16,14 +17,43 @@ const readyIds = new Set(all.map((c) => {
 }));
 
 const list = subjectsForSemester(semester.n);
+const subjectNames = list.map((s) => s.title).join(', ');
+const totalChapters = list.reduce((sum, s) => sum + s.chapters.length, 0);
+
+const pageSchema = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/sem/${semester.n}/#webpage`,
+  url: `${SITE.url}/sem/${semester.n}/`,
+  name: `B.Sc. Nursing Semester ${semester.n} Notes`,
+  description: `Free B.Sc. Nursing Semester ${semester.n} tutorials for ${subjectNames}.`,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: `B.Sc. Nursing Semester ${semester.n}` },
+  inLanguage: 'en-IN',
+};
 ---
-<BaseLayout title={`Semester ${semester.n} — ${semester.name}`} description={`Subjects and chapters for B.Sc. Nursing Semester ${semester.n}: ${list.map((s) => s.title).join(', ')}.`}>
+
+<BaseLayout
+  title={`B.Sc. Nursing Semester ${semester.n} Notes — ${semester.name}`}
+  description={`Free B.Sc. Nursing Semester ${semester.n} tutorials and notes for ${subjectNames}. Simple explanations, diagrams, exam points and MCQs.`}
+  keywords={[
+    `BSc nursing ${semester.n} semester notes`,
+    `nursing ${semester.n} semester subjects`,
+    `BSc nursing ${semester.n} semester syllabus`,
+    `free nursing tutorials semester ${semester.n}`,
+    ...list.map((subject) => `${subject.title} notes`),
+  ]}
+  jsonLd={pageSchema}
+>
   <div class="wrap">
     <Breadcrumbs items={[{ label: `Year ${semester.year}`, href: `/year/${semester.year}/` }, { label: `Semester ${semester.n}` }]} />
     <header class="page-head">
-      <span class="eyebrow">Semester {semester.n} · Year {semester.year}</span>
-      <h1>{semester.name}</h1>
+      <span class="eyebrow">B.Sc. Nursing Semester {semester.n} · Year {semester.year}</span>
+      <h1>Semester {semester.n}: {semester.name}</h1>
       <p class="lede">{semester.focus}</p>
+      <p>
+        Study {totalChapters} chapter-wise tutorials across {list.length} subjects. Every tutorial includes
+        simple explanations, a diagram or concept map, the points examiners look for, and MCQs.
+      </p>
     </header>
 
     <ul class="grid grid-2">

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout
+  title="Editorial Policy — How Our Nursing Notes Are Written"
+  description="How The Nursing Prep researches, writes, reviews and updates its free nursing tutorials, previous year questions and mock tests. Read our editorial standards."
+  keywords={[
+    'The Nursing Prep editorial policy',
+    'nursing content review process',
+    'nursing notes sources',
+    'nursing study material accuracy',
+  ]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Editorial policy' }]} />
+    <div class="legal-page">
+      <header class="page-head">
+        <span class="eyebrow">Editorial standards</span>
+        <h1>Editorial Policy</h1>
+        <p class="lede">How we choose topics, write tutorials and keep nursing content accurate and useful.</p>
+        <p class="legal-meta">Last updated: 9 December 2026</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. Our purpose</h2>
+        <p>
+          The Nursing Prep exists to make nursing study material clear, short and exam-focused. We prioritise
+          accuracy, plain English and practical usefulness for B.Sc. Nursing students and nursing officer
+          aspirants.
+        </p>
+
+        <h2>2. What we publish</h2>
+        <ul>
+          <li>Chapter-wise nursing tutorials aligned with the INC B.Sc. Nursing curriculum (2021).</li>
+          <li>Diagrams, concept maps, tables, mnemonics and 60-second revision notes.</li>
+          <li>Previous year questions with model answers.</li>
+          <li>Free mock tests for NORCET, RRB Staff Nurse and ESIC Nursing.</li>
+          <li>Career guides and exam-preparation articles.</li>
+        </ul>
+
+        <h2>3. Sources we use</h2>
+        <p>
+          We write from the Indian Nursing Council syllabus, standard nursing textbooks, publicly available
+          exam notifications and established clinical references. We do not copy copyrighted textbook text or
+          official question papers. Where a fact can change, such as a drug dose or a programme guideline, we
+          tell readers to follow their hospital protocol and the latest official source.
+        </p>
+
+        <h2>4. How a page is prepared</h2>
+        <ol>
+          <li><strong>Plan:</strong> the topic is mapped to the correct semester, subject and chapter.</li>
+          <li><strong>Draft:</strong> a writer explains the concept in simple English and adds exam points.</li>
+          <li><strong>Check:</strong> the draft is checked against the syllabus and standard references for factual errors, missing points and unsafe wording.</li>
+          <li><strong>Format:</strong> the page is structured with headings, a diagram or table, a memory trick and MCQs.</li>
+          <li><strong>Publish and review:</strong> readers can report errors, and pages are revised when the syllabus or guidelines change.</li>
+        </ol>
+
+        <h2>5. Use of writing and editing tools</h2>
+        <p>
+          We may use writing and editing software to help draft or format content. Every published page is
+          checked by a human editor before it goes live. We remain responsible for what we publish.
+        </p>
+
+        <h2>6. Medical safety</h2>
+        <p>
+          Our content is educational and not a clinical protocol. We avoid language that could encourage unsafe
+          self-treatment or unqualified practice. We say “as prescribed” and “follow hospital policy” where a
+          clinical decision is involved.
+        </p>
+
+        <h2>7. Corrections</h2>
+        <p>
+          If you find an error, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or use the
+          <a href="/contact/">contact page</a>. Include the page URL and the correct information. We review
+          reports promptly and update the page when a correction is confirmed. Significant corrections may be
+          noted in the page’s “updated” date.
+        </p>
+
+        <h2>8. Advertising and independence</h2>
+        <p>
+          The site may display advertising in future. Advertisers do not choose, review or approve our
+          editorial content. Sponsored content, if ever published, will be clearly labelled.
+        </p>
+
+        <h2>9. Contact</h2>
+        <p>
+          Editorial questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

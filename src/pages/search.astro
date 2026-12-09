@@ -2,12 +2,27 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 ---
-<BaseLayout title="Search" description="Search every Nursing Exam Prep chapter by topic, subject or keyword.">
+<BaseLayout
+  title="Search Free Nursing Tutorials, Notes & Mock Tests"
+  description="Search every free nursing tutorial and B.Sc. Nursing chapter by topic, subject or keyword. Find notes, previous year questions and mock tests instantly."
+  keywords={[
+    'search nursing notes',
+    'free nursing tutorials search',
+    'find nursing topics',
+    'BSc nursing study material search',
+    'nursing mock test search',
+  ]}
+>
   <div class="wrap wrap-narrow">
     <Breadcrumbs items={[{ label: 'Search' }]} />
     <header class="page-head">
-      <h1>Search all topics</h1>
+      <span class="eyebrow">Search the whole library</span>
+      <h1>Search free nursing tutorials</h1>
       <p class="lede">Type a topic, a normal value, a disease or a nursing procedure. Results update as you type.</p>
+      <p>
+        Search across every B.Sc. Nursing chapter, previous year question and mock test topic. Try
+        &ldquo;vital signs&rdquo;, &ldquo;cardiac cycle&rdquo;, &ldquo;IMNCI&rdquo; or &ldquo;insulin&rdquo;.
+      </p>
     </header>
 
     <div class="searchbox">

@@ -3,27 +3,119 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, YEARS, chapterPath, parseChapterId, subjects } from '@data/subjects';
 import { CAREER_PATHS } from '@data/careers';
+import { EXAM_IDS, MOCK_EXAMS, getAvailableQuestionCount } from '@data/mock-exams';
+import { SITE } from '../consts';
 
 const chapters = await getCollection('chapters');
 const ready = chapters.length;
-const totalPlanned = subjects.reduce((sum, s) => sum + s.chapters.length, 0);
+const exams = EXAM_IDS.map((id) => MOCK_EXAMS[id]);
+const norcet = MOCK_EXAMS.norcet;
 
-const latest = chapters
-  .sort((a, b) => (a.data.updated ?? '').localeCompare(b.data.updated ?? ''))
-  .slice(0, 4);
+const popular = chapters
+  .filter((entry) => entry.data.level === 'core')
+  .slice(0, 6)
+  .map((entry) => {
+    const { semester, subjectSlug, slug } = parseChapterId(entry.id);
+    return {
+      title: entry.data.title,
+      summary: entry.data.summary,
+      href: chapterPath(semester, subjectSlug, slug),
+    };
+  });
+
+const faqs = [
+  {
+    q: 'Are the nursing tutorials on The Nursing Prep free?',
+    a: 'Yes. Every chapter, diagram, revision sheet and previous year question on The Nursing Prep is free to read. There is no login, subscription or paywall.',
+  },
+  {
+    q: 'Are the free nursing mock tests really free?',
+    a: 'Yes. You can take free nursing mock tests for NORCET, RRB Staff Nurse and ESIC Nursing as many times as you like. You get a timer, instant scoring and answer explanations without creating an account.',
+  },
+  {
+    q: 'Which nursing exams can I practise for?',
+    a: 'The mock test section currently covers NORCET (AIIMS Nursing Officer), RRB Staff Nurse and ESIC Nursing. The chapter notes also help with university B.Sc. Nursing exams and state staff nurse recruitment tests.',
+  },
+  {
+    q: 'Is the content based on the INC B.Sc. Nursing syllabus?',
+    a: 'Yes. The tutorials follow the Indian Nursing Council revised B.Sc. Nursing curriculum (2021), organised into 8 semesters and 31 subjects. Always compare with your own university syllabus because states can make small changes.',
+  },
+  {
+    q: 'Do I need an account to use the notes or mock tests?',
+    a: 'No account is needed. Open a chapter, use the search box, or start a mock test directly in your browser.',
+  },
+  {
+    q: 'Can I print or save the nursing notes for revision?',
+    a: 'Yes. Every chapter has a print button, and the pages are designed to print cleanly for personal study.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const webPageSchema = {
+  '@type': 'WebPage',
+  '@id': `${SITE.url}/#webpage`,
+  url: SITE.url,
+  name: SITE.homeTitle,
+  description: SITE.description,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: [
+    { '@type': 'Thing', name: 'Nursing education' },
+    { '@type': 'Thing', name: 'B.Sc. Nursing' },
+    { '@type': 'Thing', name: 'Nursing officer recruitment exams' },
+  ],
+  inLanguage: 'en-IN',
+};
+
+const examListSchema = {
+  '@type': 'ItemList',
+  name: 'Free nursing mock tests',
+  itemListElement: exams.map((exam, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: `Free ${exam.name} mock test`,
+    url: `${SITE.url}/mock-exams/${exam.id}/configure/`,
+  })),
+};
 ---
-<BaseLayout title="Home" description="Free B.Sc. Nursing study notes: year-wise, semester-wise and chapter-wise. Simple English, diagrams, mnemonics, exam points and MCQs.">
+
+<BaseLayout
+  title="Home"
+  description="Free nursing tutorials, B.Sc. Nursing notes, previous year questions and free nursing mock tests for NORCET, RRB Staff Nurse and ESIC. No login required."
+  keywords={[
+    'free nursing tutorials',
+    'free nursing mock test',
+    'BSc nursing notes',
+    'BSc nursing study material',
+    'NORCET mock test free',
+    'RRB staff nurse mock test',
+    'ESIC nursing mock test',
+    'nursing previous year questions',
+    'nursing MCQs with answers',
+    'nursing exam preparation online',
+  ]}
+  jsonLd={[webPageSchema, faqSchema, examListSchema]}
+>
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">INC B.Sc. Nursing · 4 years · 8 semesters</span>
-      <h1>Nursing, explained in simple English.</h1>
+      <span class="eyebrow">Free nursing tutorials · INC B.Sc. Nursing · NORCET, RRB &amp; ESIC</span>
+      <h1>Free nursing tutorials, notes and mock tests.</h1>
       <p class="lede">
-        Chapter-wise notes built for exams: a labelled diagram, a short explanation, the exact points examiners
-        ask for, a memory trick and quick MCQs. No login. No videos to load.
+        The Nursing Prep is a free study site for nursing students and staff nurse aspirants. Read
+        chapter-wise B.Sc. Nursing tutorials, revise with diagrams and mnemonics, then test yourself with
+        free nursing mock tests. No login. No paywall.
       </p>
 
       <form class="searchbar" action="/search/" method="get" role="search">
-        <label class="sr-only" for="q">Search topics</label>
+        <label class="sr-only" for="q">Search nursing topics</label>
         <input id="q" type="search" name="q" placeholder="Try: vital signs, cardiac cycle, IMNCI…" autocomplete="off" />
         <button class="btn" type="submit">Search</button>
       </form>
@@ -31,79 +123,182 @@ const latest = chapters
       <ul class="stats">
         <li><b>{SEMESTERS.length}</b><span>semesters</span></li>
         <li><b>{subjects.length}</b><span>subjects</span></li>
-        <li><b>{totalPlanned}</b><span>chapters planned</span></li>
-        <li><b>{ready}</b><span>chapters ready now</span></li>
+        <li><b>{ready}</b><span>free tutorials</span></li>
+        <li><b>{exams.length}</b><span>free mock tests</span></li>
       </ul>
+
+      <aside class="norcet-card" aria-labelledby="norcet-card-title">
+        <div class="norcet-card-main">
+          <span class="norcet-kicker">Featured free mock test</span>
+          <h2 id="norcet-card-title">{norcet.name} mock test</h2>
+          <p>
+            Timed practice for AIIMS Nursing Officer recruitment — choose 10, 25 or 50 questions with
+            instant results and answer explanations.
+          </p>
+        </div>
+        <a class="btn" href={`/mock-exams/${norcet.id}/configure/`}>Start NORCET mock test →</a>
+      </aside>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="section-head">
-      <h2>Practice with mock exam</h2>
-      <p>Test your knowledge with a full mock test based on previous year questions.</p>
-    </div>
+    <section id="tutorials">
+      <div class="section-head">
+        <h2>Free nursing tutorials, semester by semester</h2>
+        <p>
+          Every tutorial follows the same simple pattern: a plain-English explanation, a labelled diagram,
+          the exact exam points, a memory trick, a 60-second revision and MCQs. Choose your year to start.
+        </p>
+      </div>
 
-    <div class="config-card">
-      <h2>NORCET Mock Test</h2>
+      <ul class="grid grid-4">
+        {YEARS.map((year) => (
+          <li class="card year-card">
+            <span class="year-big">Year {year.n}</span>
+            <h3><a href={`/year/${year.n}/`}>{year.title}</a></h3>
+            <p>{year.tagline}</p>
+            <ul>
+              {year.semesters.map((n) => {
+                const sem = SEMESTERS.find((s) => s.n === n)!;
+                return (
+                  <li>
+                    <a href={`/sem/${n}/`}>Semester {n} — {sem.name}</a>
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <div class="section-head">
+        <h2>Popular free nursing tutorials</h2>
+        <p>High-yield chapters that students revise again and again.</p>
+      </div>
+      <ul class="grid grid-3">
+        {popular.map((item) => (
+          <li class="card">
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="mock-tests">
+      <div class="section-head">
+        <h2>Free nursing mock tests</h2>
+        <p>
+          Practise previous year nursing questions under exam conditions. Pick your exam, choose the number
+          of questions, and get instant results with explanations.
+        </p>
+      </div>
+
+      <ul class="grid grid-3">
+        {exams.map((exam) => (
+          <li class="card">
+            <span class="pill">{exam.defaultQuestions} questions</span>
+            <h3>{exam.name} mock test</h3>
+            <p><strong>{exam.fullName}</strong></p>
+            <p>{exam.description}</p>
+            <p class="note-line">
+              {exam.durationMinutes} min · {exam.markingScheme} · {getAvailableQuestionCount(exam.id)} questions available
+            </p>
+            <p>
+              <a class="btn btn-brand" href={`/mock-exams/${exam.id}/configure/`}>Start free test →</a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/mock-exams/">See all free nursing mock tests and exam patterns →</a></p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Previous year questions and quick revision</h2>
+        <p>Revise the chapter, then answer real exam-pattern questions on the same page.</p>
+      </div>
+      <ul class="grid grid-3">
+        <li class="card">
+          <h3><a href="/pyq/">Nursing previous year questions</a></h3>
+          <p>Long answers, short notes and short-answer questions with full-marks model answers, chapter by chapter.</p>
+        </li>
+        <li class="card">
+          <h3><a href="/revision/">Semester revision sheets</a></h3>
+          <p>One page per semester with the core idea of every chapter — perfect for the night before the exam.</p>
+        </li>
+        <li class="card">
+          <h3><a href="/important/">Most important concepts</a></h3>
+          <p>The 🔴 high-yield list of chapters that examiners ask most often, grouped by semester.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="careers">
+      <div class="section-head">
+        <h2>Career plan after B.Sc. Nursing</h2>
+        <p>Explore higher education, government jobs, hospital roles and other paths after your degree.</p>
+      </div>
+
+      <ul class="grid grid-3 career-grid">
+        {CAREER_PATHS.map((item) => (
+          <li class="career-card">
+            <a class="career-link" href={`/career/${item.id}/`}>
+              <h3>{item.title}</h3>
+              <span class="career-subtitle">{item.subtitle}</span>
+              <p>{item.body}</p>
+              <span class="career-arrow">▶</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Why students use The Nursing Prep</h2>
+      </div>
+      <ul class="grid grid-2">
+        <li class="card">
+          <h3>Written for exams, not for decoration</h3>
+          <p>Each tutorial tells you what to write, what examiners repeat, and which points earn marks.</p>
+        </li>
+        <li class="card">
+          <h3>Free mock tests with explanations</h3>
+          <p>Take a timed NORCET, RRB or ESIC nursing mock test and review every answer afterwards.</p>
+        </li>
+        <li class="card">
+          <h3>Simple English and clear diagrams</h3>
+          <p>Medical words are explained the first time they appear. Every chapter has a chapter map or diagram.</p>
+        </li>
+        <li class="card">
+          <h3>No login, no paywall</h3>
+          <p>Open any page and start studying. The site is built to load fast even on a slow connection.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Free nursing tutorials and mock tests: FAQs</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="callout callout-note" style="margin-top:30px">
+      <p class="callout-title">Start studying free</p>
       <p>
-        Nursing Officer Recruitment Common Eligibility Test — 90 min, 60 questions,
-        1 mark per correct answer, no negative marking.
+        Browse <a href="/#tutorials">free nursing tutorials</a>, open the <a href="/important/">most important
+        concepts</a>, or jump straight into a <a href="/mock-exams/">free nursing mock test</a>. If you spot
+        an error, please <a href="/contact/">tell us</a> so we can correct it.
       </p>
-      <a href="/mock-exams/norcet/configure" class="btn btn-brand">Start Mock Test →</a>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="section-head" id="semesters">
-      <h2>Choose your year</h2>
-      <p>Every subject, every chapter, in syllabus order.</p>
-    </div>
-
-    <ul class="grid grid-4">
-      {YEARS.map((year) => (
-        <li class="card year-card">
-          <span class="year-big">Year {year.n}</span>
-          <h3><a href={`/year/${year.n}/`}>{year.title}</a></h3>
-          <p>{year.tagline}</p>
-          <ul>
-            {year.semesters.map((n) => {
-              const sem = SEMESTERS.find((s) => s.n === n)!;
-              return (
-                <li>
-                  <a href={`/sem/${n}/`}>Semester {n} — {sem.name}</a>
-                </li>
-              );
-            })}
-          </ul>
-        </li>
-      ))}
-    </ul>
-
-    <div class="section-head">
-      <h2>Career plan after B.Sc. Nursing</h2>
-      <p>Explore career paths after completing your degree. Click any card to see details.</p>
-    </div>
-
-    <ul class="grid grid-3 career-grid">
-      {CAREER_PATHS.map((item) => (
-        <li class="career-card">
-          <a class="career-link" href={`/career/${item.id}`}>
-            <h3>{item.title}</h3>
-            <span class="career-subtitle">{item.subtitle}</span>
-            <p>{item.body}</p>
-            <span class="career-arrow">▶</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <div class="section-head">
-      <h2>Before your exam</h2>
-    </div>
-
-    <p>
-      Start with the <a href="/important/">Most important concepts</a> list, then read the{' '}
-      <a href="/revision/">semester revision sheets</a> for a fast recap.
-    </p>
+    </section>
   </div>
 </BaseLayout>

@@ -1,9 +1,19 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://example.com',
-  integrations: [mdx()],
+  site: 'https://thenursingprep.com',
+  trailingSlash: 'always',
+  compressHTML: false,
+  integrations: [
+    mdx(),
+    sitemap({
+      // Private test-taking and results pages should never appear in search.
+      filter: (page) =>
+        !page.endsWith('/404/') && !/\/mock-exams\/[^/]+\/(take|results)\/?$/.test(page),
+    }),
+  ],
   devToolbar: { enabled: false },
   vite: {
     resolve: {

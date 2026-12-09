@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout
+  title="Terms & Conditions"
+  description="Terms and conditions for using The Nursing Prep. Read the rules for using our free nursing tutorials, notes and mock tests."
+  keywords={[
+    'The Nursing Prep terms',
+    'nursing website terms and conditions',
+    'free nursing tutorials terms of use',
+  ]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Terms & conditions' }]} />
+    <div class="legal-page">
+      <header class="page-head">
+        <span class="eyebrow">Legal</span>
+        <h1>Terms &amp; Conditions</h1>
+        <p class="lede">These terms govern your use of The Nursing Prep website and its free study material.</p>
+        <p class="legal-meta">Effective date: 9 December 2026 · Last updated: 9 December 2026</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. Acceptance of these terms</h2>
+        <p>
+          By accessing <a href={SITE.url}>{SITE.domain}</a>, you agree to these Terms &amp; Conditions and our
+          <a href="/privacy-policy/">Privacy Policy</a>. If you do not agree, please do not use the site.
+        </p>
+
+        <h2>2. Educational purpose only</h2>
+        <p>
+          The Nursing Prep provides study notes, practice questions and mock tests for educational purposes.
+          The content is not medical advice, a diagnosis, a treatment protocol, or a substitute for clinical
+          training, supervision or professional judgement. See our <a href="/disclaimer/">disclaimer</a>.
+        </p>
+
+        <h2>3. No affiliation</h2>
+        <p>
+          The Nursing Prep is independent. We are not affiliated with, endorsed by, or sponsored by the Indian
+          Nursing Council, AIIMS, the Railway Recruitment Board, ESIC, any university, hospital or government
+          body. Exam names and syllabus references are used only to describe the topics covered.
+        </p>
+
+        <h2>4. Intellectual property</h2>
+        <p>
+          Unless otherwise stated, the text, diagrams, design and code on this site are owned by The Nursing
+          Prep and are protected by copyright. You may read, print and share links for personal, non-commercial
+          study. You may not republish, sell, scrape, or systematically copy substantial parts of the site
+          without our written permission.
+        </p>
+        <p>
+          Short quotations for teaching, review or news reporting may be allowed under applicable law, with a
+          link back to the original page.
+        </p>
+
+        <h2>5. Permitted use</h2>
+        <ul>
+          <li>Use the site for your own study and exam preparation.</li>
+          <li>Print chapters for personal revision.</li>
+          <li>Share links with classmates, teachers or colleagues.</li>
+        </ul>
+
+        <h2>6. Prohibited use</h2>
+        <ul>
+          <li>Copying or republishing content as your own or for commercial use.</li>
+          <li>Using bots, scrapers or automated tools to harvest content.</li>
+          <li>Attempting to disrupt, overload or gain unauthorised access to the site.</li>
+          <li>Uploading or transmitting malware, spam or unlawful material.</li>
+          <li>Using the site in a way that infringes another person’s rights.</li>
+        </ul>
+
+        <h2>7. User submissions</h2>
+        <p>
+          If you send us corrections, suggestions or other content, you confirm that you have the right to
+          share it and grant us permission to use it to improve the site. Do not send confidential patient
+          information or material you do not own.
+        </p>
+
+        <h2>8. Third-party links and advertising</h2>
+        <p>
+          The site may contain links to third-party websites and may display advertising. We do not control
+          those websites or advertisements and are not responsible for their content, products or privacy
+          practices. Clicking an ad or external link is at your own risk.
+        </p>
+
+        <h2>9. Accuracy and availability</h2>
+        <p>
+          We work to keep the content accurate and up to date, but syllabi, guidelines and exam patterns
+          change. We do not guarantee that every page is complete, current or error-free. The site is provided
+          on an “as is” and “as available” basis, and we may change, suspend or remove any part without notice.
+        </p>
+
+        <h2>10. Limitation of liability</h2>
+        <p>
+          To the maximum extent permitted by law, The Nursing Prep and its team will not be liable for any
+          direct, indirect, incidental, consequential or special loss arising from your use of, or inability
+          to use, the site or its content. This includes loss related to exam results, clinical decisions or
+          reliance on any information on the site.
+        </p>
+
+        <h2>11. Indemnity</h2>
+        <p>
+          You agree to indemnify and hold harmless The Nursing Prep and its team from any claim, loss or
+          expense arising from your breach of these terms or your misuse of the site.
+        </p>
+
+        <h2>12. Governing law</h2>
+        <p>
+          These terms are governed by the laws of India. Any dispute will be subject to the jurisdiction of
+          the competent courts in India. If any provision is found unenforceable, the remaining provisions
+          will continue to apply.
+        </p>
+
+        <h2>13. Changes to these terms</h2>
+        <p>
+          We may update these terms from time to time. The revised version will be posted on this page with a
+          new effective date. Continued use of the site after an update means you accept the revised terms.
+        </p>
+
+        <h2>14. Contact</h2>
+        <p>
+          Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or use the
+          <a href="/contact/">contact page</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

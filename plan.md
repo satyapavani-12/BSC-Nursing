@@ -1,6 +1,6 @@
-# Nursing Exam Prep — Master Plan & Status
+# The Nursing Prep — Master Plan & Status
 
-**Site:** Astro static build · `/home/pavani/Documents/Nursing`
+**Site:** Astro static build · https://thenursingprep.com
 **Curriculum:** INC B.Sc. Nursing (2021) · 4 years · 8 semesters · 31 subjects · 257 chapter slots
 **Local preview:** `npm run dev` → http://localhost:4321
 

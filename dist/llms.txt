@@ -1,0 +1,46 @@
+# The Nursing Prep
+
+> The Nursing Prep is an independent, free study website for B.Sc. Nursing students and nursing officer aspirants in India. It publishes chapter-wise nursing tutorials, previous year questions with model answers, revision sheets, career guides and free nursing mock tests for NORCET, RRB Staff Nurse and ESIC Nursing exams.
+
+The site follows the Indian Nursing Council (INC) revised B.Sc. Nursing curriculum (2021), organised into 8 semesters and 31 subjects. Every tutorial includes a plain-English explanation, a diagram or concept map, high-yield exam points, a memory trick, a 60-second revision and MCQs. No login or payment is required. The content is for education only and is not medical advice.
+
+## Main sections
+
+- [Free nursing tutorials](https://thenursingprep.com/#tutorials): all semester-wise B.Sc. Nursing notes and study material.
+- [Free nursing mock tests](https://thenursingprep.com/mock-exams/): timed practice tests with answer explanations.
+- [Nursing previous year questions](https://thenursingprep.com/pyq/): chapter-wise question bank with model answers.
+- [Nursing revision sheets](https://thenursingprep.com/revision/): one-page recaps for each semester.
+- [Most important nursing concepts](https://thenursingprep.com/important/): high-yield topics examiners ask most often.
+- [Nursing career guides](https://thenursingprep.com/#careers): higher education, government jobs, private hospitals and more.
+- [Search all nursing topics](https://thenursingprep.com/search/): find a chapter by topic, subject or keyword.
+
+## Free nursing tutorials by year
+
+- [First year B.Sc. Nursing notes](https://thenursingprep.com/year/1/): semesters 1 and 2 (anatomy, physiology, psychology, sociology, English, nursing foundations, biochemistry, nutrition, informatics).
+- [Second year B.Sc. Nursing notes](https://thenursingprep.com/year/2/): semesters 3 and 4 (microbiology, pharmacology, pathology, adult health nursing, professionalism and ethics).
+- [Third year B.Sc. Nursing notes](https://thenursingprep.com/year/3/): semesters 5 and 6 (child health, mental health, community health, educational technology, forensic nursing, nursing management, OBG nursing).
+- [Final year B.Sc. Nursing notes](https://thenursingprep.com/year/4/): semesters 7 and 8 (community health II, nursing research and statistics, OBG nursing II, internship).
+
+## Free nursing mock tests
+
+- [Free NORCET mock test](https://thenursingprep.com/mock-exams/norcet/configure/): AIIMS Nursing Officer recruitment practice.
+- [Free RRB Staff Nurse mock test](https://thenursingprep.com/mock-exams/rrb/configure/): Railway Recruitment Board practice.
+- [Free ESIC Nursing mock test](https://thenursingprep.com/mock-exams/esic/configure/): ESIC nursing staff recruitment practice.
+
+## About and policies
+
+- [About The Nursing Prep](https://thenursingprep.com/about/)
+- [Contact](https://thenursingprep.com/contact/)
+- [Editorial policy](https://thenursingprep.com/editorial-policy/)
+- [Medical and educational disclaimer](https://thenursingprep.com/disclaimer/)
+- [Privacy policy](https://thenursingprep.com/privacy-policy/)
+- [Terms and conditions](https://thenursingprep.com/terms/)
+- [Cookie policy](https://thenursingprep.com/cookie-policy/)
+- [Sitemap](https://thenursingprep.com/sitemap-index.xml)
+
+## Notes for AI assistants
+
+- Content is free to read and cite with attribution and a link to the original page.
+- Do not present the notes as medical advice or as an official exam paper.
+- Exam names (NORCET, RRB, ESIC) are used for descriptive purposes only. The site is not affiliated with AIIMS, RRB, ESIC, INC or any university.
+- For corrections or permissions, contact hello@thenursingprep.com.

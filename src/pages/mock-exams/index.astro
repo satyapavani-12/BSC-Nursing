@@ -1,25 +1,96 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { MOCK_EXAMS, EXAM_IDS, getAvailableQuestionCount } from '@data/mock-exams';
+import { SITE } from '../../consts';
 
 const exams = EXAM_IDS.map((id) => MOCK_EXAMS[id]);
+
+const faqs = [
+  {
+    q: 'Are these nursing mock tests free?',
+    a: 'Yes. All NORCET, RRB Staff Nurse and ESIC nursing mock tests on The Nursing Prep are free. You can retake them as many times as you want without creating an account.',
+  },
+  {
+    q: 'How many questions are in each free nursing mock test?',
+    a: 'You choose. Each test lets you attempt 10, 25 or 50 questions (depending on the available question bank) with an optional timer.',
+  },
+  {
+    q: 'Do the mock tests follow the real exam pattern?',
+    a: 'The tests use the published duration, marking scheme and question style for each exam. They are practice tests, not official question papers, so always check the latest notification from the recruiting body.',
+  },
+  {
+    q: 'Will I get explanations after submitting a mock test?',
+    a: 'Yes. After you submit, you get your score, percentage, time taken and a question-by-question answer review with explanations where available.',
+  },
+  {
+    q: 'Which exam should I practise first?',
+    a: 'If you are preparing for AIIMS Nursing Officer posts, start with NORCET. For Indian Railways, choose RRB Staff Nurse. For ESIC hospitals, choose ESIC Nursing. You can practise all three for broader revision.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const collectionSchema = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/mock-exams/#webpage`,
+  url: `${SITE.url}/mock-exams/`,
+  name: 'Free Nursing Mock Test — NORCET, RRB & ESIC',
+  description:
+    'Free online nursing mock tests for NORCET, RRB Staff Nurse and ESIC Nursing exams with timed practice and answer explanations.',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: 'Free nursing mock test' },
+  inLanguage: 'en-IN',
+};
+
+const examListSchema = {
+  '@type': 'ItemList',
+  name: 'Free nursing mock tests by exam',
+  itemListElement: exams.map((exam, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: `Free ${exam.name} mock test`,
+    url: `${SITE.url}/mock-exams/${exam.id}/configure/`,
+  })),
+};
 ---
 
-<BaseLayout title="Mock Exams - NORCET, RRB, ESIC | Nursing Exam Prep" description="Practice previous year questions for NORCET, RRB Staff Nurse, and ESIC Nursing exams with timed mock tests.">
+<BaseLayout
+  title="Free Nursing Mock Test — NORCET, RRB & ESIC Online Practice"
+  description="Take free nursing mock tests for NORCET, RRB Staff Nurse and ESIC Nursing exams. Timed MCQs, previous year questions, instant results and answer explanations. No login."
+  keywords={[
+    'free nursing mock test',
+    'free nursing mock test online',
+    'NORCET mock test free',
+    'RRB staff nurse mock test',
+    'ESIC nursing mock test',
+    'nursing officer exam mock test',
+    'free nursing practice questions',
+    'nursing MCQ test series',
+  ]}
+  jsonLd={[collectionSchema, faqSchema, examListSchema]}
+>
   <div class="wrap">
     <header class="page-head">
-      <span class="eyebrow">Mock Test Series</span>
-      <h1>📋 Mock Exams</h1>
+      <span class="eyebrow">Free nursing mock test series</span>
+      <h1>Free nursing mock tests for NORCET, RRB &amp; ESIC</h1>
       <p class="lede">
-        Practice with previous year questions for NORCET, RRB Staff Nurse, and ESIC Nursing exams.
-        Select your exam, choose the number of questions, and test yourself under real exam conditions.
+        Practice free nursing mock tests built around previous year questions and the real exam pattern.
+        Choose NORCET, RRB Staff Nurse or ESIC Nursing, set your question count and timer, then review every
+        answer with an explanation. No login and no payment.
       </p>
     </header>
 
     <section class="exam-grid" style="margin-top:30px">
       <div class="section-head">
-        <h2>Choose Your Mock Exam</h2>
-        <p>Each exam includes real exam pattern, timing, and marking scheme.</p>
+        <h2>Choose your free mock test</h2>
+        <p>Each exam includes the exam pattern, timing, marking scheme and a free online test.</p>
       </div>
 
       <ul class="grid grid-3">
@@ -34,40 +105,119 @@ const exams = EXAM_IDS.map((id) => MOCK_EXAMS[id]);
               <li><strong>Duration:</strong> {exam.durationMinutes} min</li>
               <li><strong>Questions:</strong> Up to {getAvailableQuestionCount(exam.id)}</li>
               <li><strong>Marking:</strong> {exam.markingScheme}</li>
-              <li><strong>Negative Marking:</strong> {exam.negativeMarking}</li>
+              <li><strong>Negative marking:</strong> {exam.negativeMarking}</li>
             </ul>
             <p class="exam-desc">{exam.description}</p>
-            <a href={`/mock-exams/${exam.id}/configure`} class="btn btn-brand" style="display:inline-block; margin-top:12px; text-align:center; width:100%;">
-              Start Mock Test
+            <a href={`/mock-exams/${exam.id}/configure/`} class="btn btn-brand" style="display:inline-block; margin-top:12px; text-align:center; width:100%;">
+              Start free mock test
             </a>
           </li>
         ))}
       </ul>
     </section>
 
+    <section style="margin-top:40px">
+      <div class="section-head">
+        <h2>Exam-wise free nursing mock tests</h2>
+        <p>Pick the test that matches your target recruitment exam.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><a href="/mock-exams/norcet/configure/">NORCET mock test</a></h3>
+          <p>
+            The Nursing Officer Recruitment Common Eligibility Test is conducted by AIIMS for nursing officer
+            posts across AIIMS institutes and other central hospitals. Practise NORCET-style nursing MCQs on
+            medical-surgical, community, paediatric, psychiatric and obstetric nursing.
+          </p>
+          <p><a href="/mock-exams/norcet/configure/">Start NORCET mock test →</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="/mock-exams/rrb/configure/">RRB Staff Nurse mock test</a></h3>
+          <p>
+            Railway Recruitment Board staff nurse papers test core nursing knowledge along with general
+            awareness, arithmetic and reasoning. Use this free RRB Staff Nurse mock test to practise the
+            nursing section under time pressure.
+          </p>
+          <p><a href="/mock-exams/rrb/configure/">Start RRB mock test →</a></p>
+        </article>
+        <article class="card">
+          <h3><a href="/mock-exams/esic/configure/">ESIC Nursing mock test</a></h3>
+          <p>
+            ESIC recruits nursing staff for its hospitals and dispensaries across India. This free ESIC
+            Nursing mock test covers the nursing and clinical topics asked in the written exam.
+          </p>
+          <p><a href="/mock-exams/esic/configure/">Start ESIC mock test →</a></p>
+        </article>
+      </div>
+    </section>
+
     <section class="exam-info" style="margin-top:40px">
       <div class="section-head">
-        <h2>How Mock Tests Work</h2>
+        <h2>How the free nursing mock tests work</h2>
       </div>
       <ol class="grid grid-3">
         <li class="card">
-          <h3>1. Select Exam</h3>
-          <p>Choose NORCET, RRB, or ESIC based on your target recruitment exam.</p>
+          <h3>1. Select exam</h3>
+          <p>Choose NORCET, RRB or ESIC based on your target recruitment exam.</p>
         </li>
         <li class="card">
-          <h3>2. Configure Test</h3>
+          <h3>2. Configure test</h3>
           <p>Set the number of questions and timer to match the real exam pattern.</p>
         </li>
         <li class="card">
-          <h3>3. Take Test</h3>
-          <p>Answer MCQs under timed conditions. Auto-submit when time ends.</p>
+          <h3>3. Take test</h3>
+          <p>Answer MCQs under timed conditions. The test submits automatically when time ends.</p>
         </li>
         <li class="card">
-          <h3>4. Review Results</h3>
-          <p>Get your score, percentage, and detailed answer explanations.</p>
+          <h3>4. Review results</h3>
+          <p>Get your score, percentage and a detailed answer review with explanations.</p>
         </li>
       </ol>
     </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Why practise with a free nursing mock test?</h2>
+      </div>
+      <ul class="grid grid-2">
+        <li class="card">
+          <h3>Learn time management</h3>
+          <p>A timer trains you to spend the right amount of time on each nursing MCQ instead of losing marks to the clock.</p>
+        </li>
+        <li class="card">
+          <h3>Find weak topics early</h3>
+          <p>The answer review shows exactly which subjects need another revision before exam day.</p>
+        </li>
+        <li class="card">
+          <h3>Revise previous year questions</h3>
+          <p>Questions are drawn from previous year papers and chapter MCQs so you practise what is actually asked.</p>
+        </li>
+        <li class="card">
+          <h3>Build exam confidence</h3>
+          <p>Repeated practice under exam conditions reduces anxiety and improves accuracy.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Free nursing mock test FAQs</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <p class="note-line mt-3">
+      These are practice tests prepared for learning. They are not official question papers and are not
+      affiliated with AIIMS, RRB, ESIC or any government body. Always check the latest official notification.
+    </p>
   </div>
 </BaseLayout>
 

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout
+  title="Contact The Nursing Prep"
+  description="Contact The Nursing Prep for corrections, content requests, copyright concerns or advertising enquiries. Email us and we will reply within a few working days."
+  keywords={[
+    'contact The Nursing Prep',
+    'nursing website contact',
+    'report nursing notes error',
+    'nursing content correction',
+  ]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Contact' }]} />
+    <div class="legal-page">
+      <header class="page-head">
+        <span class="eyebrow">Contact</span>
+        <h1>Contact The Nursing Prep</h1>
+        <p class="lede">
+          We welcome corrections, content requests, copyright concerns and advertising enquiries.
+        </p>
+        <p class="legal-meta">Last updated: 9 December 2026</p>
+      </header>
+
+      <div class="prose">
+        <h2>Email us</h2>
+        <p>
+          Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We usually reply within 2–3 working days.
+        </p>
+
+        <h2>Report an error or outdated content</h2>
+        <p>Please include:</p>
+        <ul>
+          <li>The page URL or chapter name.</li>
+          <li>The sentence, diagram or answer that needs correction.</li>
+          <li>The correct information and, if possible, a standard textbook or official source.</li>
+        </ul>
+        <p>
+          We review every report. If the correction is valid, we update the page and add it to our revision
+          log.
+        </p>
+
+        <h2>Request a topic</h2>
+        <p>
+          If a chapter you need is missing, tell us the subject, semester and topic. We use reader requests
+          when planning new tutorials.
+        </p>
+
+        <h2>Copyright concerns</h2>
+        <p>
+          If you believe content on this site infringes your copyright, email us with the page URL, a
+          description of the material and proof of ownership. We will review the claim and remove or amend
+          the material where appropriate.
+        </p>
+
+        <h2>Advertising and sponsorship</h2>
+        <p>
+          For advertising or sponsorship enquiries, use the same email address with “Advertising” in the
+          subject line. Advertising does not affect our editorial content.
+        </p>
+
+        <h2>What we cannot help with</h2>
+        <p>
+          We cannot give medical advice, diagnose a patient, or answer urgent clinical questions. If you need
+          medical help, contact a qualified healthcare professional or your local emergency service. For exam
+          notifications and official dates, always check the recruiting body’s website.
+        </p>
+
+        <h2>Privacy</h2>
+        <p>
+          When you email us, we receive your email address and message. We use it only to reply and to improve
+          the site. See our <a href="/privacy-policy/">privacy policy</a> for details.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -22,11 +22,10 @@ if (!examConfig) {
 const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer !== -1);
 ---
 
-<BaseLayout title={`Mock Test Results - ${examConfig.name} | Nursing Exam Prep`} description={`Your mock test results for ${examConfig.fullName}.`}>
+<BaseLayout title={`${examConfig.name} Mock Test Results`} description={`Your ${examConfig.fullName} mock test score and answer review.`} noindex>
   <div class="wrap">
     <Breadcrumbs
       items={[
-        { label: 'Home', href: '/' },
         { label: 'Mock Exams', href: '/mock-exams/' },
         { label: examConfig.name },
         { label: 'Results' },

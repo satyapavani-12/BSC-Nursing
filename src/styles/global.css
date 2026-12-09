@@ -1,4 +1,4 @@
-/* Nursing Exam Prep — one small stylesheet, no frameworks, no web fonts. */
+/* The Nursing Prep — one small stylesheet, no frameworks, no web fonts. */
 
 :root {
   --bg: #ffffff;
@@ -373,6 +373,62 @@ main {
 .stats span {
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* ---------- featured NORCET card ---------- */
+
+.norcet-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  max-width: 760px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.norcet-card-main {
+  min-width: 0;
+}
+
+.norcet-kicker {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+
+.norcet-card h2 {
+  margin: 0 0 3px;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.norcet-card p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.norcet-card .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .norcet-card .btn {
+    width: 100%;
+  }
 }
 
 /* ---------- cards & grids ---------- */
@@ -1232,11 +1288,159 @@ mark {
 }
 
 .footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 40px;
-  justify-content: space-between;
+  display: grid;
+  gap: 26px 40px;
+  grid-template-columns: 1fr;
 }
+
+@media (min-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  }
+}
+
+.footer-brand p {
+  max-width: 46ch;
+}
+
+.footer-title {
+  margin: 0 0 8px;
+  font-weight: 750;
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0 0 5px;
+}
+
+.footer-links a,
+.footer-link-button {
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-link-button:hover {
+  text-decoration: underline;
+}
+
+.footer-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- cookie consent ---------- */
+
+.cookie-banner {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 80;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -10px 30px -20px rgba(18, 33, 29, 0.4);
+  padding: 16px;
+}
+
+.cookie-inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.cookie-inner p {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- ads ---------- */
+
+.ad-slot {
+  margin: 26px 0;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: #fbfdfc;
+  text-align: center;
+}
+
+.ad-slot-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- legal / informational pages ---------- */
+
+.legal-page {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.legal-page .prose {
+  max-width: none;
+}
+
+.legal-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: -6px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+.faq-list details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 12px 16px;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.faq-list details[open] summary {
+  margin-bottom: 8px;
+}
+
+.faq-list p {
+  margin: 0;
+  color: var(--muted);
+}
+
 
 .site-footer a {
   color: var(--brand-dark);

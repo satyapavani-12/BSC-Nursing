@@ -2,10 +2,23 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, chapterPath, parseChapterId, subjects } from '@data/subjects';
-import { getPyq, pyqChapterCount, pyqQuestionCount } from '@data/pyq';
+import { getPyq, pyqQuestionCount } from '@data/pyq';
+import { SITE } from '../../consts';
 
 const chapters = await getCollection('chapters');
 const byId = new Map(chapters.map((entry) => [entry.id, entry]));
+
+const pageSchema = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/pyq/#webpage`,
+  url: `${SITE.url}/pyq/`,
+  name: 'Nursing Previous Year Questions — Free B.Sc. Nursing Question Bank',
+  description:
+    'Chapter-wise previous year exam questions for B.Sc. Nursing with long answers, short notes and short answers.',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: 'Nursing previous year questions' },
+  inLanguage: 'en-IN',
+};
 
 const readyChapterCount = chapters.filter((entry) => getPyq(entry.id).length > 0).length;
 
@@ -38,16 +51,33 @@ const totalChaptersWithPyq = semesters.reduce(
 ---
 
 <BaseLayout
-  title="Previous Year Questions"
-  description="Chapter-wise previous year exam questions for B.Sc. Nursing — long answers, short notes and short answers, ready for full-marks model answers."
+  title="Nursing Previous Year Questions — Free B.Sc. Question Bank"
+  description="Chapter-wise nursing previous year questions for B.Sc. Nursing — long answers, short notes and short answers with model answers. Free to study, no login."
+  keywords={[
+    'nursing previous year questions',
+    'BSc nursing previous year question papers',
+    'nursing exam questions with answers',
+    'nursing model answers',
+    'BSc nursing question bank',
+    'nursing long answer questions',
+    'nursing short notes',
+    'free nursing question bank',
+  ]}
+  jsonLd={pageSchema}
 >
   <div class="wrap">
     <header class="page-head">
-      <span class="eyebrow">Exam question bank · INC B.Sc. Nursing</span>
-      <h1>📝 Previous Year Questions</h1>
+      <span class="eyebrow">Free question bank · INC B.Sc. Nursing</span>
+      <h1>📝 Nursing previous year questions</h1>
       <p class="lede">
         Chapter-wise questions set in the pattern of university and college papers. Every question is linked
-        to the chapter that answers it. Detailed full-marks model answers will be added question by question.
+        to the chapter that answers it, and most questions include a full-marks model answer you can study
+        before the exam.
+      </p>
+      <p>
+        Use this question bank after revising a chapter: read the question, write your answer, then compare it
+        with the model answer. The questions cover long essays, short notes and 3-mark short answers across
+        all 8 semesters.
       </p>
       <ul class="stats" style="margin-top:18px">
         <li><b>{readyChapterCount}</b><span>chapters covered</span></li>

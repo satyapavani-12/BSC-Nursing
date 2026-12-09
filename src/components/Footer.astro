@@ -1,22 +1,48 @@
 ---
+import { SITE } from '../consts';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
-      <p><strong>Nursing Exam Prep</strong> — free, plain-language study notes for B.Sc. Nursing students.</p>
+    <div class="footer-brand">
+      <p><strong>{SITE.name}</strong> — free nursing tutorials, B.Sc. Nursing notes and free nursing mock tests.</p>
       <p class="note-line">
-        Based on the Indian Nursing Council revised B.Sc. Nursing curriculum (2021). Always cross-check with
-        your own university syllabus, textbooks and clinical guidelines before exams or practice.
+        Independent study resource. Not affiliated with the Indian Nursing Council, AIIMS, RRB, ESIC, or any
+        university. Always cross-check with your own syllabus, textbooks and hospital protocols.
       </p>
+      <p class="note-line">© {year} {SITE.name}. All rights reserved.</p>
     </div>
-    <div>
-      <p>
-        <a href="/important/">Most important concepts</a><br />
-        <a href="/revision/">Revision sheets</a><br />
-        <a href="/search/">Search everything</a>
-      </p>
-      <p class="note-line">© {year} Nursing Exam Prep · Made for students, not for profit.</p>
-    </div>
+
+    <nav aria-label="Free study resources">
+      <p class="footer-title">Free resources</p>
+      <ul class="footer-links">
+        <li><a href="/#tutorials">Free nursing tutorials</a></li>
+        <li><a href="/mock-exams/">Free nursing mock tests</a></li>
+        <li><a href="/pyq/">Previous year questions</a></li>
+        <li><a href="/revision/">Revision sheets</a></li>
+        <li><a href="/important/">Most important concepts</a></li>
+        <li><a href="/search/">Search all topics</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="About the site">
+      <p class="footer-title">The Nursing Prep</p>
+      <ul class="footer-links">
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial-policy/">Editorial policy</a></li>
+        <li><a href="/disclaimer/">Medical disclaimer</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Legal">
+      <p class="footer-title">Legal</p>
+      <ul class="footer-links">
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms &amp; conditions</a></li>
+        <li><a href="/cookie-policy/">Cookie policy</a></li>
+        <li><button type="button" class="footer-link-button" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </nav>
   </div>
 </footer>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout
+  title="Cookie Policy"
+  description="How The Nursing Prep uses cookies and local storage, including Google AdSense advertising cookies and how to manage your choices."
+  keywords={[
+    'The Nursing Prep cookie policy',
+    'nursing website cookies',
+    'Google AdSense cookies',
+    'manage advertising cookies',
+  ]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Cookie policy' }]} />
+    <div class="legal-page">
+      <header class="page-head">
+        <span class="eyebrow">Legal</span>
+        <h1>Cookie Policy</h1>
+        <p class="lede">What cookies and local storage are used on The Nursing Prep, and how you can control them.</p>
+        <p class="legal-meta">Effective date: 9 December 2026 · Last updated: 9 December 2026</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. What are cookies?</h2>
+        <p>
+          Cookies are small text files that a website stores in your browser. They help a site remember your
+          choices and can help measure traffic or show advertising. Similar technologies include local storage
+          and session storage, which store data in your browser without sending it to the server on every
+          request.
+        </p>
+
+        <h2>2. Essential storage we use</h2>
+        <p>
+          We store your cookie choice in local storage under the key <code>tnp-cookie-consent</code>. We also
+          use session storage to keep your mock test answers and results while you are on the site. This
+          storage is necessary for the site to work and is not used to identify you personally.
+        </p>
+
+        <h2>3. Analytics</h2>
+        <p>
+          We do not currently use third-party analytics cookies. If we add privacy-friendly analytics in
+          future, this policy will be updated and, where required, we will ask for your consent before setting
+          non-essential cookies.
+        </p>
+
+        <h2>4. Advertising cookies (Google AdSense)</h2>
+        <p>
+          When advertising is enabled, third-party vendors, including Google, may use cookies to serve ads
+          based on your prior visits to this website or other websites. Google’s use of advertising cookies
+          enables it and its partners to serve ads to you based on your visit to this site and/or other sites
+          on the Internet.
+        </p>
+        <ul>
+          <li>
+            You can opt out of personalised advertising by visiting
+            <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a>.
+          </li>
+          <li>
+            You can opt out of some third-party vendors’ use of cookies for personalised advertising at
+            <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">www.aboutads.info/choices</a>.
+          </li>
+          <li>
+            Learn more at
+            <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">How Google uses data from partner sites</a>.
+          </li>
+        </ul>
+        <p>
+          Advertising cookies are non-essential. Where required by law, we ask for consent before setting
+          them. Rejecting non-essential cookies does not block the study content or mock tests.
+        </p>
+
+        <h2>5. Managing cookies</h2>
+        <p>
+          You can change your choice at any time with the “Cookie settings” link in the footer. You can also
+          block or delete cookies in your browser settings. Blocking all cookies may affect how some parts of
+          the site work.
+        </p>
+
+        <h2>6. Do Not Track</h2>
+        <p>
+          Browsers may send a “Do Not Track” signal. There is no common industry standard for responding to it,
+          so we rely on the consent banner and your browser settings instead.
+        </p>
+
+        <h2>7. Changes to this policy</h2>
+        <p>
+          We may update this Cookie Policy when our tools or the law change. The effective date at the top
+          will be revised.
+        </p>
+
+        <h2>8. Contact</h2>
+        <p>
+          Questions about cookies: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. See also our
+          <a href="/privacy-policy/">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

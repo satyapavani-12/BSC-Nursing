@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { YEARS, SEMESTERS, subjectsForSemester, semPath } from '@data/subjects';
+import { SITE } from '../../consts';
 
 export function getStaticPaths() {
   return YEARS.map((year) => ({ params: { year: String(year.n) }, props: { year } }));
@@ -9,13 +10,36 @@ export function getStaticPaths() {
 
 const { year } = Astro.props;
 const sems = year.semesters.map((n) => SEMESTERS.find((s) => s.n === n)!);
+const subjectCount = sems.reduce((sum, sem) => sum + subjectsForSemester(sem.n).length, 0);
+
+const pageSchema = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/year/${year.n}/#webpage`,
+  url: `${SITE.url}/year/${year.n}/`,
+  name: `B.Sc. Nursing ${year.title} Notes`,
+  description: `Semester-wise B.Sc. Nursing subjects and free tutorials for ${year.title}.`,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: `B.Sc. Nursing ${year.title}` },
+  inLanguage: 'en-IN',
+};
 ---
-<BaseLayout title={`Year ${year.n} — ${year.title}`} description={`Semester-wise B.Sc. Nursing subjects and chapters for ${year.title}.`}>
+
+<BaseLayout
+  title={`B.Sc. Nursing ${year.title} Notes — Semesters ${year.semesters.join(' & ')}`}
+  description={`Free B.Sc. Nursing ${year.title} notes and tutorials. Browse ${subjectCount} subjects across semester ${year.semesters.join(' and ')}.`}
+  keywords={[
+    `BSc nursing ${year.title} notes`,
+    `BSc nursing ${year.title} subjects`,
+    `BSc nursing semester ${year.semesters.join(' and ')} notes`,
+    `free nursing tutorials ${year.title}`,
+  ]}
+  jsonLd={pageSchema}
+>
   <div class="wrap">
     <Breadcrumbs items={[{ label: `Year ${year.n}` }]} />
     <header class="page-head">
       <span class="eyebrow">{year.tagline}</span>
-      <h1>Year {year.n}: {year.title}</h1>
+      <h1>{year.title}: B.Sc. Nursing notes</h1>
       <p class="lede">Two semesters. Each subject is split into short chapters you can finish in one sitting.</p>
     </header>
 

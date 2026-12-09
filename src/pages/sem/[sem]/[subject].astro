@@ -4,6 +4,7 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import { subjects, chapterPath, parseChapterId, semPath } from '@data/subjects';
 import { getPyq } from '@data/pyq';
+import { SITE } from '../../../consts';
 
 export function getStaticPaths() {
   return subjects.map((subject) => ({
@@ -19,8 +20,33 @@ const readyIds = new Set(all.map((c) => {
   return `${p.semester}/${p.subjectSlug}/${p.slug}`;
 }));
 const ready = subject.chapters.filter((ch) => readyIds.has(`${subject.semester}/${subject.slug}/${ch.slug}`)).length;
+
+const pageSchema = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE.url}/sem/${subject.semester}/${subject.slug}/#webpage`,
+  url: `${SITE.url}/sem/${subject.semester}/${subject.slug}/`,
+  name: `${subject.title} Notes — B.Sc. Nursing Semester ${subject.semester}`,
+  description: `${subject.blurb} Free chapter-wise notes and MCQs for ${subject.title}.`,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: subject.title },
+  inLanguage: 'en-IN',
+};
 ---
-<BaseLayout title={`${subject.title} (Semester ${subject.semester})`} description={`${subject.blurb} Chapter-wise notes for ${subject.title}, B.Sc. Nursing Semester ${subject.semester}.`}>
+
+<BaseLayout
+  title={`${subject.title} Notes — B.Sc. Nursing Semester ${subject.semester}`}
+  description={`${subject.blurb} Free chapter-wise ${subject.title} notes, diagrams, exam points and MCQs for B.Sc. Nursing Semester ${subject.semester}.`}
+  keywords={[
+    `${subject.title} notes`,
+    `${subject.title} BSc nursing`,
+    `${subject.title} nursing notes`,
+    `${subject.title} MCQ`,
+    `${subject.title} previous year questions`,
+    `BSc nursing semester ${subject.semester} ${subject.title}`,
+    `free ${subject.title} study material`,
+  ]}
+  jsonLd={pageSchema}
+>
   <div class="wrap">
     <Breadcrumbs
       items={[
@@ -32,8 +58,13 @@ const ready = subject.chapters.filter((ch) => readyIds.has(`${subject.semester}/
 
     <header class="page-head">
       <span class="eyebrow">{subject.code} · Semester {subject.semester}</span>
-      <h1>{subject.title}</h1>
+      <h1>{subject.title} Notes</h1>
       <p class="lede">{subject.blurb}</p>
+      <p>
+        These free {subject.title} notes are written for B.Sc. Nursing Semester {subject.semester} exams.
+        Each chapter includes a simple explanation, a diagram or concept map, high-yield exam points,
+        previous year questions and MCQs.
+      </p>
       <ul class="chips">
         <li><span class="pill">{subject.credits}</span></li>
         <li><span class:list={['pill', subject.exam === 'University' ? 'pill-core' : 'pill-support']}>{subject.exam} exam</span></li>

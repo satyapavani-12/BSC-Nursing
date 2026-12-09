@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout
+  title="Medical & Educational Disclaimer"
+  description="The Nursing Prep is an educational study resource, not medical advice. Read our disclaimer about accuracy, exam results and clinical use."
+  keywords={[
+    'nursing website disclaimer',
+    'educational disclaimer',
+    'nursing notes accuracy',
+    'not medical advice',
+  ]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Disclaimer' }]} />
+    <div class="legal-page">
+      <header class="page-head">
+        <span class="eyebrow">Legal</span>
+        <h1>Medical &amp; Educational Disclaimer</h1>
+        <p class="lede">Please read this page before relying on any information on The Nursing Prep.</p>
+        <p class="legal-meta">Effective date: 9 December 2026 · Last updated: 9 December 2026</p>
+      </header>
+
+      <div class="prose">
+        <h2>1. Educational content only</h2>
+        <p>
+          The Nursing Prep publishes study notes, revision material, previous year questions and practice mock
+          tests for nursing students and exam candidates. The content is for learning and exam preparation
+          only. It is not medical advice, nursing advice, a diagnosis, a prescription, a treatment plan or a
+          substitute for the judgement of a qualified healthcare professional.
+        </p>
+
+        <h2>2. No doctor–patient or nurse–patient relationship</h2>
+        <p>
+          Reading this site does not create a clinical relationship between you and The Nursing Prep. Never
+          delay seeking medical help, or ignore advice from a qualified professional, because of something you
+          read here. In an emergency, contact your local emergency service immediately.
+        </p>
+
+        <h2>3. Clinical practice</h2>
+        <p>
+          Always follow your hospital’s policies, your nursing council’s standards, your instructor’s
+          supervision and the latest clinical guidelines. Drug doses, protocols and normal values can differ
+          between hospitals and can change over time. Verify every clinical detail before using it in practice.
+        </p>
+
+        <h2>4. Accuracy and currency</h2>
+        <p>
+          We try to keep the content accurate and aligned with the Indian Nursing Council B.Sc. Nursing
+          curriculum (2021) and standard textbooks. However, syllabi, exam patterns, guidelines and medical
+          knowledge change. We do not guarantee that every page is complete, current or free from error. Always
+          cross-check with your own university syllabus, prescribed textbooks and official notifications.
+        </p>
+
+        <h2>5. Exam results</h2>
+        <p>
+          Mock tests, previous year questions and revision notes are practice tools. We do not guarantee that
+          using them will improve your score or help you pass any examination. Your results depend on your own
+          preparation and the actual exam.
+        </p>
+
+        <h2>6. No affiliation with exam bodies</h2>
+        <p>
+          The Nursing Prep is not affiliated with the Indian Nursing Council, AIIMS, RRB, ESIC, any university
+          or any government authority. Exam names and patterns are referenced for identification and study
+          purposes only. Official information should always be taken from the relevant authority’s website.
+        </p>
+
+        <h2>7. External links and advertisements</h2>
+        <p>
+          The site may link to third-party websites or display advertisements. We do not control and are not
+          responsible for the content, accuracy, products or privacy practices of those third parties.
+        </p>
+
+        <h2>8. Contact</h2>
+        <p>
+          If you believe a page contains a factual error, please <a href="/contact/">contact us</a> with the
+          page URL and the correct information. We review all reports.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

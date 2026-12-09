@@ -1,4 +1,6 @@
 ---
+import { SITE } from '../consts';
+
 interface Item {
   label: string;
   href?: string;
@@ -7,14 +9,31 @@ interface Props {
   items: Item[];
 }
 const { items } = Astro.props;
+
+const allItems = [{ label: 'Home', href: '/' }, ...items];
+const currentUrl = new URL(Astro.url.pathname, SITE.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: allItems.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    item: item.href ? new URL(item.href, SITE.url).href : currentUrl,
+  })),
+};
 ---
 <nav class="crumbs" aria-label="Breadcrumb">
   <ol>
-    <li><a href="/">Home</a></li>
-    {items.map((item) => (
+    {allItems.map((item, index) => (
       <li>
-        {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+        {item.href && index < allItems.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
       </li>
     ))}
   </ol>
 </nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

@@ -1,0 +1,32 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  /** AdSense ad unit slot ID. Leave empty to hide the slot. */
+  slot?: string;
+  format?: string;
+  layout?: string;
+  label?: string;
+}
+
+const { slot = '', format = 'auto', layout = '', label = 'Advertisement' } = Astro.props;
+const enabled = Boolean(SITE.adsenseClient && slot);
+---
+
+{enabled && (
+  <aside class="ad-slot" aria-label={label}>
+    <span class="ad-slot-label">{label}</span>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={SITE.adsenseClient}
+      data-ad-slot={slot}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+      data-ad-layout={layout || undefined}
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

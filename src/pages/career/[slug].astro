@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { CAREER_PATHS, getCareerById } from '@data/careers';
+import { SITE } from '../../consts';
 
 export async function getStaticPaths() {
   return CAREER_PATHS.map((career) => ({
@@ -14,19 +15,50 @@ const { slug } = Astro.params;
 const career = getCareerById(slug as string);
 
 if (!career) {
-  return {
-    status: 404,
-    body: `Career path "${slug}" not found`,
-  };
+  return new Response('Career path not found', { status: 404 });
 }
+
+const careerUrl = `${SITE.url}/career/${career.id}/`;
+const keywords = [
+  `${career.title} after BSc nursing`,
+  `${career.title} nursing career`,
+  `${career.title} for nurses`,
+  `BSc nursing career options`,
+  `nursing career path ${career.title}`,
+  ...career.subtitle.split('·').map((part) => part.trim()),
+];
+
+const articleSchema = {
+  '@type': 'Article',
+  '@id': `${careerUrl}#article`,
+  headline: `${career.title} after B.Sc. Nursing`,
+  description: career.body,
+  url: careerUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': careerUrl },
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  image: new URL(SITE.ogImage, SITE.url).href,
+  articleSection: 'Nursing careers',
+  keywords: keywords.join(', '),
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: career.title },
+  audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+};
 ---
 
-<BaseLayout title={`Career: ${career.title} | Nursing Exam Prep`} description={`Career path: ${career.title} — ${career.subtitle}. After B.Sc. Nursing opportunities.`}>
+<BaseLayout
+  title={`${career.title} After B.Sc. Nursing — Career Guide`}
+  description={`${career.title} after B.Sc. Nursing: ${career.subtitle}. ${career.body}`}
+  keywords={keywords}
+  type="article"
+  section="Nursing careers"
+  jsonLd={articleSchema}
+>
   <div class="wrap">
     <Breadcrumbs
       items={[
-        { label: 'Home', href: '/' },
-        { label: 'Career Plan', href: '/' },
+        { label: 'Career Plan', href: '/#careers' },
         { label: career.title },
       ]}
     />
@@ -36,7 +68,7 @@ if (!career) {
         <div class="career-badge">
           <span class="pill pill-support">Career Path</span>
         </div>
-        <h1>{career.title}</h1>
+        <h1>{career.title} after B.Sc. Nursing</h1>
         <p class="career-detail-subtitle">{career.subtitle}</p>
         <p class="career-detail-intro">{career.body}</p>
       </header>
@@ -49,7 +81,7 @@ if (!career) {
       </section>
 
       <nav class="career-back">
-        <a href="/">&larr; Back to all career paths</a>
+        <a href="/#careers">&larr; Back to all career paths</a>
       </nav>
     </article>
   </div>

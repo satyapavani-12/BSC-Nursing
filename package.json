@@ -1,5 +1,6 @@
 {
-  "name": "nursing-exam-prep",
+  "name": "the-nursing-prep",
+  "description": "Free nursing tutorials, B.Sc. Nursing notes and free nursing mock tests for NORCET, RRB and ESIC.",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -11,6 +12,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.13"
   },
   "devDependencies": {

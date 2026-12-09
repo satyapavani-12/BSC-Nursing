@@ -1,0 +1,25 @@
+{
+  "name": "The Nursing Prep",
+  "short_name": "Nursing Prep",
+  "description": "Free nursing tutorials, B.Sc. Nursing notes, previous year questions and free nursing mock tests for NORCET, RRB and ESIC.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0c6b60",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
