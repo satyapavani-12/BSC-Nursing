@@ -65,8 +65,12 @@ const pageSchema = {
     {sorted.map(([semester, items]) => {
       const accentColor = semester === 1 ? '#0c6b60' : semester === 2 ? '#1f6f8b' : semester === 3 ? '#6b4fa1' : '#a92c22';
       return (
-        <section style="--accent: {accentColor}">
-          <h2 style="color: var(--accent); border-bottom: 2px solid color-mix(in srgb, var(--accent) 20%, transparent); padding-bottom: 6px; display: inline-block">Semester {semester}</h2>
+        <details class="imp-sem" style={`--accent: {accentColor}`}>
+          <summary class="imp-sem-head">
+            <span class="sem-title">Semester {semester}</span>
+            <span class="pill pill-ready" style={`--accent: ${accentColor}; background: color-mix(in srgb, var(--accent) 12%, #fff); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); color: var(--accent)`}>Year {Math.ceil(semester / 2)}</span>
+            <span class="sem-count">{items.length} chapters</span>
+          </summary>
           <ul class="list">
             {items.map((item) => (
               <li>
@@ -80,7 +84,7 @@ const pageSchema = {
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       );
     })}
 
@@ -90,3 +94,68 @@ const pageSchema = {
     </p>
   </div>
 </BaseLayout>
+
+<style>
+  .imp-sem {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .imp-sem[open] {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .imp-sem-head {
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 8%, #fff);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .imp-sem-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .imp-sem-head::after {
+    content: '▾';
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .imp-sem[open] .imp-sem-head::after {
+    content: '▸';
+  }
+
+  .imp-sem .list {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .imp-sem .list li {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  }
+
+  .imp-sem .list li:last-child {
+    border-bottom: 0;
+  }
+
+  .imp-sem .chapter-row {
+    padding: 12px 20px;
+  }
+</style>
