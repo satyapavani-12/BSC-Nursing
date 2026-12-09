@@ -1609,8 +1609,9 @@ mark {
 }
 
 .career-card:hover {
-  border-color: #b6d4cd;
-  box-shadow: 0 4px 12px -6px rgba(18, 33, 29, 0.35);
+  border-color: var(--brand-dark);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
 }
 
 .career-link {
@@ -1644,14 +1645,6 @@ mark {
   line-height: 1.6;
   color: var(--muted);
   flex: 1;
-}
-
-.career-arrow {
-  font-size: 0.7rem;
-  color: var(--brand-dark);
-  font-weight: 700;
-  align-self: flex-start;
-  margin-top: auto;
 }
 
 @media (max-width: 640px) {
