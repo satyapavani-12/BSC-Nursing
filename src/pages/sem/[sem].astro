@@ -59,9 +59,12 @@ const pageSchema = {
     <ul class="grid grid-2">
       {list.map((subject) => {
         const ready = subject.chapters.filter((ch) => readyIds.has(`${subject.semester}/${subject.slug}/${ch.slug}`)).length;
+        const y = Math.ceil(subject.semester / 2);
+        const accentClass = y === 1 ? 'accent-y1' : y === 2 ? 'accent-y2' : y === 3 ? 'accent-y3' : 'accent-y4';
+        const accentColor = y === 1 ? '#0c6b60' : y === 2 ? '#1f6f8b' : y === 3 ? '#6b4fa1' : '#a92c22';
         return (
           <li>
-            <a class="card" href={subjectPath(subject)}>
+            <a class={`card ${accentClass}`} href={subjectPath(subject)} style={{ '--accent': accentColor }}>
               <span class="card-meta">
                 <span class="pill">{subject.code}</span>
                 <span class="pill {subject.exam === 'University' ? 'pill-core' : 'pill-support'}">{subject.exam}</span>

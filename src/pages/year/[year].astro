@@ -47,9 +47,12 @@ const pageSchema = {
       {sems.map((sem) => {
         const list = subjectsForSemester(sem.n);
         const chapters = list.reduce((sum, s) => sum + s.chapters.length, 0);
+        const y = Math.ceil(sem.n / 2);
+        const accentClass = y === 1 ? 'accent-y1' : y === 2 ? 'accent-y2' : y === 3 ? 'accent-y3' : 'accent-y4';
+        const accentColor = y === 1 ? '#0c6b60' : y === 2 ? '#1f6f8b' : y === 3 ? '#6b4fa1' : '#a92c22';
         return (
           <li>
-            <a class="card" href={semPath(sem.n)}>
+            <a class={`card ${accentClass}`} href={semPath(sem.n)} style={{ '--accent': accentColor }}>
               <span class="pill pill-ready">Semester {sem.n}</span>
               <h3>{sem.name}</h3>
               <p>{sem.focus}</p>

@@ -49,16 +49,20 @@ const pageSchema = {
     </header>
 
     <ul class="grid grid-2">
-      {SEMESTERS.map((sem) => (
-        <li>
-          <a class="card" href={`/revision/${sem.n}/`}>
-            <span class="pill pill-ready">Semester {sem.n}</span>
-            <h3>{sem.name}</h3>
-            <p>{sem.focus}</p>
-            <span class="card-meta">{counts.get(sem.n) ?? 0} chapters ready</span>
-          </a>
-        </li>
-      ))}
+      {SEMESTERS.map((sem) => {
+        const y = sem.year;
+        const accentColor = y === 1 ? '#0c6b60' : y === 2 ? '#1f6f8b' : y === 3 ? '#6b4fa1' : '#a92c22';
+        return (
+          <li>
+            <a class={`card accent-${y}`} href={`/revision/${sem.n}/`} style={{ '--accent': accentColor }}>
+              <span class="pill pill-ready">Semester {sem.n}</span>
+              <h3>{sem.name}</h3>
+              <p>{sem.focus}</p>
+              <span class="card-meta">{counts.get(sem.n) ?? 0} chapters ready</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </BaseLayout>

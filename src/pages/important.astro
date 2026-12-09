@@ -62,24 +62,27 @@ const pageSchema = {
       <p class="callout callout-note">Chapters are being added. Check back soon.</p>
     )}
 
-    {sorted.map(([semester, items]) => (
-      <section>
-        <h2>Semester {semester}</h2>
-        <ul class="list">
-          {items.map((item) => (
-            <li>
-              <a class="chapter-row" href={item.url}>
-                <span class="chapter-num" aria-hidden="true">🔴</span>
-                <span>
-                  <span class="t">{item.title}</span>
-                  <span class="m">{item.subject}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+    {sorted.map(([semester, items]) => {
+      const accentColor = semester === 1 ? '#0c6b60' : semester === 2 ? '#1f6f8b' : semester === 3 ? '#6b4fa1' : '#a92c22';
+      return (
+        <section style="--accent: {accentColor}">
+          <h2 style="color: var(--accent); border-bottom: 2px solid color-mix(in srgb, var(--accent) 20%, transparent); padding-bottom: 6px; display: inline-block">Semester {semester}</h2>
+          <ul class="list">
+            {items.map((item) => (
+              <li>
+                <a class="chapter-row" href={item.url}>
+                  <span class="chapter-num" aria-hidden="true">🔴</span>
+                  <span>
+                    <span class="t">{item.title}</span>
+                    <span class="m">{item.subject}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
 
     <p class="note-line mt-3">
       A chapter is marked 🔴 when it is frequently examined and clinically essential. ⭐ chapters matter too, but

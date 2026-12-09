@@ -10,6 +10,8 @@ export function getStaticPaths() {
 }
 
 const { semester } = Astro.props;
+const y = semester.year;
+const accentColor = y === 1 ? '#0c6b60' : y === 2 ? '#1f6f8b' : y === 3 ? '#6b4fa1' : '#a92c22';
 const chapters = (await getCollection('chapters'))
   .filter((c) => parseChapterId(c.id).semester === semester.n)
   .sort((a, b) => (a.data.chapterNo ?? 99) - (b.data.chapterNo ?? 99));
@@ -44,8 +46,10 @@ const pageSchema = {
         { label: `Semester ${semester.n}` },
       ]}
     />
-    <header class="page-head">
-      <span class="eyebrow">Rapid revision · Semester {semester.n}</span>
+    <header class="page-head" style="--accent: {accentColor}; border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent)">
+      <span class="eyebrow" style="color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, #fff)">
+        Rapid revision · Semester {semester.n}
+      </span>
       <h1>Semester {semester.n}: {semester.name}</h1>
       <p class="lede">Read the summary line. If it feels unfamiliar, open the chapter and study the diagram.</p>
     </header>
@@ -56,7 +60,7 @@ const pageSchema = {
       const { subjectSlug, slug } = parseChapterId(entry.id);
       const subject = subjectBySlug.get(subjectSlug);
       return (
-        <div class="rev-block">
+        <div class="rev-block" style="border-left: 4px solid var(--accent)">
           <h3>{subject?.title ?? subjectSlug}</h3>
           <p style="margin:0 0 8px">
             <a href={chapterPath(semester.n, subjectSlug, slug)}><strong>{entry.data.title}</strong></a>

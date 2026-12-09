@@ -64,13 +64,13 @@ const articleSchema = {
     />
 
     <article class="career-detail-page">
-      <header class="career-detail-head">
+      <header class="career-detail-head" style="--accent: #6b4fa1">
         <div class="career-badge">
           <span class="pill pill-support">Career Path</span>
         </div>
-        <h1>{career.title} after B.Sc. Nursing</h1>
+        <h1 style="color: var(--accent)">{career.title} after B.Sc. Nursing</h1>
         <p class="career-detail-subtitle">{career.subtitle}</p>
-        <p class="career-detail-intro">{career.body}</p>
+        <p class="career-detail-intro" style="border-left-color: var(--accent)">{career.body}</p>
       </header>
 
       <section class="career-details">

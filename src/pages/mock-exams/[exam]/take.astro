@@ -59,8 +59,10 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
       ]}
     />
 
-    <header class="page-head">
-      <span class="eyebrow">Mock Test · {examConfig.name}</span>
+    <header class="page-head" style="--accent: #a92c22; border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent)">
+      <span class="eyebrow" style="color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, #fff)">
+        Mock Test · {examConfig.name}
+      </span>
       <h1 id="exam-title">{examConfig.name}</h1>
       <p class="lede" id="exam-subtitle">{examConfig.fullName} · <span id="questionCountDisplay">0</span> Questions · <span id="minutesPerQuestionDisplay">1</span> min/q · <span id="totalMinutesDisplay">0</span> min total</p>
     </header>

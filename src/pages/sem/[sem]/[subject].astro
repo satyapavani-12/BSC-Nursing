@@ -21,6 +21,9 @@ const readyIds = new Set(all.map((c) => {
 }));
 const ready = subject.chapters.filter((ch) => readyIds.has(`${subject.semester}/${subject.slug}/${ch.slug}`)).length;
 
+const y = Math.ceil(subject.semester / 2);
+const accentColor = y === 1 ? '#0c6b60' : y === 2 ? '#1f6f8b' : y === 3 ? '#6b4fa1' : '#a92c22';
+
 const pageSchema = {
   '@type': 'CollectionPage',
   '@id': `${SITE.url}/sem/${subject.semester}/${subject.slug}/#webpage`,
@@ -56,8 +59,10 @@ const pageSchema = {
       ]}
     />
 
-    <header class="page-head">
-      <span class="eyebrow">{subject.code} · Semester {subject.semester}</span>
+    <header class="page-head" style="--accent: {accentColor}; border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent)">
+      <span class="eyebrow" style="color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, #fff)">
+        {subject.code} · Semester {subject.semester}
+      </span>
       <h1>{subject.title} Notes</h1>
       <p class="lede">{subject.blurb}</p>
       <p>

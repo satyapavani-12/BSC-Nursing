@@ -30,6 +30,9 @@ const next = subject && index >= 0 && index < subject.chapters.length - 1 ? subj
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const pyq = getPyq(entry.id);
 
+const y = Math.ceil(semester / 2);
+const accentColor = y === 1 ? '#0c6b60' : y === 2 ? '#1f6f8b' : y === 3 ? '#6b4fa1' : '#a92c22';
+
 const chapterUrl = `${SITE.url}${chapterPath(semester, subjectSlug, slug)}`;
 const updated = entry.data.updated;
 const keywords = [
@@ -95,7 +98,7 @@ const seoTitle =
 
     <div class="chapter-shell">
       <article>
-        <header class="page-head">
+        <header class="page-head" style="--accent: {accentColor}; border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent)">
           <ul class="chips" style="margin-bottom:10px">
             <li>
               <span class:list={['pill', entry.data.level === 'core' ? 'pill-core' : 'pill-support']}>

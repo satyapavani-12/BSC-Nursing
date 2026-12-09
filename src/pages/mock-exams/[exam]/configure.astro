@@ -56,8 +56,10 @@ const quizSchema = {
       ]}
     />
 
-    <header class="page-head">
-      <span class="eyebrow">Free mock test setup · {examConfig.name}</span>
+    <header class="page-head" style="--accent: #0c6b60; border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent)">
+      <span class="eyebrow" style="color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, #fff)">
+        Free mock test setup · {examConfig.name}
+      </span>
       <h1>Free {examConfig.name} nursing mock test</h1>
       <p class="lede">{examConfig.fullName}</p>
       <p>

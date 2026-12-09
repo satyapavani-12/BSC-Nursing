@@ -486,7 +486,8 @@ main {
 
 .section-head h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
+  color: var(--brand-dark);
 }
 
 .section-head p {
@@ -646,14 +647,15 @@ main {
 
 .year-grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
 .year-card {
+  position: relative;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -662,12 +664,40 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.year-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--accent);
+  opacity: 0.95;
+}
+
+.year-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 8%, transparent) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
 
 .year-card:hover {
-  border-color: var(--brand-dark);
-  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: translateY(-4px);
+}
+
+.year-card:hover::after {
+  opacity: 1;
 }
 
 .year-header {
@@ -675,31 +705,27 @@ main {
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  padding: 16px 18px 8px;
-}
-
-.year-badge {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--brand-dark);
-  line-height: 1;
+  padding: 20px 20px 12px;
 }
 
 .year-count {
   font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  background: var(--bg-sink);
-  padding: 2px 8px;
-  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: color-mix(in srgb, var(--accent) 70%, var(--muted));
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
 }
 
 .year-card h3 {
   margin: 0;
-  padding: 8px 18px 0;
-  font-size: 1.1rem;
-  line-height: 1.25;
+  padding: 10px 20px 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 .year-card h3 a {
@@ -708,13 +734,221 @@ main {
 }
 
 .year-card h3 a:hover {
-  color: var(--brand-dark);
+  color: var(--accent);
 }
 
 .year-sub {
   display: block;
-  padding: 0 18px 12px;
-  font-size: 0.82rem;
+  padding: 6px 20px 16px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.sem-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.sem-list li {
+  margin: 0;
+}
+
+.sem-list li:not(:last-child) {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.sem-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.12s, color 0.12s, padding-left 0.12s;
+}
+
+.sem-list a:hover {
+  background: color-mix(in srgb, var(--accent) 8%, #fff);
+  color: var(--brand-dark);
+  padding-left: 22px;
+}
+
+.sem-num {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-right: 8px;
+}
+
+.sem-dot {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-right: 6px;
+}
+
+.sem-name {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.sem-arrow {
+  font-size: 0.6rem;
+  color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: transform 0.15s;
+}
+
+.sem-list a:hover .sem-arrow {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .year-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ---------- year / semester accent colors (strong) ---------- */
+
+:root {
+  --y1: #0c6b60;
+  --y2: #1f6f8b;
+  --y3: #6b4fa1;
+  --y4: #a92c22;
+}
+
+.accent-y1 { --accent: var(--y1); }
+.accent-y2 { --accent: var(--y2); }
+.accent-y3 { --accent: var(--y3); }
+.accent-y4 { --accent: var(--y4); }
+
+/* ---------- enhanced base card ---------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  border-left-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 5%, #fff);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--brand-dark) 25%, transparent);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--brand-dark);
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.accent-header {
+  border-left: 4px solid var(--accent);
+}
+
+/* ---------- year cards ---------- */
+
+.year-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.year-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.year-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--accent);
+}
+
+.year-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: translateY(-4px);
+}
+
+.year-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 20px 20px 12px;
+}
+
+.year-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.year-card h3 {
+  margin: 0;
+  padding: 10px 20px 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.year-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.year-card h3 a:hover {
+  color: var(--accent);
+}
+
+.year-sub {
+  display: block;
+  padding: 6px 20px 16px;
+  font-size: 0.88rem;
   color: var(--muted);
   font-weight: 500;
 }
@@ -738,33 +972,103 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 18px;
+  padding: 12px 20px;
   text-decoration: none;
   color: var(--ink);
-  transition: background 0.12s;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
 }
 
 .sem-list a:hover {
-  background: var(--bg-soft);
-  color: var(--brand-dark);
+  background: color-mix(in srgb, var(--accent) 8%, #fff);
+  color: var(--accent);
+  padding-left: 24px;
+}
+
+.sem-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .sem-num {
   font-weight: 700;
-  color: var(--brand-dark);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.sem-dot {
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
 .sem-name {
   color: var(--muted);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sem-arrow {
-  font-size: 0.65rem;
-  color: var(--muted);
+  font-size: 0.6rem;
+  color: var(--accent);
+  transition: transform 0.15s;
 }
+
+.sem-list a:hover .sem-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 720px) {
+  .year-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ---------- page header ---------- */
+
+.page-head {
+  margin-bottom: 24px;
+}
+
+.page-head h1 {
+  margin-bottom: 0.3em;
+  color: var(--ink);
+}
+
+.page-head .lede {
+  color: var(--muted);
+  max-width: 68ch;
+  margin-bottom: 0.6em;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  margin-bottom: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  margin: 0;
+}
+
+/* ---------- content lists ---------- */
 
 @media (max-width: 720px) {
   .year-grid {
@@ -818,12 +1122,27 @@ main {
 
 .page-head h1 {
   margin-bottom: 0.3em;
+  color: var(--ink);
 }
 
 .page-head .lede {
   color: var(--muted);
   max-width: 68ch;
   margin-bottom: 0.6em;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  margin-bottom: 14px;
 }
 
 .chips {
@@ -1724,30 +2043,40 @@ mark {
 
 .career-grid {
   display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
 .career-card {
+  position: relative;
+  background: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0;
-  background: #fff;
   box-shadow: var(--shadow);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.career-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--accent);
 }
 
 .career-card:hover {
-  border-color: var(--brand-dark);
-  background: var(--bg-soft);
-  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: translateY(-4px);
 }
 
 .career-link {
   display: block;
-  padding: 18px;
+  padding: 20px 20px 16px;
   text-decoration: none;
   color: inherit;
   height: 100%;
@@ -1755,27 +2084,47 @@ mark {
   flex-direction: column;
 }
 
-.career-link h3 {
-  margin: 0 0 8px;
-  font-size: 1.05rem;
-  color: var(--ink);
+.career-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  margin-bottom: 12px;
 }
 
-.career-subtitle {
-  font-size: 0.8rem;
-  color: var(--brand-dark);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 10px;
-  display: block;
+.career-link h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
 .career-link p {
-  margin: 0 0 14px;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
   color: var(--muted);
   flex: 1;
+}
+
+.career-arrow {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--accent);
+  transition: transform 0.15s;
+}
+
+.career-card:hover .career-arrow {
+  transform: translateX(4px);
 }
 
 @media (max-width: 640px) {

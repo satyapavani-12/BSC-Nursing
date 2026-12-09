@@ -15,8 +15,10 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 >
   <div class="wrap wrap-narrow">
     <Breadcrumbs items={[{ label: 'Search' }]} />
-    <header class="page-head">
-      <span class="eyebrow">Search the whole library</span>
+    <header class="page-head" style="--accent: #0c6b60; border-bottom-color: color-mix(in srgb, var(--accent) 35%, transparent)">
+      <span class="eyebrow" style="color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, #fff)">
+        Search the whole library
+      </span>
       <h1>Search free nursing tutorials</h1>
       <p class="lede">Type a topic, a normal value, a disease or a nursing procedure. Results update as you type.</p>
       <p>

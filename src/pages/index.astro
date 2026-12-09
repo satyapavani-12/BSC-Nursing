@@ -137,7 +137,7 @@ const examListSchema = {
   </section>
 
   <div class="wrap">
-    <section id="tutorials">
+    <section id="tutorials" class="section-bg">
       <div class="section-head">
         <h2>Free nursing tutorials, semester by semester</h2>
         <p>
@@ -152,10 +152,17 @@ const examListSchema = {
             const sem = SEMESTERS.find((s) => s.n === n)!;
             return { n, name: sem.name };
           });
+          const accent =
+            year.n === 1
+              ? '#0c6b60'
+              : year.n === 2
+              ? '#1f6f8b'
+              : year.n === 3
+              ? '#6b4fa1'
+              : '#a92c22';
           return (
-            <li class="year-card">
+            <li class="year-card" style={{ '--accent': accent }}>
               <div class="year-header">
-                <span class="year-badge">Year {year.n}</span>
                 <span class="year-count">{semList.length} semesters</span>
               </div>
               <h3><a href={`/year/${year.n}/`}>{year.title}</a></h3>
@@ -164,8 +171,11 @@ const examListSchema = {
                 {semList.map((sem) => (
                   <li>
                     <a href={`/sem/${sem.n}/`}>
-                      <span class="sem-num">Semester {sem.n}</span>
-                      <span class="sem-name">{sem.name}</span>
+                      <span class="sem-left">
+                        <span class="sem-num">Semester {sem.n}</span>
+                        <span class="sem-dot">·</span>
+                        <span class="sem-name">{sem.name}</span>
+                      </span>
                       <span class="sem-arrow">→</span>
                     </a>
                   </li>
@@ -177,47 +187,41 @@ const examListSchema = {
       </ul>
     </section>
 
-    <section>
-      <div class="section-head">
-        <h2>Previous year questions and quick revision</h2>
-        <p>Revise the chapter, then answer real exam-pattern questions on the same page.</p>
-      </div>
-      <ul class="grid grid-3">
-        <li class="card">
-          <h3><a href="/pyq/">Nursing previous year questions</a></h3>
-          <p>Long answers, short notes and short-answer questions with full-marks model answers, chapter by chapter.</p>
-        </li>
-        <li class="card">
-          <h3><a href="/revision/">Semester revision sheets</a></h3>
-          <p>One page per semester with the core idea of every chapter — perfect for the night before the exam.</p>
-        </li>
-        <li class="card">
-          <h3><a href="/important/">Most important concepts</a></h3>
-          <p>The 🔴 high-yield list of chapters that examiners ask most often, grouped by semester.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="careers">
+    <section id="careers" class="section-bg">
       <div class="section-head">
         <h2>Career plan after B.Sc. Nursing</h2>
         <p>Explore higher education, government jobs, hospital roles and other paths after your degree.</p>
       </div>
 
       <ul class="grid grid-3 career-grid">
-        {CAREER_PATHS.map((item) => (
-          <li class="career-card">
-            <a class="career-link" href={`/career/${item.id}/`}>
-              <h3>{item.title}</h3>
-              <span class="career-subtitle">{item.subtitle}</span>
-              <p>{item.body}</p>
-            </a>
-          </li>
-        ))}
+        {CAREER_PATHS.map((item, i) => {
+          const accent =
+            i === 0 ? '#0c6b60' :
+            i === 1 ? '#1f6f8b' :
+            i === 2 ? '#6b4fa1' :
+            i === 3 ? '#a92c22' :
+            i === 4 ? '#0c6b60' :
+            i === 5 ? '#1f6f8b' :
+            i === 6 ? '#6b4fa1' :
+            i === 7 ? '#a92c22' :
+            i === 8 ? '#0c6b60' :
+            i === 9 ? '#1f6f8b' :
+            '#6b4fa1';
+          return (
+            <li class="career-card" style={{ '--accent': accent }}>
+              <a class="career-link" href={`/career/${item.id}/`}>
+                <span class="career-badge">{item.subtitle}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <span class="career-arrow">→</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
 
-    <section>
+    <section class="section-bg">
       <div class="section-head">
         <h2>Why students use The Nursing Prep</h2>
       </div>
