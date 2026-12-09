@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroVisual from '@components/HeroVisual.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, YEARS, chapterPath, parseChapterId, subjects } from '@data/subjects';
 import { CAREER_PATHS } from '@data/careers';
@@ -105,27 +106,33 @@ const examListSchema = {
   jsonLd={[webPageSchema, faqSchema, examListSchema]}
 >
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Free nursing tutorials · INC B.Sc. Nursing · NORCET, RRB &amp; ESIC</span>
-      <h1>Free nursing tutorials, notes and mock tests.</h1>
-      <p class="lede">
-        The Nursing Prep is a free study site for nursing students and staff nurse aspirants. Read
-        chapter-wise B.Sc. Nursing tutorials, revise with diagrams and mnemonics, then test yourself with
-        free nursing mock tests. No login. No paywall.
-      </p>
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <span class="eyebrow">Free nursing tutorials · INC B.Sc. Nursing · NORCET, RRB &amp; ESIC</span>
+        <h1>Free nursing tutorials, notes and mock tests.</h1>
+        <p class="lede">
+          The Nursing Prep is a free study site for nursing students and staff nurse aspirants. Read
+          chapter-wise B.Sc. Nursing tutorials, revise with diagrams and mnemonics, then test yourself with
+          free nursing mock tests. No login. No paywall.
+        </p>
 
-      <form class="searchbar" action="/search/" method="get" role="search">
-        <label class="sr-only" for="q">Search nursing topics</label>
-        <input id="q" type="search" name="q" placeholder="Try: vital signs, cardiac cycle, IMNCI…" autocomplete="off" />
-        <button class="btn" type="submit">Search</button>
-      </form>
+        <form class="searchbar" action="/search/" method="get" role="search">
+          <label class="sr-only" for="q">Search nursing topics</label>
+          <input id="q" type="search" name="q" placeholder="Try: vital signs, cardiac cycle, IMNCI…" autocomplete="off" />
+          <button class="btn" type="submit">Search</button>
+        </form>
 
-      <ul class="stats">
-        <li><b>{SEMESTERS.length}</b><span>semesters</span></li>
-        <li><b>{subjects.length}</b><span>subjects</span></li>
-        <li><b>{ready}</b><span>free tutorials</span></li>
-        <li><b>{exams.length}</b><span>free mock tests</span></li>
-      </ul>
+        <ul class="stats">
+          <li><b>{SEMESTERS.length}</b><span>semesters</span></li>
+          <li><b>{subjects.length}</b><span>subjects</span></li>
+          <li><b>{ready}</b><span>free tutorials</span></li>
+          <li><b>{exams.length}</b><span>free mock tests</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <HeroVisual />
+      </div>
 
       <aside class="norcet-card" aria-labelledby="norcet-card-title">
         <div class="norcet-card-main">

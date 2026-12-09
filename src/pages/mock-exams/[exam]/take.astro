@@ -311,7 +311,7 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
       };
       sessionStorage.setItem('mockExamResult', JSON.stringify(result));
 
-      window.location.href = `/mock-exams/${EXAM_ID}/results`;
+      window.location.href = `/mock-exams/${EXAM_ID}/results/`;
     }
 
     document.addEventListener('keydown', (e) => {

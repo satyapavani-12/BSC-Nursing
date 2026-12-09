@@ -264,6 +264,48 @@ main {
   margin-bottom: 1.4em;
 }
 
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 40px;
+  align-items: start;
+}
+
+.hero-art {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    grid-template-rows: auto auto;
+    gap: 18px 44px;
+  }
+
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .hero-art {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .hero-layout .norcet-card {
+    grid-column: 1;
+    grid-row: 2;
+    align-items: flex-start;
+  }
+
+  .hero-layout .norcet-card .btn {
+    width: 100%;
+  }
+}
+
 .eyebrow {
   display: inline-block;
   font-size: 0.76rem;
