@@ -1,4 +1,4 @@
-# The Nursing Prep — robots.txt
+# The Nursing Prep robots.txt
 
 User-agent: *
 Allow: /
