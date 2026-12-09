@@ -146,24 +146,34 @@ const examListSchema = {
         </p>
       </div>
 
-      <ul class="grid grid-4">
-        {YEARS.map((year) => (
-          <li class="card year-card">
-            <span class="year-big">Year {year.n}</span>
-            <h3><a href={`/year/${year.n}/`}>{year.title}</a></h3>
-            <p>{year.tagline}</p>
-            <ul>
-              {year.semesters.map((n) => {
-                const sem = SEMESTERS.find((s) => s.n === n)!;
-                return (
+      <ul class="year-grid">
+        {YEARS.map((year) => {
+          const semList = year.semesters.map((n) => {
+            const sem = SEMESTERS.find((s) => s.n === n)!;
+            return { n, name: sem.name };
+          });
+          return (
+            <li class="year-card">
+              <div class="year-header">
+                <span class="year-badge">Year {year.n}</span>
+                <span class="year-count">{semList.length} semesters</span>
+              </div>
+              <h3><a href={`/year/${year.n}/`}>{year.title}</a></h3>
+              <span class="year-sub">{year.tagline}</span>
+              <ul class="sem-list">
+                {semList.map((sem) => (
                   <li>
-                    <a href={`/sem/${n}/`}>Semester {n} — {sem.name}</a>
+                    <a href={`/sem/${sem.n}/`}>
+                      <span class="sem-num">Semester {sem.n}</span>
+                      <span class="sem-name">{sem.name}</span>
+                      <span class="sem-arrow">→</span>
+                    </a>
                   </li>
-                );
-              })}
-            </ul>
-          </li>
-        ))}
+                ))}
+              </ul>
+            </li>
+          );
+        })}
       </ul>
     </section>
 
