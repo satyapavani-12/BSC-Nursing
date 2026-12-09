@@ -79,10 +79,9 @@ export function getQuestionsForExam(examId: string, count: number, shuffle = tru
 }
 
 export function getAvailableQuestionCount(examId: string): number {
-  if (examId === 'norcet') {
-    return EXTRACTED_PDF_QUESTIONS.length;
-  }
-  return 0;
+  return EXTRACTED_PDF_QUESTIONS.filter(
+    (q: any) => q.correctAnswer !== -1
+  ).length;
 }
 
 export function getPDFQuestionCount(): number {
