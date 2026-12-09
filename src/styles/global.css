@@ -144,7 +144,7 @@ small {
 
 main {
   display: block;
-  padding-block: 28px 64px;
+  padding-block: 8px 64px;
 }
 
 .skip-link {
@@ -247,7 +247,7 @@ main {
 /* ---------- hero ---------- */
 
 .hero {
-  background: var(--bg);
+  background: linear-gradient(180deg, var(--brand-soft), #fff 78%);
   border-bottom: 1px solid var(--border);
   padding-block: 24px 32px;
 }
