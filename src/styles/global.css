@@ -144,7 +144,7 @@ small {
 
 main {
   display: block;
-  padding-block: 0 64px;
+  padding-block: 0 24px;
 }
 
 .skip-link {
