@@ -247,9 +247,9 @@ main {
 /* ---------- hero ---------- */
 
 .hero {
-  background: linear-gradient(180deg, var(--brand-soft), #fff 78%);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
-  padding-block: 46px 34px;
+  padding-block: 24px 32px;
 }
 
 .hero h1 {

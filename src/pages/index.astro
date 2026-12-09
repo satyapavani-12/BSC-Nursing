@@ -2,27 +2,15 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroVisual from '@components/HeroVisual.astro';
 import { getCollection } from 'astro:content';
-import { SEMESTERS, YEARS, chapterPath, parseChapterId, subjects } from '@data/subjects';
+import { SEMESTERS, YEARS, chapterPath, subjects } from '@data/subjects';
 import { CAREER_PATHS } from '@data/careers';
-import { EXAM_IDS, MOCK_EXAMS, getAvailableQuestionCount } from '@data/mock-exams';
+import { EXAM_IDS, MOCK_EXAMS } from '@data/mock-exams';
 import { SITE } from '../consts';
 
 const chapters = await getCollection('chapters');
 const ready = chapters.length;
 const exams = EXAM_IDS.map((id) => MOCK_EXAMS[id]);
 const norcet = MOCK_EXAMS.norcet;
-
-const popular = chapters
-  .filter((entry) => entry.data.level === 'core')
-  .slice(0, 6)
-  .map((entry) => {
-    const { semester, subjectSlug, slug } = parseChapterId(entry.id);
-    return {
-      title: entry.data.title,
-      summary: entry.data.summary,
-      href: chapterPath(semester, subjectSlug, slug),
-    };
-  });
 
 const faqs = [
   {
@@ -177,47 +165,6 @@ const examListSchema = {
           </li>
         ))}
       </ul>
-
-      <div class="section-head">
-        <h2>Popular free nursing tutorials</h2>
-        <p>High-yield chapters that students revise again and again.</p>
-      </div>
-      <ul class="grid grid-3">
-        {popular.map((item) => (
-          <li class="card">
-            <h3><a href={item.href}>{item.title}</a></h3>
-            <p>{item.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="mock-tests">
-      <div class="section-head">
-        <h2>Free nursing mock tests</h2>
-        <p>
-          Practise previous year nursing questions under exam conditions. Pick your exam, choose the number
-          of questions, and get instant results with explanations.
-        </p>
-      </div>
-
-      <ul class="grid grid-3">
-        {exams.map((exam) => (
-          <li class="card">
-            <span class="pill">{exam.defaultQuestions} questions</span>
-            <h3>{exam.name} mock test</h3>
-            <p><strong>{exam.fullName}</strong></p>
-            <p>{exam.description}</p>
-            <p class="note-line">
-              {exam.durationMinutes} min · {exam.markingScheme} · {getAvailableQuestionCount(exam.id)} questions available
-            </p>
-            <p>
-              <a class="btn btn-brand" href={`/mock-exams/${exam.id}/configure/`}>Start free test →</a>
-            </p>
-          </li>
-        ))}
-      </ul>
-      <p><a href="/mock-exams/">See all free nursing mock tests and exam patterns →</a></p>
     </section>
 
     <section>
