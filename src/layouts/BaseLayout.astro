@@ -77,7 +77,9 @@ const organisationSchema = {
   url: SITE.url,
   logo: {
     '@type': 'ImageObject',
-    url: new URL('/favicon.svg', SITE.url).href,
+    url: new URL('/icon-512x512.png', SITE.url).href,
+    width: 512,
+    height: 512,
   },
   description: SITE.shortDescription,
   email: SITE.email,
@@ -142,6 +144,7 @@ const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
     <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
