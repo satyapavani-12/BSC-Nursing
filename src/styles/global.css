@@ -412,6 +412,11 @@ main {
   color: var(--brand-dark);
 }
 
+.stats b.inf {
+  font-size: 1.75rem;
+  color: var(--brand);
+}
+
 .stats span {
   font-size: 0.78rem;
   color: var(--muted);
