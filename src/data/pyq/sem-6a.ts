@@ -1266,5 +1266,373 @@ export const sem6a: PyqSet[] = [
         },
       },
     ],
+  },  {
+    chapter: 'sem-6/child-health-nursing-ii/cardiovascular-disorders',
+    questions: [
+      {
+        q: 'Write the meaning of cyanotic heart disease. Enlist the clinical features of a 3-year-old child with tetralogy of Fallot and describe the nursing management, stating the nursing problem on priority. (2+5+8)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Cyanotic heart disease is a congenital cardiac defect that allows deoxygenated blood to enter the systemic circulation, producing central cyanosis. Tetralogy of Fallot (TOF) is its commonest example.',
+          points: [
+            '**Meaning:** A structural defect with a right-to-left shunt causes desaturated blood to reach the body; cyanosis appears at birth or later.',
+            '**Four defects of TOF:** ventricular septal defect, pulmonary stenosis, overriding aorta and right ventricular hypertrophy.',
+            '**Clinical features:** central cyanosis, clubbing, squatting, exertional dyspnoea, feeding difficulty, poor weight gain and a harsh systolic murmur.',
+            '**Hypoxic spells:** sudden deep cyanosis, irritability, gasping and syncope after crying or feeding — a medical emergency.',
+            '**Priority nursing problem:** ineffective breathing pattern and impaired gas exchange due to reduced pulmonary blood flow.',
+            '**During a spell:** knee-chest position, calm the child, oxygen, morphine or beta-blocker as ordered and fluids.',
+            '**Daily care:** small frequent feeds, adequate hydration, prevent constipation and infection, and allow rest after play.',
+            '**Monitoring:** record cyanosis, oxygen saturation, weight, feeding and activity; teach parents to recognise spells.',
+            '**Preparation:** explain corrective surgery and post-operative care; follow up growth and development.',
+          ],
+          conclusion: 'Early recognition of hypoxic spells, skilled positioning and supportive care reduce complications until definitive surgical repair.',
+          examTip: 'Write the definition, the four TOF defects, features and the priority problem — then management in spell and daily care.',
+        },
+      },
+      {
+        q: 'List down the cyanotic cardiac diseases seen in children. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Cyanotic congenital heart diseases produce a right-to-left shunt and central cyanosis.',
+          points: [
+            '**Tetralogy of Fallot** — commonest cyanotic lesion.',
+            '**Transposition of the great arteries** — aorta from the right ventricle.',
+            'Other examples: tricuspid atresia, total anomalous pulmonary venous connection and Ebstein anomaly.',
+          ],
+          conclusion: 'Cyanotic lesions need early cardiology referral and surgical planning.',
+          examTip: 'List TOF and TGA first, then add one or two more for full marks.',
+        },
+      },
+      {
+        q: 'Explain the nursing management of a child with rheumatic fever. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Rheumatic fever is an autoimmune inflammatory response to streptococcal throat infection that can damage heart valves.',
+          points: [
+            '**Rest and activity:** bed rest during the acute phase, then graded activity according to carditis and ESR.',
+            '**Penicillin:** complete the prescribed course to eradicate streptococci; long-term prophylaxis prevents recurrence.',
+            '**Pain and fever:** paracetamol or prescribed anti-inflammatory drugs; monitor temperature and joint pain.',
+            '**Cardiac monitoring:** watch for murmur, chest pain, breathlessness and heart failure; record pulse and blood pressure.',
+            '**Sore throat prevention:** treat streptococcal pharyngitis early and teach oral hygiene.',
+            '**Family teaching:** importance of prophylaxis, dental care and reporting fever or joint pain.',
+          ],
+          conclusion: 'Prompt antibiotic treatment, rest and long-term prophylaxis prevent valve damage and recurrence.',
+          examTip: 'Cover rest, penicillin, symptom relief, cardiac watch and prophylaxis.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/child-health-nursing-ii/renal-disorders',
+    questions: [
+      {
+        q: 'Mention the difference between nephrotic syndrome and acute glomerulonephritis. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Both cause oedema and protein in urine, but their mechanism and urine findings differ.',
+          points: [
+            '**Nephrotic syndrome:** massive proteinuria, hypoalbuminaemia, generalised oedema and hyperlipidaemia; haematuria is absent or mild.',
+            '**Acute glomerulonephritis:** haematuria, hypertension, oliguria and mild proteinuria after streptococcal infection; oedema is usually periorbital.',
+          ],
+          conclusion: 'Proteinuria with low albumin suggests nephrotic syndrome; haematuria with hypertension suggests glomerulonephritis.',
+          examTip: 'State one line for each with the key urine finding.',
+        },
+      },
+      {
+        q: 'Define acute glomerulonephritis. List its clinical features and explain the nursing management of a child with acute glomerulonephritis. (2+3+10)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Acute glomerulonephritis is inflammation of the glomeruli, usually 1–2 weeks after a streptococcal infection, causing haematuria, oedema and hypertension.',
+          points: [
+            '**Definition:** an immune-mediated inflammation of the glomerular capillary membrane that reduces filtration.',
+            '**Clinical features:** smoky or cola-coloured urine, periorbital oedema, hypertension, oliguria, malaise, fever and mild proteinuria.',
+            '**Assessment:** record weight, blood pressure, urine output, urine colour and oedema daily.',
+            '**Fluid balance:** maintain strict intake-output chart; restrict salt and fluid as ordered.',
+            '**Diet:** low-salt, adequate calories and protein as prescribed; avoid potassium-rich foods if hyperkalaemic.',
+            '**Monitoring:** watch for hypertensive encephalopathy (headache, vomiting, convulsion) and heart failure (breathlessness, basal crackles).',
+            '**Medication:** give antihypertensives, diuretics and penicillin exactly as ordered; record response.',
+            '**Skin and rest:** protect oedematous skin, turn and position, and provide rest during the acute phase.',
+            '**Family teaching:** urine colour may take weeks to clear; complete antibiotics, restrict salt and attend follow-up.',
+          ],
+          conclusion: 'Careful fluid, salt and blood pressure control prevents hypertensive and cardiac complications during recovery.',
+          examTip: 'Definition, features and then nursing points under assessment, fluid, diet, monitoring, drugs and teaching.',
+        },
+      },
+      {
+        q: 'Why is abdominal palpation avoided in a child with Wilms tumour? (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'Wilms tumour is a childhood kidney tumour that can rupture if the abdomen is handled repeatedly.',
+          points: [
+            '**Risk of rupture:** palpation can break the tumour capsule and spill malignant cells.',
+            '**Consequence:** spillage spreads tumour, changes staging and worsens prognosis.',
+            '**Nursing rule:** handle the abdomen gently, measure girth instead of deep palpation, and document any mass.',
+          ],
+          conclusion: 'Gentle handling protects the capsule and preserves the chance of curative surgery.',
+          examTip: 'State capsule rupture and tumour spillage as the reason, then the safe alternative.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/child-health-nursing-ii/haematological-disorders',
+    questions: [
+      {
+        q: 'Define haemophilia. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Haemophilia is an inherited X-linked bleeding disorder caused by deficiency of a clotting factor.',
+          points: [
+            '**Cause:** deficiency of factor VIII (haemophilia A) or factor IX (haemophilia B).',
+            '**Feature:** prolonged bleeding after injury or surgery, and spontaneous bleeding into joints and muscles.',
+          ],
+          conclusion: 'Haemophilia is X-linked, so males are affected and females are carriers.',
+          examTip: 'Name the factor deficiency and the X-linked inheritance.',
+        },
+      },
+      {
+        q: 'Differentiate between haemophilia and thalassaemia. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Haemophilia is a clotting factor deficiency, while thalassaemia is a haemoglobin synthesis disorder — both are inherited but behave differently.',
+          points: [
+            '**Inheritance:** haemophilia is X-linked recessive; thalassaemia is autosomal recessive.',
+            '**Defect:** haemophilia lacks factor VIII or IX; thalassaemia has defective globin chain synthesis.',
+            '**Main problem:** haemophilia causes bleeding into joints and muscles; thalassaemia causes chronic anaemia and marrow expansion.',
+            '**Blood picture:** haemophilia has normal haemoglobin and platelets with a prolonged clotting time; thalassaemia has microcytic hypochromic anaemia with target cells.',
+            '**Treatment:** factor replacement for bleeding in haemophilia; regular transfusion with iron chelation in thalassaemia major.',
+            '**Nursing focus:** bleeding precautions in haemophilia; transfusion safety and iron overload monitoring in thalassaemia.',
+          ],
+          conclusion: 'The inheritance, blood picture and treatment differ, which guides completely different nursing care.',
+          examTip: 'Compare under inheritance, defect, clinical picture, blood findings and treatment.',
+        },
+      },
+      {
+        q: 'List the clinical features of idiopathic thrombocytopenic purpura. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'ITP is an autoimmune destruction of platelets that causes bleeding with a normal marrow.',
+          points: [
+            '**Skin:** petechiae and purpura, especially over pressure areas, and easy bruising.',
+            '**Mucosa:** gum bleeding, nosebleeds and blood in stools or urine.',
+            '**Serious sign:** sudden headache or vomiting suggests intracranial bleeding and needs urgent care.',
+          ],
+          conclusion: 'Bleeding with a low platelet count and no anaemia or organomegaly points to ITP.',
+          examTip: 'Give skin, mucosal and serious bleeding features.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/child-health-nursing-ii/gastrointestinal-disorders',
+    questions: [
+      {
+        q: 'Describe the management of a baby with cleft lip and cleft palate. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Cleft lip and palate need feeding support, protection from infection and staged surgical repair.',
+          points: [
+            '**Feeding:** feed upright with a specialised cleft bottle or cup and spoon; burp frequently and allow rest.',
+            '**Airway and hygiene:** clear the nose, clean the cleft after feeds and prevent aspiration.',
+            '**Lip repair:** usually at 3–6 months; protect the suture line with elbow restraints and avoid sucking.',
+            '**Palate repair:** usually at 9–18 months; give soft diet and avoid straws, spoons or toys in the mouth.',
+            '**Parent teaching:** feeding technique, wound care, warning signs and speech follow-up.',
+            '**Long-term care:** speech therapy, dental care and hearing checks.',
+          ],
+          conclusion: 'Early feeding support and staged repair restore appearance, nutrition and speech.',
+          examTip: 'Separate pre-operative feeding from post-operative lip and palate care.',
+        },
+      },
+    ],
+  },  {
+    chapter: 'sem-6/child-health-nursing-ii/neurological-disorders',
+    questions: [
+      {
+        q: 'Write the cardinal signs of meningitis in children. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Meningitis is inflammation of the meninges; in children the signs vary with age.',
+          points: [
+            '**Fever and irritability:** high fever, poor feeding, lethargy and a high-pitched cry in infants.',
+            '**Head and neck:** severe headache, photophobia, neck stiffness and a bulging fontanelle in infants.',
+            '**Meningeal signs:** positive Kernig and Brudzinski signs in older children.',
+            '**Skin:** petechial or purpuric rash suggests meningococcal infection — a medical emergency.',
+            '**Neurological:** vomiting, convulsions, altered consciousness and focal deficits.',
+          ],
+          conclusion: 'Fever with neck stiffness and altered consciousness means urgent lumbar puncture and antibiotics.',
+          examTip: 'Group the signs into general, meningeal, skin and neurological.',
+        },
+      },
+      {
+        q: 'Define meningomyelocele and explain the nursing management of a newborn with meningomyelocele. (2+8)',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'Meningomyelocele is a neural tube defect in which the meninges and spinal cord protrude through a vertebral defect as a sac.',
+          points: [
+            '**Definition:** failure of neural tube closure with herniation of meninges, cerebrospinal fluid and neural tissue.',
+            '**Immediate care:** cover the sac with sterile warm saline dressing; do not rupture or press it.',
+            '**Position:** nurse prone with the head turned to one side; keep the hips slightly abducted.',
+            '**Infection control:** strict hand hygiene, no soiled linen under the sac, observe for leaks and infection.',
+            '**Observation:** check sac size, colour, leakage, lower limb movement and bladder or bowel function.',
+            '**Feeding and warmth:** support breastfeeding or expressed milk, maintain temperature and monitor weight.',
+            '**Pre-operative preparation:** keep the baby stable, start antibiotics as ordered and prepare parents for surgery.',
+            '**Post-operative care:** prone or side-lying, wound care, monitor for hydrocephalus and meningitis.',
+            '**Family teaching:** latex precautions, clean intermittent catheterisation, physiotherapy and follow-up.',
+          ],
+          conclusion: 'Prompt sac protection and infection control before repair prevent meningitis and preserve neurological function.',
+          examTip: 'Definition first, then immediate, pre-operative, post-operative and family care.',
+        },
+      },
+      {
+        q: 'Discuss the nursing care of a child with hydrocephalus. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Hydrocephalus is an abnormal accumulation of cerebrospinal fluid that enlarges the ventricles and head.',
+          points: [
+            '**Assessment:** measure head circumference daily, palpate fontanelle and watch for sunset eyes, vomiting and lethargy.',
+            '**Position and care:** support the heavy head, turn frequently and protect the skin from pressure.',
+            '**Feeding:** small frequent feeds; watch for vomiting and poor suck.',
+            '**Shunt care:** keep the shunt site clean, avoid pressure, and check for swelling, redness or fluid collection.',
+            '**Warning signs:** headache, vomiting, fever, abdominal pain or reduced responsiveness suggest shunt block or infection.',
+            '**Family teaching:** head measurement, danger signs and regular follow-up.',
+          ],
+          conclusion: 'Serial head measurement and early detection of shunt malfunction prevent raised intracranial pressure.',
+          examTip: 'Include head circumference, positioning, shunt care and warning signs.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/child-health-nursing-ii/orthopaedic-eye-ent-skin',
+    questions: [
+      {
+        q: 'Define club foot and list the corrective methods used in its management. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Club foot (talipes equinovarus) is a congenital deformity with inversion, plantar flexion and adduction of the foot.',
+          points: [
+            '**Definition:** a congenital deformity in which the foot turns inward and downward and cannot be brought to the normal position.',
+            '**Ponseti method:** serial gentle manipulation and casting, usually started in the first weeks of life.',
+            '**Tenotomy:** percutaneous Achilles tenotomy for the equinus component, followed by casting.',
+            '**Bracing:** foot abduction brace after correction to maintain position and prevent relapse.',
+            '**Surgery:** soft tissue release for resistant cases.',
+            '**Nursing:** check cast circulation and skin, teach brace use and follow-up, and reassure parents.',
+          ],
+          conclusion: 'Early Ponseti treatment and bracing give a functional pain-free foot in most children.',
+          examTip: 'Define the deformity, then Ponseti casting, tenotomy, brace and surgery.',
+        },
+      },
+      {
+        q: 'List the types of fracture seen in children. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Children\'s bones are softer and grow, so their fracture patterns differ from adults.',
+          points: [
+            '**Greenstick fracture:** one cortex breaks while the other bends.',
+            '**Torus or buckle fracture:** the cortex compresses without a complete break.',
+            '**Complete fracture:** the bone breaks across, and **epiphyseal injuries** involve the growth plate.',
+          ],
+          conclusion: 'Growth-plate injury needs careful assessment because it can affect future bone growth.',
+          examTip: 'Name greenstick, buckle and epiphyseal injury.',
+        },
+      },
+      {
+        q: 'Enumerate the common eye problems in children and their preventive measures. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Eye problems in children are often silent but treatable if detected early.',
+          points: [
+            '**Refractive errors:** myopia and hypermetropia — screen vision and correct with glasses.',
+            '**Strabismus (squint):** misalignment of the eyes — early correction prevents lazy eye.',
+            '**Amblyopia:** reduced vision from disuse — patching and early treatment.',
+            '**Ophthalmia neonatorum:** purulent conjunctivitis of the newborn — eye prophylaxis and prompt antibiotics.',
+            '**Vitamin A deficiency:** night blindness and xerophthalmia — vitamin A supplementation and diet.',
+            '**Prevention:** vision screening, hygiene, safe play, immunisation and early referral.',
+          ],
+          conclusion: 'Screening and early referral prevent permanent visual loss.',
+          examTip: 'List refractive error, squint, amblyopia, neonatal conjunctivitis and vitamin A deficiency with one prevention each.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/child-health-nursing-ii/communicable-diseases',
+    questions: [
+      {
+        q: 'Enumerate the common communicable diseases of childhood and explain the prevention and nursing management of measles. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Measles is a highly contagious viral disease of childhood that can be prevented by vaccine and managed with supportive nursing care.',
+          points: [
+            '**Common diseases:** measles, chickenpox, mumps, rubella, diphtheria, pertussis, polio and dengue.',
+            '**Measles features:** fever, cough, coryza, conjunctivitis and Koplik spots, followed by a maculopapular rash from the hairline downwards.',
+            '**Spread and isolation:** droplet and airborne spread; isolate until 4 days after rash onset and use respiratory precautions.',
+            '**Prevention:** two doses of measles-rubella vaccine under UIP, vitamin A supplementation and nutrition support.',
+            '**Fever and comfort:** tepid sponging, paracetamol, light clothing and oral fluids.',
+            '**Eye and mouth care:** clean eyes with saline, protect from light and maintain oral hygiene.',
+            '**Nutrition:** continue breastfeeding and soft feeds; give vitamin A as prescribed.',
+            '**Complication watch:** pneumonia, diarrhoea, otitis media, encephalitis and keratitis — refer urgently.',
+            '**Family teaching:** isolate the child, cover coughs, complete vaccination and report danger signs.',
+          ],
+          conclusion: 'Vaccination prevents measles, while isolation, supportive care and early complication detection reduce mortality.',
+          examTip: 'List the diseases, then measles features, prevention, nursing care and complications.',
+        },
+      },
+      {
+        q: 'Describe the nursing care of a child with dengue. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Dengue is a mosquito-borne viral illness that may progress to plasma leakage and shock.',
+          points: [
+            '**Monitoring:** record temperature, pulse, blood pressure, urine output, platelet count and haematocrit.',
+            '**Fluids:** encourage oral fluids; give IV fluids as ordered and maintain a strict intake-output chart.',
+            '**Fever:** paracetamol only; avoid aspirin and ibuprofen because of bleeding risk.',
+            '**Bleeding watch:** check gums, nose, stools and urine; report any bleeding immediately.',
+            '**Warning signs:** abdominal pain, persistent vomiting, lethargy and cold extremities need urgent escalation.',
+            '**Prevention:** mosquito net, repellent and removal of stagnant water; teach the family warning signs.',
+          ],
+          conclusion: 'Careful fluid balance and early recognition of warning signs prevent dengue shock.',
+          examTip: 'Cover monitoring, fluids, paracetamol-only, bleeding watch and vector control.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/child-health-nursing-ii/challenged-children',
+    questions: [
+      {
+        q: 'List the clinical features of a special child. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'A special child has a long-term physical, developmental or sensory limitation that needs extra support.',
+          points: [
+            '**Development:** delayed milestones, poor school performance or difficulty with self-care.',
+            '**Physical:** altered tone, posture or movement, vision or hearing loss, and feeding difficulty.',
+            '**Behaviour:** poor attention, communication delay and social withdrawal.',
+          ],
+          conclusion: 'Early identification and multidisciplinary rehabilitation improve function and quality of life.',
+          examTip: 'Give developmental, physical and behavioural features.',
+        },
+      },
+    ],
   },
 ];

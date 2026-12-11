@@ -1074,5 +1074,438 @@ export const sem5a: PyqSet[] = [
         },
       },
     ],
+  },  {
+    chapter: 'sem-5/child-health-nursing-i/neonate-care',
+    questions: [
+      {
+        q: 'List four modes of heat loss in a newborn and state one measure to prevent each. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'A newborn loses heat quickly through four routes, so every delivery and newborn unit needs active warming.',
+          points: [
+            '**Evaporation:** wet skin after birth or bath — dry immediately and delay bathing.',
+            '**Conduction:** contact with a cold scale or mattress — use pre-warmed surfaces.',
+            '**Convection:** draught from fan, AC or open window — keep the room warm and draught-free.',
+            '**Radiation:** cold wall or window nearby — keep the cot away from cold surfaces and use a cap and wrap.',
+          ],
+          conclusion: 'The warm chain — drying, skin-to-skin contact, cap and warm room — blocks all four routes.',
+          examTip: 'Name evaporation, conduction, convection and radiation with one prevention each.',
+        },
+      },
+      {
+        q: 'List any four primitive reflexes in relation to feeding. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Primitive reflexes help the newborn feed and are checked at every newborn examination.',
+          points: [
+            '**Rooting reflex:** stroking the cheek turns the head towards the nipple.',
+            '**Sucking reflex:** stimulation of the lips or nipple produces sucking.',
+            '**Swallowing reflex:** milk is swallowed without choking.',
+            '**Gag reflex:** protects the airway from solid or excess milk.',
+          ],
+          conclusion: 'Weak or absent feeding reflexes mean the baby cannot feed safely and needs assessment.',
+          examTip: 'Rooting, sucking, swallowing and gag are the feeding reflexes.',
+        },
+      },
+      {
+        q: 'List the side effects of phototherapy. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Phototherapy is safe but has predictable side effects that the nurse monitors.',
+          points: [
+            '**Dehydration and loose green stools:** increased insensible loss and gut transit.',
+            '**Temperature instability:** overheating or cooling under the lights.',
+            '**Skin rash and bronze baby syndrome:** transient skin changes.',
+            '**Eye damage:** retinal risk if the eyes are not protected.',
+          ],
+          conclusion: 'Frequent feeding, eye protection and temperature checks prevent most phototherapy complications.',
+          examTip: 'Give dehydration, temperature, rash and eye risk.',
+        },
+      },
+      {
+        q: 'Write short notes on ophthalmia neonatorum. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Ophthalmia neonatorum is purulent conjunctivitis in the first 28 days of life, usually acquired during birth.',
+          points: [
+            '**Cause:** Neisseria gonorrhoeae or Chlamydia trachomatis from the birth canal.',
+            '**Features:** red swollen lids, profuse pus, inability to open the eye and corneal involvement in severe cases.',
+            '**Prevention:** clean the eyes at birth and apply tetracycline eye ointment as per policy.',
+            '**Management:** eye swab, frequent saline cleaning, prescribed antibiotics and treatment of parents.',
+            '**Danger:** gonococcal infection can cause corneal ulcer and blindness — refer urgently.',
+          ],
+          conclusion: 'Eye prophylaxis at birth and prompt treatment prevent permanent blindness.',
+          examTip: 'Cover cause, features, prevention, treatment and the blindness risk.',
+        },
+      },
+      {
+        q: 'Explain the role of the nurse in the care of a child in an incubator. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'An incubator provides a controlled warm, humid environment for a preterm or sick newborn.',
+          points: [
+            '**Thermoregulation:** set and check temperature and humidity, and monitor the baby\'s temperature regularly.',
+            '**Handling:** use portholes, cluster care and minimise opening the hood to conserve heat.',
+            '**Observation:** watch breathing, colour, activity, feeds and weight without disturbing the baby.',
+            '**Infection control:** hand hygiene, clean the incubator and change water as per policy.',
+            '**Oxygen safety:** give prescribed humidified oxygen and watch for apnoea and oxygen toxicity.',
+            '**Parents:** encourage visiting, explain the equipment and involve them in care when stable.',
+          ],
+          conclusion: 'A well-managed incubator maintains warmth, reduces handling stress and supports growth.',
+          examTip: 'Cover temperature, minimal handling, observation, infection control, oxygen and parents.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/child-health-nursing-i/healthy-child',
+    questions: [
+      {
+        q: 'Write the meaning of cooperative play. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Cooperative play is the most mature stage of social play in early childhood.',
+          points: [
+            '**Meaning:** children play together in an organised activity with shared rules, roles and goals.',
+            '**Age:** usually seen between 3 and 6 years.',
+            '**Value:** develops sharing, turn-taking, language and social skills.',
+          ],
+          conclusion: 'Cooperative play shows that the child can plan, negotiate and follow group rules.',
+          examTip: 'Define organised group play with shared rules and give the age.',
+        },
+      },
+      {
+        q: 'Define fine motor development and give two examples. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Fine motor development is the coordinated use of small muscles, especially of the hand and fingers, with vision.',
+          points: [
+            '**Definition:** progressive control of small muscle movements for precise tasks.',
+            '**Example 1:** picking up a pellet with thumb and index finger around 9 months.',
+            '**Example 2:** scribbling with a crayon around 15 months and copying a circle by 3 years.',
+          ],
+          conclusion: 'Fine motor milestones help screen for developmental delay.',
+          examTip: 'Define eye-hand coordination and give two age-specific examples.',
+        },
+      },
+      {
+        q: 'Describe the problems of adolescents. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Adolescence brings rapid growth and new pressures that can produce physical, emotional and social problems.',
+          points: [
+            '**Nutritional:** iron-deficiency anaemia, obesity and eating disorders.',
+            '**Sexual and reproductive:** early pregnancy, unsafe sex, sexually transmitted infections and menstrual problems.',
+            '**Mental health:** depression, anxiety, self-harm and substance use.',
+            '**Behavioural:** risk-taking, road accidents, violence and screen addiction.',
+            '**Social:** peer pressure, school stress and identity confusion.',
+            '**Nursing role:** confidential counselling, screening, health education and referral.',
+          ],
+          conclusion: 'Non-judgemental counselling and early referral help adolescents pass safely through this stage.',
+          examTip: 'Group the problems by nutrition, reproductive health, mental health, behaviour and social issues.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/child-health-nursing-i/introduction',
+    questions: [
+      {
+        q: 'Describe the modern concept of child care in relation to preventive, promotive and curative aspects of health. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Modern child care is holistic and family-centred, combining prevention, promotion and cure.',
+          points: [
+            '**Preventive:** immunisation, safe water, hygiene, nutrition and injury prevention stop disease before it starts.',
+            '**Promotive:** growth monitoring, play, stimulation and health education help the child reach full potential.',
+            '**Curative:** early diagnosis, treatment and nursing care restore health during illness.',
+            '**Rehabilitative:** physiotherapy, special education and prosthetics reduce disability.',
+            '**Family and community:** parents are partners, and care continues from home to hospital and back.',
+          ],
+          conclusion: 'The modern approach treats the whole child and family, not just the disease.',
+          examTip: 'Define each aspect with one example, then add family-centred care.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/child-health-nursing-i/childhood-diseases',
+    questions: [
+      {
+        q: 'Write short notes on the assessment of dehydration in a child with diarrhoea. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Dehydration assessment decides whether the child needs ORS at home or urgent IV fluids.',
+          points: [
+            '**General condition:** well, restless or lethargic and unconscious.',
+            '**Eyes and fontanelle:** sunken eyes and sunken fontanelle in infants.',
+            '**Thirst:** drinks normally, drinks eagerly or is unable to drink.',
+            '**Skin pinch:** goes back quickly, slowly or very slowly (over 2 seconds).',
+            '**Other signs:** dry mouth, reduced urine output, fast pulse and cold extremities in severe dehydration.',
+            '**Classification:** no dehydration, some dehydration and severe dehydration guide the treatment plan.',
+          ],
+          conclusion: 'Skin pinch, sunken eyes, thirst and general condition classify dehydration and guide rehydration.',
+          examTip: 'Use the WHO columns: general condition, eyes, thirst and skin pinch.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/child-health-nursing-i/childhood-emergencies',
+    questions: [
+      {
+        q: 'Define febrile convulsion. List its causes and explain the role of the nurse in caring for a child with febrile convulsion. (2+6+7)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'A febrile convulsion is a seizure associated with fever in a child aged 6 months to 5 years, without evidence of intracranial infection.',
+          points: [
+            '**Definition:** a generalised seizure lasting less than 15 minutes, occurring with fever in a neurologically normal child.',
+            '**Causes:** any febrile illness — upper respiratory infection, otitis media, pneumonia, urinary infection and exanthemata.',
+            '**Risk factors:** age 6 months to 5 years, family history, rapid rise of fever and previous febrile seizure.',
+            '**During the seizure:** stay with the child, protect from injury, turn to the side, loosen clothing and do not restrain or put anything in the mouth.',
+            '**Airway and oxygen:** maintain airway, suction secretions and give oxygen if prescribed.',
+            '**Fever control:** tepid sponging and paracetamol as ordered; avoid cold water and alcohol rub.',
+            '**Assessment:** time the seizure, note movements, eyes, colour and post-ictal state; check glucose and electrolytes as ordered.',
+            '**After the seizure:** allow rest, reorient the child and observe for recurrence.',
+            '**Parent teaching:** fever management, first aid, when to return and that most febrile seizures do not cause brain damage.',
+          ],
+          conclusion: 'Calm first aid, airway protection and fever control prevent injury, while parent teaching reduces fear and recurrence risk.',
+          examTip: 'Define, list causes, then write nursing care during, immediately after and family teaching.',
+        },
+      },
+    ],
+  },  {
+    chapter: 'sem-5/educational-technology/assessment-planning',
+    questions: [
+      {
+        q: 'Explain the elements of a lesson plan and its contents. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'A lesson plan is a written guide that organises teaching for one session so learning is planned, not accidental.',
+          points: [
+            '**Heading:** subject, topic, class, date, time and teacher.',
+            '**Objectives:** specific, measurable learning outcomes in cognitive, affective and psychomotor domains.',
+            '**Content and method:** main points arranged logically with the teaching method for each.',
+            '**Aids and activities:** charts, models, demonstration, discussion and student activity.',
+            '**Evaluation:** questions or tasks to check whether objectives were achieved, plus assignment.',
+            '**Previous knowledge and introduction:** linking new content with what students already know.',
+          ],
+          conclusion: 'A good lesson plan states clear objectives, organises content, uses suitable aids and ends with evaluation.',
+          examTip: 'List the elements in order: heading, objectives, content, methods, aids, evaluation.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/educational-technology/classroom-teaching',
+    questions: [
+      {
+        q: 'Write short notes on microteaching. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Microteaching is a scaled-down practice session that helps a teacher master one skill at a time.',
+          points: [
+            '**Meaning:** teaching a small group of 5–10 students for 5–10 minutes, focusing on one teaching skill.',
+            '**Cycle:** plan, teach, feedback, re-plan, re-teach and re-feedback.',
+            '**Advantages:** builds confidence, gives focused feedback and improves specific skills safely.',
+            '**Limitations:** artificial setting, time-consuming and needs a supervisor and peers.',
+            '**Use:** widely used in teacher training and nursing education for skill development.',
+          ],
+          conclusion: 'Microteaching turns teaching into a practice skill improved through repeated feedback.',
+          examTip: 'Give the meaning, the teach-feedback-reteach cycle, advantages and limitations.',
+        },
+      },
+      {
+        q: 'Differentiate between panel discussion and symposium. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Both are group discussion methods, but they differ in purpose and format.',
+          points: [
+            '**Panel discussion:** a small group of experts discusses a topic informally before an audience, with a moderator.',
+            '**Symposium:** a series of short formal speeches by experts on different aspects of one theme.',
+            '**Audience role:** panel discussion allows audience questions; in a symposium the audience mostly listens.',
+            '**Focus:** panel explores different views; symposium presents organised information.',
+            '**Example:** panel on "staff shortage" versus symposium on "infection control".',
+          ],
+          conclusion: 'Panel discussion is interactive and exploratory; symposium is formal and informational.',
+          examTip: 'Compare format, audience role and purpose in a table.',
+        },
+      },
+      {
+        q: 'Write short notes on the project method. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'The project method makes students learn by planning and completing a purposeful task.',
+          points: [
+            '**Meaning:** a learning method in which students investigate or create something over time.',
+            '**Steps:** choose the project, plan, execute, record and present.',
+            '**Role of teacher:** guide, supervise and evaluate rather than lecture.',
+            '**Advantages:** active learning, teamwork, problem-solving and real-life application.',
+            '**Limitations:** time-consuming, needs resources and may drift without supervision.',
+          ],
+          conclusion: 'Projects build independence and deeper learning when clearly planned and supervised.',
+          examTip: 'Give meaning, steps, advantages and limitations.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/educational-technology/clinical-teaching',
+    questions: [
+      {
+        q: 'Enumerate the advantages of a clinical rotation plan. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'A clinical rotation plan distributes students across clinical areas to meet all learning objectives.',
+          points: [
+            '**Complete experience:** every student rotates through all required specialties.',
+            '**Balanced learning:** prevents overcrowding in one ward and shares learning opportunities fairly.',
+            '**Continuity and supervision:** matches theory with practice and allows planned supervision and evaluation.',
+          ],
+          conclusion: 'A good rotation plan gives each student a complete, fair and supervised clinical experience.',
+          examTip: 'Give coverage, fairness and theory-practice linkage.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/educational-technology/evaluation',
+    questions: [
+      {
+        q: 'Explain the methods of evaluation of academic performance. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Academic performance is evaluated by written, oral, practical and continuous methods.',
+          points: [
+            '**Written examination:** essays, short answers and objective questions (MCQ, true-false, matching).',
+            '**Oral examination:** viva voce to test understanding and communication.',
+            '**Practical or clinical examination:** OSCE, case presentation and procedure checklists.',
+            '**Continuous assessment:** assignments, projects, seminars and class tests.',
+            '**Performance records:** marks, rubrics and portfolios track progress over time.',
+          ],
+          conclusion: 'Using several methods gives a fair picture of knowledge, skill and attitude.',
+          examTip: 'Name written, oral, practical and continuous assessment methods with an example each.',
+        },
+      },
+      {
+        q: 'List the types of attitude scale. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'Attitude scales measure how favourably or unfavourably a person feels about something.',
+          points: [
+            '**Likert scale:** statements rated from strongly agree to strongly disagree.',
+            '**Thurstone scale:** statements with equal-appearing interval values.',
+            '**Semantic differential scale:** rating on bipolar adjectives such as good–bad.',
+          ],
+          conclusion: 'The Likert scale is the commonest because it is simple to construct and score.',
+          examTip: 'Name Likert, Thurstone and semantic differential.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/educational-technology/teaching-media',
+    questions: [
+      {
+        q: 'List the types of audio-visual aids with examples. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Audio-visual aids are classified by the senses they stimulate and by whether they need equipment.',
+          points: [
+            '**Audio aids:** radio, tape or audio recording — hearing only.',
+            '**Visual aids:** charts, posters, models, specimens, flashcards and real objects.',
+            '**Audio-visual aids:** television, video, film and computer presentations.',
+            '**Projected aids:** slides, overhead projector, LCD projector and digital slides.',
+            '**Non-projected aids:** chalkboard, bulletin board, flannel board and printed handout.',
+          ],
+          conclusion: 'Choose the aid that matches the objective, content and available resources.',
+          examTip: 'Give audio, visual, audio-visual, projected and non-projected with one example each.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/educational-technology/foundations',
+    questions: [
+      {
+        q: 'Define philosophy. Explain idealism and pragmatism. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Philosophy is the study of knowledge, values and reality; it shapes aims and methods of education.',
+          points: [
+            '**Definition:** a system of beliefs about reality, knowledge and values that guides thought and action.',
+            '**Idealism:** reality is mental or spiritual; education develops the mind through ideas, discipline and moral values.',
+            '**Pragmatism:** truth is tested by practical consequences; education is child-centred, experiential and problem-based.',
+            '**Classroom link:** idealism favours lecture and moral teaching; pragmatism favours projects and learning by doing.',
+            '**Nursing education:** both shape curriculum — values and discipline alongside practical problem-solving.',
+          ],
+          conclusion: 'Educational philosophy decides what we teach, how we teach and what we value.',
+          examTip: 'Define philosophy, then one line each for idealism and pragmatism with a classroom example.',
+        },
+      },
+      {
+        q: 'Enumerate the principles of adult learning. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Adult learners differ from children — they are self-directed and bring experience to learning.',
+          points: [
+            '**Self-direction:** adults want to control their own learning.',
+            '**Experience:** prior knowledge and experience are a resource.',
+            '**Relevance:** adults learn what is useful to their work and life.',
+            '**Problem-centred:** they prefer practical problems to abstract theory.',
+            '**Internal motivation:** recognition, growth and responsibility motivate more than marks.',
+            '**Readiness:** learning is best when the learner needs it now.',
+          ],
+          conclusion: 'Teaching adults works best when it is practical, relevant, participatory and respectful of experience.',
+          examTip: 'Use Knowles\' assumptions: self-direction, experience, readiness, relevance and motivation.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-5/educational-technology/guidance-counselling',
+    questions: [
+      {
+        q: 'Define guidance and counselling. Explain the principles of guidance and state the qualities of a good counsellor. (10)',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'Guidance helps a person make informed choices, while counselling is a skilled helping relationship for personal problem-solving.',
+          points: [
+            '**Guidance:** a planned service that helps individuals understand themselves and make educational, career or personal decisions.',
+            '**Counselling:** a confidential, face-to-face relationship in which the counsellor helps the client explore and resolve problems.',
+            '**Principle of respect:** accept the individual without judgement.',
+            '**Principle of confidentiality:** protect the client\'s information.',
+            '**Principle of self-direction:** help the client decide, do not decide for them.',
+            '**Principle of individualisation:** treat each person as unique.',
+            '**Qualities of a counsellor:** empathy, warmth, patience, active listening, objectivity, confidentiality and self-awareness.',
+            '**Process:** establish rapport, explore the problem, set goals, plan action and follow up.',
+          ],
+          conclusion: 'Good counselling is confidential, respectful and empowering — the client, not the counsellor, makes the decision.',
+          examTip: 'Define both terms, list four principles and then the counsellor qualities.',
+        },
+      },
+    ],
   },
 ];

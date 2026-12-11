@@ -595,11 +595,15 @@ management-basics|Management Basics for Nurses|core
 planning|Planning Nursing Services|core
 organising|Organising & Hospital Administration|core
 staffing|Staffing & Scheduling|core
+human-resource-management|Human Resource Management|core
+material-management|Material & Inventory Management|core
 directing|Directing & Supervision|core
 leadership|Leadership & Change|core
-controlling|Controlling & Quality Assurance|core
 organisational-behaviour|Organisational Behaviour & Human Relations|support
+controlling|Controlling & Quality Assurance|core
 quality-safety|Quality, Audit & Patient Safety|core
+disaster-management|Disaster Management|core
+nursing-education-management|Managing Nursing Education|core
 `),
   },
   {

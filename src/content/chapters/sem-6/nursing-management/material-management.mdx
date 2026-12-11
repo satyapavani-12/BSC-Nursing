@@ -1,0 +1,183 @@
+---
+title: Material & Inventory Management
+subject: nursing-management
+semester: 6
+chapterNo: 7
+level: core
+summary: "Material management — procurement, storage, inventory control with ABC and VED analysis, equipment upkeep and the nurse manager's role."
+tags: [nursing management, material management, inventory, VED, ABC analysis, equipment]
+outcomes:
+  - Describe the steps of material management in a hospital
+  - Apply ABC and VED analysis to inventory control
+  - Explain the nurse manager's role in stores and equipment
+  - Plan preventive maintenance and condemnation of equipment
+minutes: 8
+updated: 2026-12-11
+---
+
+import { Callout, ExamPoints, Figure, MCQ } from '../../../../components/mdx';
+
+## In simple words
+
+Material management is getting the **right item, in the right quantity, at the right time, at the right cost** — and keeping it safe until it is used. Without it, wards run out of gloves, drugs and oxygen at the worst moment.
+
+## Steps of material management
+
+1. **Forecasting** — estimate demand from census, past consumption and season
+2. **Procurement** — indent, quotation, comparative statement, purchase order
+3. **Receipt and inspection** — check quantity, quality, expiry and damage
+4. **Storage** — clean, dry, locked stores with racks, bins and labels
+5. **Issue and distribution** — indent-based issue to wards, first-expiry-first-out
+6. **Inventory control** — keep stock between minimum and maximum
+7. **Maintenance** — preventive checks and calibration of equipment
+8. **Condemnation and disposal** — committee approval, write-off and safe disposal
+
+<Figure caption="Material management cycle — from forecasting and procurement to storage, issue, maintenance and condemnation.">
+  <svg viewBox="0 0 720 400" role="img" aria-label="Diagram of the material management cycle">
+    <rect x="16" y="14" width="688" height="372" rx="16" fill="#fbfdfc" stroke="#d9e6e2" />
+    <text x="360" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#1d5f74">Material management cycle</text>
+    <text x="360" y="74" text-anchor="middle" font-size="9.5" letter-spacing="1.6" fill="#6b6b7b">RIGHT ITEM · RIGHT TIME · RIGHT COST</text>
+    <line x1="200" y1="86" x2="520" y2="86" stroke="#dcebe6" stroke-width="1.4" />
+
+    <rect x="24" y="104" width="324" height="78" rx="10" fill="#fff" stroke="#2f7f99" stroke-opacity="0.45" />
+    <rect x="24" y="104" width="6" height="78" rx="3" fill="#2f7f99" />
+    <circle cx="54" cy="143" r="13" fill="#eaf6fb" stroke="#2f7f99" stroke-opacity="0.6" />
+    <text x="54" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#2f7f99">1</text>
+    <text x="78" y="134" font-size="12.5" font-weight="700" fill="#22485a">Forecast and procure</text>
+    <text x="78" y="153" font-size="10.5" fill="#5b7a86">indent, quotation, purchase order</text>
+
+    <rect x="372" y="104" width="324" height="78" rx="10" fill="#fff" stroke="#2f7f99" stroke-opacity="0.45" />
+    <rect x="372" y="104" width="6" height="78" rx="3" fill="#2f7f99" />
+    <circle cx="404" cy="143" r="13" fill="#eaf6fb" stroke="#2f7f99" stroke-opacity="0.6" />
+    <text x="404" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#2f7f99">2</text>
+    <text x="428" y="126" font-size="12.5" font-weight="700" fill="#22485a">Receive and store</text>
+    <text x="428" y="145" font-size="10.5" fill="#5b7a86">check expiry, label, lock</text>
+
+    <rect x="24" y="194" width="324" height="78" rx="10" fill="#fff" stroke="#5f8a3a" stroke-opacity="0.45" />
+    <rect x="24" y="194" width="6" height="78" rx="3" fill="#5f8a3a" />
+    <circle cx="54" cy="233" r="13" fill="#eef6e6" stroke="#5f8a3a" stroke-opacity="0.6" />
+    <text x="54" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="#5f8a3a">3</text>
+    <text x="78" y="224" font-size="12.5" font-weight="700" fill="#22485a">Issue and control</text>
+    <text x="78" y="243" font-size="10.5" fill="#5b7a86">indent issue, FEFO, stock levels</text>
+
+    <rect x="372" y="194" width="324" height="78" rx="10" fill="#fff" stroke="#a2702c" stroke-opacity="0.5" />
+    <rect x="372" y="194" width="6" height="78" rx="3" fill="#a2702c" />
+    <circle cx="404" cy="233" r="13" fill="#fbf2e3" stroke="#a2702c" stroke-opacity="0.6" />
+    <text x="404" y="237" text-anchor="middle" font-size="11" font-weight="700" fill="#a2702c">4</text>
+    <text x="428" y="206" font-size="12.5" font-weight="700" fill="#22485a">Maintain and condemn</text>
+    <text x="428" y="225" font-size="10.5" fill="#5b7a86">preventive checks, write-off committee</text>
+  </svg>
+</Figure>
+
+## Inventory control methods
+
+| Method | Basis | Use |
+|---|---|---|
+| ABC analysis | Annual consumption value | Spend most control on A items |
+| VED analysis | Criticality of the item | Never allow vital items to run out |
+| EOQ | Ordering cost vs carrying cost | Decide how much to order |
+| Two-bin system | Duplicate bins | Reorder when the first bin empties |
+| Periodic review | Fixed interval | Count and top up on a set day |
+
+### ABC analysis
+
+| Class | Share of items | Share of value | Control |
+|---|---|---|---|
+| A | 10–20% | 70–80% | Daily tracking, tight control |
+| B | 15–25% | 15–20% | Regular review |
+| C | 60–70% | 5–10% | Loose control, bulk order |
+
+### VED analysis
+
+- **Vital** — without it, care stops (oxygen, adrenaline, emergency drugs); keep at all times
+- **Essential** — needed daily but a substitute exists (IV fluids, gloves)
+- **Desirable** — optional, comfort or convenience items
+
+<Callout type="must" title="Vital items are never out of stock">
+  Combine **ABC** (cost) with **VED** (criticality). A cheap vital item deserves more attention than an expensive desirable one. **The stock register is a safety document, not clerical paper.**
+</Callout>
+
+## Equipment and supplies
+
+- **ICU/ward list** — oxygen source, suction, monitor, defibrillator, infusion pump, nebuliser, emergency trolley
+- **Check every shift** — function, battery, accessory, expiry
+- **Preventive maintenance** — scheduled calibration and servicing log
+- **Breakdown** — label "out of order", remove from use, report to biomedical engineering
+- **Condemnation** — never discard on the ward; committee decides write-off and disposal
+
+## Role of the nurse manager
+
+- Raise timely indents and verify quality on receipt
+- Keep minimum-maximum levels and a transparent stock register
+- Train staff in FEFO (first-expiry-first-out) and safe storage
+- Audit wastage, pilferage and expired stock monthly
+- Coordinate with central supply, pharmacy and biomedical engineering
+- Ensure emergency stock is checked every shift
+
+<ExamPoints
+  level="must"
+  items={[
+    'Material management: forecast, procure, receive, store, issue, control, maintain, condemn.',
+    'ABC is based on annual consumption value; A items get the tightest control.',
+    'VED is based on criticality; vital items must never be out of stock.',
+    'FEFO — first expiry, first out — prevents expired stock use.',
+    'Equipment needs preventive maintenance and a written breakdown report.',
+    'Condemnation is by committee, never by the ward nurse alone.',
+  ]}
+/>
+
+<ExamPoints
+  level="imp"
+  items={[
+    'EOQ balances ordering cost with carrying cost.',
+    'Stock register, indents and issue slips are legal records.',
+    'Pilferage and wastage are reduced by regular audit and access control.',
+    'Nurse manager links ward needs with the central store.',
+    'Buffer stock prevents stock-out during sudden demand.',
+  ]}
+/>
+
+<Callout type="note" title="Memory trick">
+  Material management = **F-P-S-I-M-C**: **F**orecast, **P**rocure, **S**tore, **I**ssue, **M**aintain, **C**ondemn.
+</Callout>
+
+## 60-second revision
+
+- Right item, quantity, time and cost — uninterrupted safe care.
+- Cycle: forecast, procure, receive, store, issue, control, maintain, condemn.
+- ABC = value; VED = criticality; use both together.
+- FEFO protects patients from expired stock.
+- Equipment: shift check, preventive maintenance, report breakdown.
+- Nurse manager: indent, register, audit, train, escalate.
+
+## Test yourself
+
+<MCQ
+  q="ABC analysis classifies items by:"
+  options={['Weight', 'Annual consumption value', 'Colour of pack', 'Supplier']}
+  answer={1}
+  explain="ABC analysis is based on annual consumption value — A items account for most of the money."/>
+
+<MCQ
+  q="An oxygen cylinder in the ICU is classified under VED as:"
+  options={['Desirable', 'Essential', 'Vital', 'Optional']}
+  answer={2}
+  explain="Care stops without oxygen, so it is a vital item and must never be out of stock."/>
+
+<MCQ
+  q="FEFO means:"
+  options={['First entry, first out', 'First expiry, first out', 'Fastest expiry, free order', 'Fixed expiry, fixed order']}
+  answer={1}
+  explain="First-expiry-first-out ensures older stock is used before it expires."/>
+
+<MCQ
+  q="A nurse finds a syringe pump not working. The correct action is:"
+  options={['Use it anyway', 'Label out of order, remove and report', 'Discard it in the dustbin', 'Keep it in the cupboard']}
+  answer={1}
+  explain="Faulty equipment is taken out of use, labelled and reported for repair or condemnation."/>
+
+<MCQ
+  q="The main purpose of inventory control is to:"
+  options={['Increase stock always', 'Balance stock-outs against excess holding', 'Avoid all ordering', 'Reduce staff']}
+  answer={1}
+  explain="Inventory control keeps enough stock for care without excessive holding cost and expiry."/>
