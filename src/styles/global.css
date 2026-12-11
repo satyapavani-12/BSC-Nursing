@@ -478,19 +478,6 @@ main {
   }
 }
 
-/* ---------- free NORCET mock test options ---------- */
-
-.norcet-options .card {
-  text-align: left;
-}
-
-.norcet-duration {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
 
 /* ---------- cards & grids ---------- */
 
