@@ -1106,4 +1106,60 @@ export const sem3b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-3/adult-health-nursing-i/bcls',
+    questions: [
+      {
+        q: 'Describe the chain of survival in cardiac arrest.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'The chain of survival is a sequence of actions that maximizes survival from cardiac arrest.',
+          points: [
+            '**Immediate recognition** of cardiac arrest and activation of emergency response.',
+            '**Early CPR** — emphasis on chest compressions.',
+            '**Rapid defibrillation** with an AED.',
+            '**Effective advanced life support** by healthcare professionals.',
+            '**Integrated post-cardiac arrest care** to restore quality of life.',
+          ],
+          conclusion: 'Each link in the chain is critical — weak links reduce survival chances.',
+          examTip: 'List all 5 links in order with one line each.',
+        },
+      },
+      {
+        q: 'State the compression rate, depth, and ratio for adult CPR.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'High-quality CPR depends on correct rate, depth, ratio, and minimal interruptions.',
+          points: [
+            '**Rate:** 100–120 compressions per minute.',
+            '**Depth:** at least 2 inches (5 cm) for adults.',
+            '**Ratio:** 30 compressions to 2 ventilations (30:2).',
+            '**Allow full chest recoil** after each compression.',
+            '**Minimize interruptions** — keep pauses under 10 seconds.',
+          ],
+          conclusion: 'High-quality compressions are the most important part of CPR.',
+          examTip: 'State rate, depth, ratio, and recoil — 4 key points.',
+        },
+      },
+      {
+        q: 'Describe the steps of using an AED.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'An AED (automated external defibrillator) analyzes heart rhythm and advises shock if needed.',
+          points: [
+            '**Power on** the AED and follow voice prompts.',
+            '**Attach pads** — upper right chest, lower left side.',
+            '**Clear everyone** from the patient during analysis.',
+            '**If shock advised:** ensure clear, press shock button.',
+            '**Resume CPR immediately** after shock or if no shock advised.',
+          ],
+          conclusion: 'Early defibrillation combined with CPR dramatically improves survival.',
+          examTip: 'List power on, pad placement, clear, shock, resume CPR.',
+        },
+      },
+    ],
+  },
 ];

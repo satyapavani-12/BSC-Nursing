@@ -1780,4 +1780,60 @@ export const sem6b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-6/obg-nursing-i/safe-delivery',
+    questions: [
+      {
+        q: 'Describe active management of the third stage of labour (AMTSL).',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'AMTSL is a set of interventions to prevent postpartum hemorrhage after delivery.',
+          points: [
+            '**Give uterotonic** — oxytocin 10 IU IM within 1 minute of birth.',
+            '**Controlled cord traction** — clamp cord, apply gentle traction with counter-pressure.',
+            '**Uterine massage** — massage fundus after placenta delivery.',
+            '**Check placenta** — ensure complete delivery.',
+            '**Monitor bleeding** — blood loss should be less than 500 mL.',
+          ],
+          conclusion: 'AMTSL prevents postpartum hemorrhage — the leading cause of maternal death.',
+          examTip: 'List oxytocin, cord traction, uterine massage, placenta check, bleeding monitor.',
+        },
+      },
+      {
+        q: 'Write short notes on essential newborn care.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Essential newborn care is given to all babies immediately after birth to prevent complications.',
+          points: [
+            '**Dry and warm** — dry immediately, wrap, skin-to-skin with mother.',
+            '**Clear airway** — suction only if needed.',
+            '**Assess breathing** — Apgar at 1 and 5 minutes.',
+            '**Initiate breastfeeding** within first hour.',
+            '**Eye care and vitamin K** — prevent ophthalmia and bleeding.',
+            '**Immunization** — BCG, OPV-0, Hepatitis B birth dose.',
+          ],
+          conclusion: 'Clean, warm, fed, and protected newborns have better outcomes.',
+          examTip: 'List drying/warming, breastfeeding, APGAR, eye care, vitamin K.',
+        },
+      },
+      {
+        q: 'List danger signs that require immediate referral after delivery.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Certain maternal and newborn danger signs require urgent referral to a higher facility.',
+          points: [
+            '**Maternal:** heavy bleeding (>500 mL), convulsions, severe headache/visual changes, foul discharge, fever.',
+            '**Newborn:** not crying or breathing, severe prematurity, lethargy, poor feeding.',
+            '**Refer early** — do not wait for complications to become emergencies.',
+            '**Stabilize and prepare** — send records, arrange transport, communicate with receiving facility.',
+          ],
+          conclusion: 'Early referral saves lives when complications exceed facility capacity.',
+          examTip: 'List at least 3 maternal and 2 newborn danger signs.',
+        },
+      },
+    ],
+  },
 ];

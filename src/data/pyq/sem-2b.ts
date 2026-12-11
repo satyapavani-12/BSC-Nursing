@@ -2202,4 +2202,59 @@ export const sem2b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-2/nursing-foundation-ii/first-aid',
+    questions: [
+      {
+        q: 'Define first aid and state its principles.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'First aid is the immediate care given to an injured or suddenly ill person before professional medical help arrives.',
+          points: [
+            '**Preserve life:** first priority — airway, breathing, circulation.',
+            '**Prevent deterioration:** stop the condition from getting worse.',
+            '**Promote recovery:** comfort the person and arrange transport to medical care.',
+            '**Protect the unconscious:** place in recovery position, maintain airway.',
+          ],
+          conclusion: 'First aid saves lives and prevents complications before professional help arrives.',
+          examTip: 'Define first aid and list 4 principles with one line each.',
+        },
+      },
+      {
+        q: 'Describe the ABCDE approach to emergency assessment.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'ABCDE is a systematic primary survey used to assess and manage emergencies.',
+          points: [
+            '**A — Airway:** check if open; clear obstruction.',
+            '**B — Breathing:** look, listen, feel for breathing.',
+            '**C — Circulation:** check pulse; control severe bleeding.',
+            '**D — Disability:** check level of consciousness (AVPU).',
+            '**E — Exposure:** examine for injuries while preventing heat loss.',
+          ],
+          conclusion: 'ABCDE provides a rapid, structured assessment of critically ill or injured patients.',
+          examTip: 'List all 5 letters and what each stands for.',
+        },
+      },
+      {
+        q: 'Write short notes on first aid for burns.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Burns require immediate cooling and clean dressing to prevent worsening and infection.',
+          points: [
+            '**Stop the burning process** — remove from heat source.',
+            '**Cool the burn** under running cool water for 10-20 minutes.',
+            '**Remove constrictive items** before swelling starts.',
+            '**Cover with sterile non-stick dressing.**',
+            '**Do not apply ice, butter, toothpaste, or break blisters.**',
+          ],
+          conclusion: 'Prompt cooling and clean dressing reduce burn depth and infection risk.',
+          examTip: 'List cooling, covering, and what NOT to do.',
+        },
+      },
+    ],
+  },
 ];

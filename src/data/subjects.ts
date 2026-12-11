@@ -251,6 +251,7 @@ stress-adaptation|Stress & Adaptation|core
 cultural-diversity|Cultural Diversity|support
 nursing-theories|Nursing Theories|support
 wound-care|Wound Care & Healing|core
+first-aid|First Aid in Nursing|core
 `),
   },
   {
@@ -378,6 +379,7 @@ endocrine-disorders|Endocrine Disorders|core
 skin-disorders|Integumentary Disorders|support
 musculoskeletal-disorders|Musculoskeletal Disorders|core
 communicable-diseases|Communicable Diseases|core
+bcls|Basic Cardiac Life Support (BCLS)|core
 `),
   },
 
@@ -641,6 +643,7 @@ labour|Normal Labour & Intrapartum Care|core
 postpartum-care|Postpartum Care|core
 newborn-care|Care of the Normal Newborn|core
 family-welfare|Family Welfare & Contraception|core
+safe-delivery|Safe Delivery App|core
 `),
   },
 
