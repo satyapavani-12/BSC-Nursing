@@ -400,7 +400,7 @@ export const norcetConfig: ExamConfig = {
   durationMinutes: 90,
   defaultQuestions: 60,
   markingScheme: '1 mark per correct answer',
-  negativeMarking: 'No negative marking (varies by institute)',
+  negativeMarking: 'No negative marking',
   description: 'NORCET is conducted by AIIMS for recruitment of Nursing Officers across AIIMS institutes and other central government hospitals. The exam tests nursing knowledge, aptitude, and clinical reasoning.',
   questions: norcetQuestions
 };

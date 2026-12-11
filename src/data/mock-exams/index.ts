@@ -9,7 +9,7 @@ export const MOCK_EXAMS: Record<string, any> = {
     durationMinutes: 90,
     defaultQuestions: 60,
     markingScheme: '1 mark per correct answer',
-    negativeMarking: '1/3 mark deducted for wrong answer',
+    negativeMarking: 'No negative marking',
     description: 'NORCET is conducted by AIIMS for recruitment of Nursing Officers across AIIMS institutes and other central government hospitals.',
   },
   rrb: {
