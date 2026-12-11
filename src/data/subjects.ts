@@ -544,12 +544,17 @@ indian-laws|Indian Judicial System & Laws|core
     year: 3,
     credits: '2 T + 1 C',
     exam: 'University',
-    blurb: 'Childhood diseases, behaviour problems and care of challenged children.',
+    blurb: 'Childhood diseases, body-system disorders, behaviour problems and care of challenged children.',
     chapters: parse(`
 orthopaedic-eye-ent-skin|Orthopaedic, Eye, ENT & Skin Disorders|core
 communicable-diseases|Communicable Diseases in Children|core
 behavioural-problems|Behavioural & Social Problems|core
 challenged-children|Care of Challenged Children|support
+cardiovascular-disorders|Cardiovascular Disorders in Children|core
+renal-disorders|Renal & Genitourinary Disorders|core
+haematological-disorders|Haematological Disorders in Children|core
+gastrointestinal-disorders|Gastrointestinal & Surgical Disorders|core
+neurological-disorders|Neurological Disorders in Children|core
 `),
   },
   {
