@@ -1508,4 +1508,59 @@ export const sem5a: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-5/child-health-nursing-i/congenital-disorders',
+    questions: [
+      {
+        q: 'List five common congenital disorders in children.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Congenital disorders are conditions present at birth due to genetic, developmental, or environmental factors.',
+          points: [
+            '**Congenital heart disease:** VSD, ASD, PDA, tetralogy of Fallot.',
+            '**Cleft lip and palate:** failure of fusion during embryonic development.',
+            '**Down syndrome:** trisomy 21 with intellectual disability.',
+            '**Neural tube defects:** spina bifida, anencephaly.',
+            '**Developmental dysplasia of hip:** hip joint instability or dislocation.',
+          ],
+          conclusion: 'Early detection and referral improve outcomes for congenital disorders.',
+          examTip: 'List any five congenital disorders with one example each.',
+        },
+      },
+      {
+        q: 'Write short notes on cleft lip and palate nursing care.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Cleft lip and palate affect feeding, speech, and ear health.',
+          points: [
+            '**Feeding:** use special bottles, hold upright, burp frequently.',
+            '**Pre-op:** assess feeding and weight, prevent infection.',
+            '**Post-op:** protect suture line, avoid pacifiers/spoons near incision.',
+            '**Complications:** aspiration, ear infections, speech delay.',
+            '**Referrals:** cleft team — surgeon, speech therapist, dentist.',
+          ],
+          conclusion: 'Special feeding techniques and team care support recovery.',
+          examTip: 'Cover feeding, pre-op, post-op, and referrals.',
+        },
+      },
+      {
+        q: 'Describe Down syndrome: features and nursing care.',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'Down syndrome (trisomy 21) is a chromosomal disorder causing intellectual disability and characteristic features.',
+          points: [
+            '**Features:** flat facial profile, upward slanting eyes, single palmar crease, hypotonia, short stature.',
+            '**Associated conditions:** congenital heart defects, hypothyroidism, hearing/vision problems.',
+            '**Nursing care:** developmental stimulation, feeding support, infection prevention.',
+            '**Parent education:** genetic counselling, early intervention programmes, support groups.',
+          ],
+          conclusion: 'Early intervention and family support improve quality of life.',
+          examTip: 'List four features, two associated conditions, and three nursing care points.',
+        },
+      },
+    ],
+  },
 ];

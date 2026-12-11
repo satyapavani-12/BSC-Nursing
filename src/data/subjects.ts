@@ -380,6 +380,8 @@ skin-disorders|Integumentary Disorders|support
 musculoskeletal-disorders|Musculoskeletal Disorders|core
 communicable-diseases|Communicable Diseases|core
 bcls|Basic Cardiac Life Support (BCLS)|core
+genitourinary-disorders|Genitourinary Disorders|core
+eye-ent-disorders|Eye, ENT & Skin Disorders|core
 `),
   },
 
@@ -477,6 +479,7 @@ neonate-care|Care of the Neonate (ENBC)|core
 imnci|Integrated Management of Childhood Illness|core
 childhood-diseases|Common Childhood Diseases|core
 childhood-emergencies|Childhood Emergencies & PLS|core
+congenital-disorders|Congenital Disorders|core
 `),
   },
   {
@@ -598,6 +601,7 @@ organic-brain|Organic Brain Disorders|core
 psychiatric-emergencies|Psychiatric Emergencies & Crisis|core
 mental-health-law|Legal Issues & MHCA 2017|core
 community-mental-health|Community Mental Health Nursing|core
+electroconvulsive-therapy|Electroconvulsive Therapy|core
 `),
   },
   {
@@ -668,6 +672,8 @@ mental-health-community|Mental Health in the Community|support
 hmis|Health Management Information System|core
 health-services-management|Managing Community Health Services|core
 school-health-disaster|School Health, Disaster & New Initiatives|support
+disaster-nursing|Disaster Nursing in Community|core
+epidemic-management|Epidemic Management|core
 `),
   },
   {
@@ -688,6 +694,7 @@ sampling-data|Sampling & Data Collection|core
 data-analysis|Analysis & Interpretation of Data|core
 statistics|Introduction to Statistics|core
 communication-utilisation|Communicating & Using Research|core
+research-ethics|Research Ethics|core
 `),
   },
   {

@@ -1162,4 +1162,97 @@ export const sem3b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-3/adult-health-nursing-i/genitourinary-disorders',
+    questions: [
+      {
+        q: 'List five signs and symptoms of urinary tract infection (UTI).',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'UTI is a common bacterial infection of the urinary system, more frequent in females.',
+          points: [
+            '**Dysuria:** burning or pain on urination.',
+            '**Frequency:** increased urge to pass urine.',
+            '**Urgency:** sudden, strong need to urinate.',
+            '**Suprapubic pain:** lower abdominal discomfort.',
+            '**Fever and flank pain:** suggests upper urinary tract (kidney) involvement.',
+          ],
+          conclusion: 'Early recognition and treatment prevent progression to pyelonephritis.',
+          examTip: 'List any five signs with one line each.',
+        },
+      },
+      {
+        q: 'Write short notes on nephrotic syndrome.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Nephrotic syndrome is a kidney disorder characterised by massive protein loss in urine.',
+          points: [
+            '**Triad:** massive proteinuria, hypoalbuminaemia, generalised oedema.',
+            '**Signs:** puffy eyelids, ascites, foamy urine, fatigue, increased infection risk.',
+            '**Nursing care:** monitor daily weight and fluid balance, restrict sodium, observe for infection.',
+            '**Complications:** acute kidney injury, thrombosis, infections.',
+          ],
+          conclusion: 'Prompt recognition and sodium restriction reduce complications.',
+          examTip: 'State the triad and list three nursing care points.',
+        },
+      },
+      {
+        q: 'Describe the nursing management of a patient with acute kidney injury (AKI).',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'AKI is a sudden decline in kidney function requiring close monitoring and supportive care.',
+          points: [
+            '**Fluid balance:** strict input-output monitoring, restrict fluids to output plus insensible losses.',
+            '**Diet:** restrict potassium, sodium, and protein as ordered.',
+            '**Monitor:** daily weight, serum potassium, creatinine, urine output.',
+            '**Complications:** hyperkalaemia, fluid overload, metabolic acidosis, uraemia.',
+            '**Dialysis:** prepare and assist if indicated.',
+            '**Infection prevention:** strict asepsis for vascular access or catheter.',
+          ],
+          conclusion: 'Early detection of complications and meticulous fluid management improve outcomes.',
+          examTip: 'Cover fluid balance, diet, monitoring, complications, and dialysis.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-3/adult-health-nursing-i/eye-ent-disorders',
+    questions: [
+      {
+        q: 'List five causes of conjunctivitis and its nursing management.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Conjunctivitis is inflammation of the conjunctiva, commonly infective or allergic.',
+          points: [
+            '**Causes:** bacteria, virus, allergy, irritants, chemicals.',
+            '**Nursing care:** hand hygiene, clean eye from inner to outer canthus, topical antibiotics as prescribed.',
+            '**Prevention:** avoid sharing towels, handwashing, isolate infected items.',
+          ],
+          conclusion: 'Good hygiene prevents spread of infective conjunctivitis.',
+          examTip: 'Name three causes and two nursing care points.',
+        },
+      },
+      {
+        q: 'Describe first aid for epistaxis (nosebleed).',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Epistaxis is bleeding from the nose, commonly from the anterior septum.',
+          points: [
+            '**Position:** sit forward, do not lie flat.',
+            '**Pinch:** apply firm pressure to the soft part of the nose for 10–15 minutes.',
+            '**Cold compress:** apply to the nose and forehead.',
+            '**Avoid:** nose blowing, sniffing, hot drinks.',
+            '**Seek help:** if bleeding continues beyond 20 minutes.',
+          ],
+          conclusion: 'Most anterior nosebleeds resolve with direct pressure and first aid.',
+          examTip: 'List sit forward, pinch nose, cold compress, and when to seek help.',
+        },
+      },
+    ],
+  },
 ];

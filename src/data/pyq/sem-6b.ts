@@ -1836,4 +1836,43 @@ export const sem6b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/electroconvulsive-therapy',
+    questions: [
+      {
+        q: 'List five indications for electroconvulsive therapy (ECT).',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'ECT is used for severe psychiatric conditions when rapid improvement is needed.',
+          points: [
+            '**Severe major depression** with psychotic features or suicidal risk.',
+            '**Treatment-resistant depression** not responding to medications.',
+            '**Catatonia** — immobility, mutism, stupor.',
+            '**Severe mania** not responding to medication.',
+            '**Schizophrenia** with catatonic features or severe symptoms.',
+          ],
+          conclusion: 'ECT is a safe, effective treatment for selected severe conditions.',
+          examTip: 'List any five indications.',
+        },
+      },
+      {
+        q: 'Describe nursing care before ECT.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Pre-ECT nursing care prepares the patient physically and psychologically.',
+          points: [
+            '**Informed consent:** ensure understanding of procedure, risks, benefits.',
+            '**NPO:** fasting 6–8 hours before anaesthesia.',
+            '**Baseline assessment:** vital signs, mental status, memory.',
+            '**Remove:** dentures, jewellery, contact lenses.',
+            '**Empty bladder** before procedure.',
+          ],
+          conclusion: 'Good preparation reduces anxiety and procedural risks.',
+          examTip: 'List consent, NPO, baseline assessment, and preparation points.',
+        },
+      },
+    ],
+  },
 ];

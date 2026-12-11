@@ -1755,4 +1755,135 @@ export const sem7: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-7/community-health-nursing-ii/disaster-nursing',
+    questions: [
+      {
+        q: 'List the four phases of the disaster management cycle.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'The disaster management cycle guides preparedness, response, and recovery.',
+          points: [
+            '**Prevention/mitigation:** reduce disaster risk through planning and building codes.',
+            '**Preparedness:** training, drills, stockpiling supplies, community education.',
+            '**Response:** search and rescue, first aid, triage, evacuation during/after disaster.',
+            '**Recovery/rehabilitation:** restoring services, rebuilding, psychosocial support.',
+          ],
+          conclusion: 'All four phases work together to reduce disaster impact.',
+          examTip: 'Name all four phases with one example each.',
+        },
+      },
+      {
+        q: 'Describe the START triage categories.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'START (Simple Triage and Rapid Treatment) sorts casualties by urgency.',
+          points: [
+            '**Red (Immediate):** life-threatening but treatable — treat first.',
+            '**Yellow (Delayed):** serious but stable — can wait.',
+            '**Green (Minimal):** minor injuries — walking wounded.',
+            '**Black (Expectant):** deceased or unsalvageable — comfort care.',
+          ],
+          conclusion: 'Triage saves the maximum number of lives with limited resources.',
+          examTip: 'List all four colours and their meaning.',
+        },
+      },
+      {
+        q: 'Explain the role of the community health nurse in disaster preparedness.',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'Community health nurses are frontline responders in disaster preparedness.',
+          points: [
+            '**Risk assessment:** identify vulnerable groups — elderly, children, pregnant women, disabled.',
+            '**Community education:** disaster signs, evacuation routes, emergency kits.',
+            '**Drills:** conduct community mock drills and evacuation practices.',
+            '**Stockpiling:** first aid kits, ORS, essential medicines, clean water.',
+            '**Register vulnerable households:** for priority evacuation.',
+          ],
+          conclusion: 'Preparedness reduces mortality and morbidity during disasters.',
+          examTip: 'Cover risk assessment, education, drills, stockpiling, and registration.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-7/community-health-nursing-ii/epidemic-management',
+    questions: [
+      {
+        q: 'List the eight steps of epidemic investigation.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Epidemic investigation follows a systematic sequence to identify and control disease spread.',
+          points: [
+            '**Confirm diagnosis** and confirm the epidemic exists.',
+            '**Define and count cases** using a case definition.',
+            '**Describe by time, place, person** — epicurve and spot map.',
+            '**Develop hypotheses** about source and transmission.',
+            '**Test hypotheses** with studies and lab confirmation.',
+            '**Implement control measures** — isolate, quarantine, immunise.',
+            '**Communicate findings** to health authorities and the community.',
+          ],
+          conclusion: 'Systematic investigation stops epidemics faster.',
+          examTip: 'List any six of the eight steps.',
+        },
+      },
+      {
+        q: 'Write short notes on the community health nurse role in epidemics.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Community health nurses detect, report, and help control epidemics.',
+          points: [
+            '**Detect and report** unusual disease clusters and notifiable diseases.',
+            '**Assist investigation** — case finding, specimen collection, contact tracing.',
+            '**Health education** — hand hygiene, safe water, symptoms to watch.',
+            '**Immunisation campaigns** and distribution of ORS, chlorine tablets, nets.',
+            '**Community mobilisation** — engage leaders, address rumours and stigma.',
+          ],
+          conclusion: 'Nurses bridge the health system and community during epidemics.',
+          examTip: 'List detection, reporting, education, immunisation, and mobilisation.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-7/nursing-research/research-ethics',
+    questions: [
+      {
+        q: 'List the four core ethical principles in nursing research.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Research ethics protect participants\' rights, safety, and welfare.',
+          points: [
+            '**Beneficence:** maximise benefits, minimise harms.',
+            '**Non-maleficence:** do no harm.',
+            '**Respect for autonomy:** informed consent, voluntary participation.',
+            '**Justice:** fair distribution of benefits and burdens.',
+          ],
+          conclusion: 'These four principles guide all ethical research.',
+          examTip: 'Name all four principles with one-line definitions.',
+        },
+      },
+      {
+        q: 'Write short notes on informed consent.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Informed consent ensures participants voluntarily agree to join research with full understanding.',
+          points: [
+            '**Elements:** purpose, procedures, risks, benefits, confidentiality, right to withdraw.',
+            '**Process:** ongoing communication, comprehension check, opportunity to ask questions.',
+            '**Documentation:** signed and dated consent form.',
+          ],
+          conclusion: 'Consent is an ongoing process, not just a signature.',
+          examTip: 'List three elements and state that consent is ongoing.',
+        },
+      },
+    ],
+  },
 ];
