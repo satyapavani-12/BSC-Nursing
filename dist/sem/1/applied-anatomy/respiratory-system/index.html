@@ -62,7 +62,7 @@
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R4KLBX3"></script>
     <script type="module">window.dataLayer=window.dataLayer||[];function e(){dataLayer.push(arguments)}e(`js`,new Date);</script>
   <link rel="stylesheet" href="/_astro/_slug_.B8Y2RzcS.css">
-<link rel="stylesheet" href="/_astro/BaseLayout.SfiAsigC.css"><style>.pw-trace[data-astro-cid-sv32557h]{stroke-dasharray:640;stroke-dashoffset:640px;animation:4s linear infinite pw-draw}@keyframes pw-draw{0%{stroke-dashoffset:640px}75%{stroke-dashoffset:0}to{stroke-dashoffset:0;opacity:1}}.pw-dot[data-astro-cid-sv32557h]{animation:4s linear infinite pw-travel}@keyframes pw-travel{0%{opacity:0;transform:translate(0)}10%{opacity:1}75%{opacity:1;transform:translate(600px)}76%,to{opacity:0}}.is-paused[data-astro-cid-sv32557h] .pw-trace[data-astro-cid-sv32557h],.is-paused[data-astro-cid-sv32557h] .pw-dot[data-astro-cid-sv32557h]{animation-play-state:paused}
+<link rel="stylesheet" href="/_astro/BaseLayout.BQqebUcj.css"><style>.pw-trace[data-astro-cid-sv32557h]{stroke-dasharray:640;stroke-dashoffset:640px;animation:4s linear infinite pw-draw}@keyframes pw-draw{0%{stroke-dashoffset:640px}75%{stroke-dashoffset:0}to{stroke-dashoffset:0;opacity:1}}.pw-dot[data-astro-cid-sv32557h]{animation:4s linear infinite pw-travel}@keyframes pw-travel{0%{opacity:0;transform:translate(0)}10%{opacity:1}75%{opacity:1;transform:translate(600px)}76%,to{opacity:0}}.is-paused[data-astro-cid-sv32557h] .pw-trace[data-astro-cid-sv32557h],.is-paused[data-astro-cid-sv32557h] .pw-dot[data-astro-cid-sv32557h]{animation-play-state:paused}
 </style></head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -829,6 +829,42 @@ That structure alone usually earns full marks.</p>
         show();
       }
     });
+  })();
+</script>
+    <a class="wa-share" id="wa-share" href="https://wa.me/?text=Check%20out%20The%20Nursing%20Prep%20%E2%80%94%20free%20nursing%20notes%20and%20mock%20tests" target="_blank" rel="noopener noreferrer" aria-label="Share this page on WhatsApp (opens in a new tab)" data-astro-cid-p5payz7x>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" data-astro-cid-p5payz7x>
+    <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.48.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.19-.57-.34Z" data-astro-cid-p5payz7x></path>
+    <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Z" data-astro-cid-p5payz7x></path>
+  </svg>
+  <span class="wa-share-text" data-astro-cid-p5payz7x>Share</span>
+</a>
+
+<script>
+  (function () {
+    var link = document.getElementById('wa-share');
+    if (!link) return;
+
+    var url = window.location.href;
+    var title = document.title.replace(/\s*\|\s*The Nursing Prep\s*$/, '').trim();
+    var message = title + '\n' + url + '\n\nFree nursing notes and mock tests from The Nursing Prep.';
+    link.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(message));
+
+    // Keep the button clear of the cookie banner while it is on screen.
+    var banner = document.getElementById('cookie-consent');
+
+    function place() {
+      var base = window.matchMedia('(max-width: 640px)').matches ? 14 : 18;
+      var extra = banner && !banner.hidden ? banner.getBoundingClientRect().height : 0;
+      link.style.bottom = (extra ? extra + base : base) + 'px';
+    }
+
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('tnp:consent', place);
+
+    if (banner && 'MutationObserver' in window) {
+      new MutationObserver(place).observe(banner, { attributes: true, attributeFilter: ['hidden'] });
+    }
   })();
 </script>
     
