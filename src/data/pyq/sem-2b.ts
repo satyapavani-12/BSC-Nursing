@@ -1971,4 +1971,235 @@ export const sem2b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-2/introduction-to-community-health-nursing/concepts-of-community-health',
+    questions: [
+      {
+        q: 'Define community health nursing and explain its scope.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Community health nursing combines public health science with nursing to promote and protect the health of populations where they live, work and play.',
+          points: [
+            '**Definition:** Synthesis of nursing practice and public health practice applied to promoting and preserving the health of populations.',
+            '**Scope:** Covers individuals, families, groups and communities across wellness-illness continuum, in rural and urban settings.',
+            '**Settings:** Homes, sub-centres, PHCs, CHCs, schools, workplaces and during outbreaks.',
+            '**Activities:** Health education, immunisation, screening, family health services, disease surveillance, home visits.',
+            '**Distinction:** Focuses on population health rather than only individual hospital-based care.',
+          ],
+          conclusion: 'The scope spans prevention, promotion, cure and rehabilitation delivered at the community level.',
+          examTip: 'Give the WHO-style definition and list 4-5 areas of scope such as homes, schools and PHCs.',
+        },
+      },
+      {
+        q: 'List the determinants of health and give one example of each.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Health is shaped by many factors beyond healthcare services — known as determinants of health.',
+          points: [
+            '**Biology and genetics:** Age, sex, inherited conditions such as sickle cell disease.',
+            '**Behaviour:** Diet, physical activity, tobacco and alcohol use, hand hygiene.',
+            '**Environment:** Safe drinking water, sanitation, housing, air pollution.',
+            '**Socioeconomic:** Income, education, employment and social status affect access to care.',
+            '**Health services:** Availability, quality, affordability and geographical accessibility of health facilities.',
+          ],
+          conclusion: 'Improving health requires action across all determinants, not just medical care.',
+          examTip: 'Name five determinants with a concrete example for each.',
+        },
+      },
+      {
+        q: 'Describe the three levels of prevention with examples.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Prevention is classified into three levels based on when action is taken in the disease process.',
+          points: [
+            '**Primary prevention:** Prevent disease before it occurs — immunisation, health education, safe water supply.',
+            '**Secondary prevention:** Early detection and prompt treatment — screening for hypertension, regular antenatal check-ups.',
+            '**Tertiary prevention:** Reduce disability and rehabilitate — physiotherapy after stroke, diabetic foot care, vocational training.',
+          ],
+          conclusion: 'A complete health programme uses all three levels together.',
+          examTip: 'Define each level and give one nursing-relevant example.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-2/introduction-to-community-health-nursing/health-care-planning-organization',
+    questions: [
+      {
+        q: 'Describe the healthcare delivery system in India from sub-centre to national level.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'India’s healthcare delivery system is organised in a tiered structure from village to national level.',
+          points: [
+            '**Sub Centre (SC):** First contact point; serves about 5,000 people; staffed by ANM and health worker.',
+            '**Primary Health Centre (PHC):** First referral unit; serves about 30,000 rural people; led by a medical officer.',
+            '**Community Health Centre (CHC):** Referral centre with specialists; serves about 120,000 people.',
+            '**District Hospital:** Secondary care for the district population.',
+            '**State level:** State health directorate and medical colleges.',
+            '**National level:** Ministry of Health and Family Welfare — policy, planning and funding.',
+          ],
+          conclusion: 'Patients move up the chain from SC to higher centres as their condition needs more advanced care.',
+          examTip: 'List the levels in order and state the population each serves.',
+        },
+      },
+      {
+        q: 'What are the elements of Primary Health Care (PHC)?',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Primary Health Care is essential healthcare based on practical, scientifically sound and socially acceptable methods.',
+          points: [
+            'Health education about prevailing health problems and prevention methods.',
+            'Promotion of food supply and proper nutrition.',
+            'Safe water and basic sanitation.',
+            'Maternal and child healthcare including family planning.',
+            'Immunisation against major infectious diseases.',
+            'Prevention and control of locally endemic diseases.',
+            'Appropriate treatment of common diseases and injuries.',
+            'Provision of essential medicines.',
+          ],
+          conclusion: 'PHC brings essential care within reach of every individual and family in the community.',
+          examTip: 'List at least six elements; immunisation, safe water, MCH and nutrition are commonly expected.',
+        },
+      },
+      {
+        q: 'Write short notes on Ayushman Bharat.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Ayushman Bharat is India’s flagship health programme launched to move towards Universal Health Coverage.',
+          points: [
+            '**Two components:** Pradhan Mantri Jan Arogya Yojana (PM-JAY) and Health and Wellness Centres (HWCs).',
+            '**PM-JAY:** Provides health insurance coverage up to ₹5 lakh per family per year for secondary and tertiary hospitalisation.',
+            '**HWCs:** Deliver comprehensive primary health care close to home through upgraded sub-centres and PHCs.',
+            '**Services:** MCH, non-communicable disease screening, free medicines, diagnostics and tele-consultation.',
+            '**Goal:** Financial protection and access to quality healthcare without out-of-pocket hardship.',
+          ],
+          conclusion: 'Ayushman Bharat combines insurance for hospital care with expanded primary care at the village level.',
+          examTip: 'Name both components and give one key feature of each.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-2/introduction-to-community-health-nursing/environmental-health-sanitation',
+    questions: [
+      {
+        q: 'List five types of environmental pollution and state one health effect of each.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Environmental pollution contaminates air, water, soil and surroundings, producing measurable health harms.',
+          points: [
+            '**Air pollution:** Smoke and vehicle fumes — cause asthma, bronchitis and lung disease.',
+            '**Water pollution:** Sewage and industrial waste — cause cholera, typhoid and diarrhoea.',
+            '**Soil pollution:** Pesticides and industrial waste — enter the food chain and cause toxicity.',
+            '**Noise pollution:** Traffic and loudspeakers — cause hearing loss, stress and sleep disturbance.',
+            '**Thermal pollution:** Heated industrial water — kills aquatic life and disrupts ecosystems.',
+          ],
+          conclusion: 'Controlling pollution at source and protecting water, air and soil prevents much environmental disease.',
+          examTip: 'Name five pollution types with one correct health effect each.',
+        },
+      },
+      {
+        q: 'Describe methods of safe disposal of refuse and excreta in a community.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Safe refuse and excreta disposal prevents contamination of water, soil and food, reducing disease transmission.',
+          points: [
+            '**Refuse:** House-to-house collection, segregation into biodegradable and non-biodegradable, composting of wet waste, sanitary landfill for dry waste.',
+            '**Excreta:** Pour-flush or septic-tank latrines, sewerage systems where available, sewage treatment plants before discharge.',
+            '**Open defecation elimination:** Community-led total sanitation and construction of household toilets.',
+            '**Vector control:** Covered waste bins and regular collection to prevent fly and mosquito breeding.',
+            '**Health education:** Teach handwashing after toilet use and safe handling of refuse.',
+          ],
+          conclusion: 'Safe sanitation breaks the faeco-oral route of disease transmission.',
+          examTip: 'Give two methods each for refuse and excreta disposal.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-2/introduction-to-community-health-nursing/nutrition-community-health',
+    questions: [
+      {
+        q: 'List four signs of protein-energy malnutrition in children.',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Protein-energy malnutrition (PEM) includes marasmus and kwashiorkor, producing visible physical signs.',
+          points: [
+            '**Wasting:** Weight far below normal for age; visible ribs and limb bones.',
+            '**Stunting:** Height far below normal for age; chronic growth failure.',
+            '**Oedema:** Swelling of feet, face or abdomen (kwashiorkor).',
+            '**Hair and skin changes:** Thin, brittle, discoloured hair; flaky or pigmented skin.',
+            '**Behaviour:** Apathy, irritability, loss of appetite.',
+          ],
+          conclusion: 'Early recognition of wasting, stunting or oedema allows timely nutritional rehabilitation.',
+          examTip: 'List any four visible signs such as wasting, stunting, oedema or hair changes.',
+        },
+      },
+      {
+        q: 'Write short notes on the Integrated Child Development Services (ICDS).',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'ICDS is India’s major early childhood development programme delivered through Anganwadi centres.',
+          points: [
+            '**Target group:** Children 0-6 years, pregnant women and lactating mothers.',
+            '**Services:** Supplementary nutrition, preschool non-formal education, nutrition and health education.',
+            '**Health services:** Immunisation, health check-ups and referral services.',
+            '**Convergence:** Coordinates with health, water supply and education departments.',
+            '**Anganwadi worker:** Community-based frontline worker who delivers services at the village level.',
+          ],
+          conclusion: 'ICDS addresses nutrition, health and early learning together for young children.',
+          examTip: 'Name the target group, list three services and mention the Anganwadi worker.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-2/introduction-to-community-health-nursing/bcc-health-education',
+    questions: [
+      {
+        q: 'Define BCC and state its key principles.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Behavior Change Communication (BCC) is an interactive process that uses communication strategies to promote positive health behaviours.',
+          points: [
+            '**Audience-specific:** Messages designed for a particular group based on their needs and context.',
+            '**Culturally appropriate:** Respects local beliefs, language and practices.',
+            '**Research-based:** Uses formative assessment to understand knowledge, attitudes and practices.',
+            '**Two-way communication:** Encourages dialogue, feedback and participation, not just one-way lecturing.',
+            '**Measurable change:** Aims for observable behaviour change such as handwashing or clinic attendance.',
+          ],
+          conclusion: 'SBCC extends BCC by also addressing social norms and community structures that shape behaviour.',
+          examTip: 'Define BCC in one sentence and list 4 principles.',
+        },
+      },
+      {
+        q: 'List five barriers to effective health communication and how to overcome each.',
+        marks: 5,
+        type: 'short-answer',
+        answer: {
+          intro: 'Communication barriers prevent the receiver from understanding or acting on the health message.',
+          points: [
+            '**Language barrier:** Different languages or dialects — use simple local language or an interpreter.',
+            '**Cultural barrier:** Beliefs, taboos or customs — respect culture and involve community leaders.',
+            '**Physical barrier:** Noise, distance or poor lighting — choose a quiet, private place.',
+            '**Psychological barrier:** Fear, anxiety or prejudice — build trust and show empathy.',
+            '**Perceptual barrier:** Different understanding of the message — confirm understanding through feedback.',
+          ],
+          conclusion: 'Identifying and removing barriers makes health education effective.',
+          examTip: 'Name five barriers with one practical way to overcome each.',
+        },
+      },
+    ],
+  },
 ];

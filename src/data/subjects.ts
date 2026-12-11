@@ -274,8 +274,26 @@ information-management|Information in Healthcare Management|support
 information-law|Information Law & Governance|support
 quality-ebp|Quality & Evidence-Based Practice|support
 `),
+  },  
+  
+  {
+    slug: 'introduction-to-community-health-nursing',
+    code: 'N-ICHN 150',
+    title: 'Introduction to Community Health Nursing',
+    semester: 2,
+    year: 1,
+    credits: '2 T + 1 C',
+    exam: 'University',
+    blurb: 'Foundations of community health, health care delivery, environmental health, nutrition and health education in India.',
+    chapters: parse(`
+concepts-of-community-health|Concepts of Public Health & Community Nursing|core
+health-care-planning-organization|Health Care Planning & Organization|core
+environmental-health-sanitation|Environmental Health & Sanitation|core
+nutrition-community-health|Nutrition Assessment & Food Safety in Community|core
+bcc-health-education|Behavior Change Communication & Health Education|core
+`),
   },
-
+  
   // ---------------- SEMESTER 3 ----------------
   {
     slug: 'applied-microbiology',

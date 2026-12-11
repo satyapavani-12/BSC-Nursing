@@ -1,0 +1,302 @@
+
+## sem-5/child-health-nursing-i/childhood-diseases
+1. A 1-year-old child is brought with acute watery diarrhoea, sunken eyes and a slow skin pinch; describe your assessment and nursing management, including the ORS
+2. Write short notes on Koplik spots and the complications of measles.
+3. Differentiate marasmus from kwashiorkor with four points.
+4. Enumerate four measures to prevent worm infestation in children.
+
+## sem-5/child-health-nursing-i/childhood-emergencies
+1. An 8-month-old infant who was eating a groundnut suddenly develops choking with a silent cough; describe the choking algorithm and the paediatric life support m
+2. Write short notes on the ABCDE approach to a seriously ill child.
+3. State the compression-to-ventilation ratio and the depth of chest compressions used in paediatric CPR.
+4. Describe the first aid management of a child with a febrile convulsion.
+
+## sem-5/child-health-nursing-i/healthy-child
+1. A 9-month-old infant is brought to the well-child clinic; describe how you will assess growth and development and list the milestones expected at this age.
+2. Write short notes on the cephalocaudal and proximodistal principles of development.
+3. Define growth and state four differences between growth and development.
+4. List the developmental milestones of a 12-month-old child in the gross motor, fine motor, language and social domains.
+
+## sem-5/child-health-nursing-i/imnci
+1. An 18-month-old child is brought with cough and rapid breathing; using IMNCI, describe how you will assess, classify and manage the child.
+2. Write short notes on the general danger signs used in IMNCI.
+3. Explain the red, yellow and green colour-coded plans of IMNCI.
+4. List the steps of the IMNCI process in the correct order.
+
+## sem-5/child-health-nursing-i/introduction
+1. Explain why children are not small adults, giving the anatomical, physiological and immunological differences and their implications for nursing care.
+2. Write short notes on the roles of the nurse in child health nursing.
+3. List the national child health programmes in India and state one service provided by each.
+4. Define child health nursing and state its scope.
+
+## sem-5/child-health-nursing-i/neonate-care
+1. A term newborn has just been delivered vaginally; describe the essential newborn care you will provide during the first hour of life.
+2. Write short notes on the Apgar score and its interpretation.
+3. List six danger signs in a newborn that need immediate referral.
+4. Explain the warm chain measures used to prevent hypothermia in a newborn.
+
+## sem-5/mental-health-nursing-i/assessment
+1. A 25-year-old man is admitted with suspicious behaviour and complains of hearing voices; describe the psychiatric history and mental status examination you will
+2. Write short notes on the assessment of suicide risk in a psychiatric patient.
+3. List the areas covered in a mental status examination.
+4. Name four common psychiatric rating scales and state what each measures.
+
+## sem-5/mental-health-nursing-i/concepts-principles
+1. A 42-year-old man diagnosed with early-stage cancer says there is nothing wrong with him, refuses treatment and blames his wife for the reports; identify the de
+2. Write short notes on the classification of mental illness using ICD-11 and DSM-5.
+3. Explain the biological, psychological and social models of mental illness.
+4. Differentiate neurosis from psychosis.
+
+## sem-5/mental-health-nursing-i/introduction
+1. Define mental health and mental illness, list the signs of positive mental health and explain the scope of mental health nursing.
+2. Write short notes on the Mental Healthcare Act 2017.
+3. List the four levels of mental health care and give one example of each.
+4. Explain the difference between mental health and mental hygiene.
+
+## sem-5/mental-health-nursing-i/mood-disorders
+1. A 45-year-old woman presents with low mood, loss of interest and early morning waking for three weeks; describe the assessment and nursing care for depression.
+2. Write short notes on the clinical features of mania.
+3. Differentiate depression from normal sadness.
+4. List six warning signs of suicide in a patient with a mood disorder.
+
+## sem-5/mental-health-nursing-i/neurotic-disorders
+1. A 28-year-old woman has sudden episodes of palpitations, breathlessness and fear of dying that peak within ten minutes; describe the nature of her disorder and 
+2. Write short notes on obsessive-compulsive disorder and its nursing care.
+3. Differentiate conversion disorder from somatisation disorder.
+4. List the clinical features of post-traumatic stress disorder.
+
+## sem-5/mental-health-nursing-i/schizophrenia
+1. A 22-year-old man is admitted hearing voices that comment on his actions and believing his neighbours are plotting against him; describe the assessment and nurs
+2. Write short notes on the negative symptoms of schizophrenia.
+3. List the types of schizophrenia and state one characteristic feature of each.
+4. Describe the nursing measures for a patient experiencing command hallucinations.
+
+## sem-5/mental-health-nursing-i/therapeutic-communication
+1. A 30-year-old woman admitted with depression sits silently and avoids eye contact during the admission interview; describe the phases of the nurse-patient relat
+2. Write short notes on non-therapeutic communication responses with examples.
+3. Differentiate empathy from sympathy in therapeutic communication.
+4. List four therapeutic communication techniques with one example each.
+
+## sem-5/mental-health-nursing-i/treatment-modalities
+1. A 40-year-old man with severe depression and active suicidal ideation is scheduled for modified ECT; describe the nursing care before, during and after the proc
+2. Write short notes on neuroleptic malignant syndrome.
+3. List four common psychotherapies and state the focus of each.
+4. State the nursing considerations for a patient receiving lithium therapy.
+
+## sem-5/community-health-nursing-i/environmental-health
+1. Define environmental sanitation. Describe the methods of safe disposal of refuse and excreta in a community and state the health effects of poor sanitation.
+2. Write short notes on the purification of water at the household level.
+3. Name one water-borne disease.
+4. State one method of safe excreta disposal in a village.
+
+## sem-5/community-health-nursing-i/occupational-geriatric-mental-health
+1. Describe the health problems of industrial workers and the measures to prevent occupational diseases. State the health problems of the elderly and the care they
+2. Write short notes on the common mental health problems seen in the community.
+3. Name one occupational disease.
+4. State one health problem of the elderly.
+
+## sem-5/educational-technology/assessment-planning
+1. Describe the steps of curriculum planning for a nursing programme. Explain how you would plan a lesson for a nursing class.
+2. Write short notes on the components of a lesson plan.
+3. Name one method of assessing student learning.
+4. State one principle of curriculum development.
+
+## sem-5/educational-technology/classroom-teaching
+1. Describe the methods of classroom teaching used in nursing education. State the advantages and disadvantages of the lecture method.
+2. Write short notes on the qualities of a good teacher.
+3. Name one audio-visual aid used in classroom teaching.
+4. State one advantage of the discussion method.
+
+## sem-5/educational-technology/clinical-teaching
+1. Define clinical teaching. Describe the methods of clinical teaching and state the advantages of the clinical conference method.
+2. Write short notes on the nursing rounds method of clinical teaching.
+3. Name one method of clinical teaching.
+4. State one advantage of bedside clinics.
+
+## sem-5/educational-technology/ethics-ebt
+1. Describe the ethical principles in nursing education. Explain evidence-based teaching and its importance in nursing education.
+2. Write short notes on confidentiality as an ethical principle in teaching.
+3. Name one ethical principle in education.
+4. State one benefit of evidence-based teaching.
+
+## sem-5/educational-technology/evaluation
+1. Define evaluation in nursing education. Describe the types of evaluation and explain how you would construct an objective structured clinical examination (OSCE)
+2. Write short notes on the difference between formative and summative evaluation.
+3. Name one tool used to evaluate clinical performance.
+4. State one advantage of OSCE.
+
+## sem-5/educational-technology/foundations
+1. Describe the foundations of nursing education. Explain the principles of learning and their application in teaching nursing students.
+2. Write short notes on the maxims of teaching.
+3. Name one principle of learning.
+4. State one factor that affects learning.
+
+## sem-5/educational-technology/guidance-counselling
+1. Define guidance and counselling. Describe the types of counselling and state the qualities of a good counsellor in a nursing school.
+2. Write short notes on the steps of the counselling process.
+3. Name one type of guidance given to students.
+4. State one quality of a good counsellor.
+
+## sem-5/educational-technology/teaching-media
+1. Classify teaching aids with examples. Describe the advantages and disadvantages of projected aids and state how to prepare an effective chart.
+2. Write short notes on the use of models and specimens in nursing education.
+3. Name one projected teaching aid.
+4. State one guideline for using chalkboard effectively.
+
+## sem-6/child-health-nursing-ii/behavioural-problems
+1. A 6-year-old boy is brought to the paediatric OPD with bedwetting at night, temper tantrums and poor attention at school; describe the assessment and nursing ma
+2. Write short notes on the features and management of attention deficit hyperactivity disorder in children.
+3. Define enuresis and list four measures used in bladder training.
+4. Differentiate between temper tantrums and breath-holding spells in early childhood.
+5. Differentiate between enuresis and encopresis.
+6. List four causes of nail biting in children.
+7. List four clinical features of autism.
+8. List four measures to prevent school phobia.
+
+## sem-6/child-health-nursing-ii/challenged-children
+1. A 3-year-old child with cerebral palsy is brought for follow-up with contractures and delayed milestones; describe the assessment and the rehabilitation plan yo
+2. Write short notes on the Rights of Persons with Disabilities Act, 2016.
+3. Classify the types of disability seen in children and give one example of each.
+4. State four ways in which a nurse can support the family of a challenged child.
+5. List the welfare services available for challenged children.
+
+## sem-6/child-health-nursing-ii/communicable-diseases
+1. A 4-year-old child is admitted with fever and crops of intensely itchy vesicles over the trunk and face; describe the nursing care and the isolation precautions
+2. Write short notes on the nursing care of a child with pertussis.
+3. Differentiate the rash of measles from the rash of chickenpox.
+4. Enumerate four childhood exanthemata with their incubation periods.
+
+## sem-6/child-health-nursing-ii/orthopaedic-eye-ent-skin
+1. A 9-month-old infant is brought with a foot that is turned inward and cannot be brought to the normal position; describe the nursing care during serial casting 
+2. Write short notes on the nursing care of a child with acute otitis media.
+3. List four warning signs of vitamin A deficiency in children.
+4. State four instructions you will give the mother of a child with scabies.
+5. Discuss the clinical features of otitis media.
+6. Discuss the clinical features of atopic dermatitis.
+
+## sem-6/child-health-nursing-ii/cardiovascular-disorders
+1. Define Ventricular Septal Defect (VSD). Explain the altered haemodynamics in VSD and draw a nursing care plan for the patient with VSD. (2+5+8)
+2. Discuss the pathophysiology of rheumatic fever.
+3. Differentiate between cyanotic and acyanotic congenital heart disease.
+
+## sem-6/child-health-nursing-ii/renal-disorders
+1. Define nephrotic syndrome. Explain the pathophysiology and clinical manifestations of nephrotic syndrome and describe the nursing management of a child with nep
+2. Differentiate between hypospadias and epispadias.
+3. Describe the nursing management of a child with acute glomerulonephritis.
+
+## sem-6/child-health-nursing-ii/haematological-disorders
+1. Define leukaemia. Describe the pathophysiology and clinical features of leukaemia and discuss the medical and nursing management of leukaemia. (2+5+8)
+2. Discuss the management of a child with haemophilia.
+3. Differentiate between thalassaemia major and sickle cell disease.
+
+## sem-6/child-health-nursing-ii/gastrointestinal-disorders
+1. List the signs and symptoms of pyloric stenosis. Describe the surgical management of pyloric stenosis and explain the nursing management of an infant with pylor
+2. Discuss the post-operative care of a baby with cleft lip repair.
+3. Differentiate between Hirschsprung disease and intussusception.
+
+## sem-6/child-health-nursing-ii/neurological-disorders
+1. Differentiate between meningitis and encephalitis.
+2. Discuss the pathophysiology of head injury.
+3. Describe the nursing management of a child with meningitis.
+
+## sem-6/mental-health-nursing-ii/childhood-adolescent
+1. A 15-year-old girl is brought with a weight loss of 8 kg, fear of gaining weight and refusal of meals; describe the assessment and nursing management.
+2. Write short notes on the levels of intellectual disability with their IQ ranges.
+3. Differentiate between anorexia nervosa and bulimia nervosa.
+4. List four warning signs of suicide risk in an adolescent.
+
+## sem-6/mental-health-nursing-ii/community-mental-health
+1. A 35-year-old man with schizophrenia has defaulted treatment and his family is exhausted; describe the community mental health nursing care and follow-up plan y
+2. Write short notes on the District Mental Health Programme.
+3. List four components of psychosocial rehabilitation for a person with chronic mental illness.
+4. State four ways in which a community nurse can reduce the stigma attached to mental illness.
+
+## sem-6/mental-health-nursing-ii/mental-health-law
+1. A 30-year-old man with acute psychosis is brought by his family and refuses admission; explain the types of admission under the Mental Healthcare Act 2017 and t
+2. Write short notes on the advance directive under the Mental Healthcare Act 2017.
+3. List four rights of a person with mental illness under the Mental Healthcare Act 2017.
+4. State the legal position of attempted suicide under the Mental Healthcare Act 2017 and the nurse\u2019s duty towards such a patient.
+
+## sem-6/mental-health-nursing-ii/organic-brain
+1. A 72-year-old man admitted for pneumonia becomes suddenly confused, restless and hallucinated at night; describe the assessment and nursing management.
+2. Write short notes on Wernicke encephalopathy and Korsakoff syndrome.
+3. Differentiate delirium from dementia on four points.
+4. List four nursing measures to orient and keep safe a patient with dementia.
+
+## sem-6/mental-health-nursing-ii/personality-sexual
+1. A 22-year-old woman with borderline personality disorder is admitted after an episode of self-harm; describe the nursing management, including limit setting and
+2. Write short notes on the three clusters of personality disorders with two examples in each.
+3. Define paraphilia and name two examples.
+4. List four guidelines for non-judgemental communication while taking a sexual history.
+
+## sem-6/mental-health-nursing-ii/psychiatric-emergencies
+1. A 28-year-old man with schizophrenia becomes violent and throws objects in the ward; describe the immediate nursing management and the safe use of restraint.
+2. Write short notes on neuroleptic malignant syndrome.
+3. Enumerate the steps of crisis intervention.
+4. List four suicide precautions to be followed in a psychiatric ward.
+
+## sem-6/mental-health-nursing-ii/substance-use
+1. A 40-year-old man who has been drinking heavily for ten years is admitted with tremor, sweating and agitation 24 hours after his last drink; describe the nursin
+2. Write short notes on disulfiram, acamprosate and naltrexone in the treatment of alcohol dependence.
+3. Differentiate psychological dependence from physical dependence.
+4. List four complications of chronic alcohol use.
+
+## sem-6/nursing-management/controlling
+1. Define controlling in nursing management. Describe the steps of the control process and state the qualities of an effective control system.
+2. Write short notes on quality assurance in nursing.
+3. Name one method of controlling nursing standards.
+4. State one purpose of nursing audit.
+
+## sem-6/nursing-management/directing
+1. Define directing. Describe the elements of directing and state the principles of supervision in nursing.
+2. Write short notes on the qualities of a good supervisor.
+3. Name one element of directing.
+4. State one advantage of good supervision.
+
+## sem-6/nursing-management/health-care-nursing-services
+1. Describe the organisation of health care services in India. Explain the role of the nurse in health care delivery at the primary level.
+2. Write short notes on the functions of a district hospital.
+3. Name one level of health care services in India.
+4. State one function of a community health centre.
+
+## sem-6/nursing-management/leadership
+1. Define leadership. Describe the styles of leadership and state the qualities of an effective nurse leader.
+2. Write short notes on the difference between a leader and a manager.
+3. Name one style of leadership.
+4. State one quality of a good nurse leader.
+
+## sem-6/nursing-management/management-basics
+1. Define management. Describe the functions of management and state the principles of management applied to nursing.
+2. Write short notes on the levels of management in a hospital.
+3. Name one function of management.
+4. State one principle of management.
+
+## sem-6/nursing-management/organisational-behaviour
+1. Define organisational behaviour. Describe the factors affecting human relations in a hospital and state how a nurse manager can improve staff morale.
+2. Write short notes on the causes of conflict in a nursing team.
+3. Name one factor affecting organisational behaviour.
+4. State one method of resolving conflict in a team.
+
+## sem-6/nursing-management/organising
+1. Define organising. Describe the types of organisational structure and explain the principles of organisation in a hospital.
+2. Write short notes on the organisation of a nursing service department.
+3. Name one type of organisational structure.
+4. State one principle of organisation.
+
+## sem-6/nursing-management/planning
+1. Define planning. Describe the steps of planning and state the types of plans used in nursing service administration.
+2. Write short notes on the advantages of planning in nursing.
+3. Name one type of plan.
+4. State one disadvantage of poor planning.
+
+## sem-6/nursing-management/quality-safety
+1. Define quality in nursing care. Describe the methods of quality assurance and state the components of patient safety.
+2. Write short notes on nursing audit as a quality tool.
+3. Name one dimension of quality care.
+4. State one patient safety goal.
+
+## sem-6/nursing-management/staffing
+1. Define staffing. Describe the steps of staffing and state the factors affecting nurse-patient ratio in a ward.
+2. Write short notes on the methods of staff scheduling.
+3. Name one factor affecting nurse-patient ratio.
+4. State one advantage of good staffing.
