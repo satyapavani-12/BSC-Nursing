@@ -2525,4 +2525,133 @@ export const sem1b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-1/nursing-foundation-i/admission-discharge-transfer',
+    questions: [
+      {
+        q: 'Define admission. Describe the nursing responsibilities during admission of a patient to the hospital.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Admission is the process of receiving a patient into the hospital for observation, investigation or treatment.',
+          points: [
+            '**Receive and identify** the patient with two identifiers and check the admission note and orders.',
+            '**Prepare the unit** with clean linen, oxygen, suction and needed equipment.',
+            '**Assess baseline** vital signs, weight, pain, allergy history and general condition.',
+            '**Orient** the patient to the ward, call bell, toilet, visiting hours and rules.',
+            '**Obtain consent**, secure valuables and document the time, condition and belongings.',
+          ],
+          conclusion: 'Safe admission identifies the patient, assesses baseline status and orients the family to the ward.',
+          examTip: 'Answer with a definition and five numbered nursing actions.',
+        },
+      },
+      {
+        q: 'Explain the nursing responsibilities while transferring a critically ill patient to another hospital.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Inter-hospital transfer moves a patient to a facility with a higher level of care and must never worsen the patient\'s condition.',
+          points: [
+            '**Stabilise first** — secure airway, breathing, circulation, oxygen, IV lines and monitoring.',
+            '**Handover with ISBAR** — identify, situation, background, assessment and recommendation.',
+            '**Send records** — case sheet, investigation reports, X-rays, medicines and belongings.',
+            '**Arrange transport** with trained escort, oxygen, monitor, suction and emergency drugs.',
+            '**Inform the family**, obtain consent where needed and document the time of transfer and receiving nurse.',
+          ],
+          conclusion: 'Stabilisation, structured handover and adequate transport equipment prevent avoidable harm during transfer.',
+          examTip: 'Lead with stabilisation, then ISBAR, records, transport and documentation.',
+        },
+      },
+      {
+        q: 'Discuss discharge planning and discharge teaching of a patient.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Discharge planning prepares the patient and family for safe continued care at home and begins early in the hospital stay.',
+          points: [
+            '**Explain diagnosis and progress** in simple language and give the written discharge summary.',
+            '**Medicines:** teach dose, time, route, side effects and what to do if a dose is missed.',
+            '**Diet and activity:** give specific instructions and restrictions.',
+            '**Skill teaching:** wound care, dressing, catheter or colostomy care and danger signs.',
+            '**Follow-up:** give the date and place, arrange community or home care and confirm understanding by teach-back.',
+          ],
+          conclusion: 'Early, individualised discharge teaching with teach-back reduces readmissions and complications.',
+          examTip: 'Cover medicines, diet, activity, skill teaching, danger signs and follow-up.',
+        },
+      },
+      {
+        q: 'What is LAMA? State the nursing and legal responsibilities when a patient leaves against medical advice.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'LAMA means leaving against medical advice — the patient chooses to leave before the treating team advises discharge.',
+          points: [
+            '**Inform the doctor** immediately and explain the risks of leaving to the patient in understandable language.',
+            '**Assess capacity** — a competent adult has the right to refuse treatment.',
+            '**Document** the advice given, the risks explained and the patient\'s response.',
+            '**Obtain a signed LAMA form**; if refused, record the refusal with a witness.',
+            '**Provide a discharge summary**, prescriptions and follow-up advice, and never restrain or detain the patient.',
+          ],
+          conclusion: 'Respect autonomy, explain and document risks, take a signed form and still give safe discharge advice.',
+          examTip: 'Mention information, capacity, documentation, signed form and no restraint.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-1/applied-sociology/individual-society',
+    questions: [
+      {
+        q: 'Define socialisation. Explain the agents of socialisation.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Socialisation is the lifelong process by which an individual learns the norms, values, customs and skills of society.',
+          points: [
+            '**Family** — first and strongest agent; teaches language, hygiene, diet and basic values.',
+            '**School** — teaches discipline, cooperation, health education and peer interaction.',
+            '**Peer group** — shapes dress, speech, risk behaviour and substance use in adolescence.',
+            '**Mass media and social media** — influence body image, diet, smoking and health information.',
+            '**Religion and community** — shape beliefs about illness, food, fasting and care of the sick.',
+          ],
+          conclusion: 'Socialisation through these agents produces the health habits and values a person carries for life.',
+          examTip: 'Define socialisation and then name five agents with one line each.',
+        },
+      },
+      {
+        q: 'Differentiate between formal and informal social control.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Social control is the set of methods by which society persuades or forces individuals to conform to its norms.',
+          points: [
+            '**Nature:** Informal control is unwritten and based on social pressure; formal control is written and official.',
+            '**Agents:** Informal — family, peers, neighbours, religion, gossip; formal — law, police, courts, hospital rules.',
+            '**Sanction:** Informal uses praise, ridicule, disapproval and exclusion; formal uses fines, imprisonment and penalties.',
+            '**Speed:** Informal acts immediately in daily life; formal acts through defined procedures.',
+            '**Example in health:** family pressure to stop smoking is informal; a law banning smoking in public places is formal.',
+          ],
+          conclusion: 'Informal and formal control work together to maintain acceptable behaviour, including health behaviour.',
+          examTip: 'Use a two-column table with nature, agents, sanction, speed and example.',
+        },
+      },
+      {
+        q: 'Explain the relationship between the individual and society.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'The individual and society are interdependent: society shapes the person, and persons together create and change society.',
+          points: [
+            '**Society meets individual needs** — food, protection, language, identity and care in illness.',
+            '**The individual maintains society** — by playing roles, following norms and reproducing culture.',
+            '**Socialisation** transmits culture from society to the individual.',
+            '**Social control** keeps individual behaviour within accepted limits.',
+            '**Change is two-way** — individual innovations and movements can reform social norms such as caste, gender and stigma.',
+          ],
+          conclusion: 'Neither the individual nor society exists meaningfully alone; each continuously shapes the other.',
+          examTip: 'Show both directions — society to individual and individual to society — with examples.',
+        },
+      },
+    ],
+  },
 ];

@@ -110,6 +110,7 @@ family-marriage|Family & Marriage|core
 social-stratification|Social Stratification|support
 social-organisation|Social Organisation & Disorganisation|support
 clinical-sociology|Clinical Sociology|support
+individual-society|Individual & Society|core
 `),
   },
   {
@@ -173,6 +174,7 @@ equipment-linen|Equipment & Linen|support
 infection-control|Infection Control & Asepsis|core
 comfort-rest-sleep-pain|Comfort, Rest, Sleep & Pain|core
 safety-first-aid|Promoting Safety in Health Care + First Aid|core
+admission-discharge-transfer|Admission, Transfer & Discharge|core
 `),
   },
 
@@ -248,6 +250,7 @@ sexuality|Sexuality|support
 stress-adaptation|Stress & Adaptation|core
 cultural-diversity|Cultural Diversity|support
 nursing-theories|Nursing Theories|support
+wound-care|Wound Care & Healing|core
 `),
   },
   {
@@ -333,6 +336,7 @@ antimicrobials|Antimicrobial & Antitubercular Drugs|core
 general-pathology|General Pathology|core
 systemic-pathology|Systemic Pathology|core
 haematology-blood-bank|Haematological Tests & Blood Bank|core
+neoplasia-haemodynamic|Neoplasia & Haemodynamic Disorders|core
 `),
   },
   {

@@ -1030,4 +1030,80 @@ export const sem3b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-3/pathology-i/neoplasia-haemodynamic',
+    questions: [
+      {
+        q: 'Differentiate between benign and malignant tumours.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Benign and malignant tumours differ in growth, invasion, spread and effect on the host.',
+          points: [
+            '**Growth:** Benign is slow and expansile; malignant is fast and infiltrative.',
+            '**Capsule and differentiation:** Benign is usually encapsulated and well differentiated; malignant lacks a capsule and is poorly differentiated.',
+            '**Metastasis:** Benign never metastasises; malignant spreads by direct, lymphatic, haematogenous and transcoelomic routes.',
+            '**Recurrence:** Benign rarely recurs after removal; malignant commonly recurs.',
+            '**Effect on host:** Benign causes pressure effects only; malignant causes cachexia, invasion and death.',
+          ],
+          conclusion: 'Metastasis and invasion are the defining features of malignancy.',
+          examTip: 'Use a table comparing growth, capsule, differentiation, metastasis and effect.',
+        },
+      },
+      {
+        q: 'Explain Virchow triad and the fate of a thrombus.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Thrombosis is formation of a solid clot within a vessel during life, explained by Virchow triad.',
+          points: [
+            '**Endothelial injury** — atherosclerosis, smoking, hypertension and catheters expose thrombogenic surfaces.',
+            '**Altered blood flow** — stasis after bed rest, varicose veins and atrial fibrillation.',
+            '**Hypercoagulability** — pregnancy, cancer, oral contraceptives, dehydration and inherited clotting disorders.',
+            '**Fate — lysis:** the clot dissolves by fibrinolysis.',
+            '**Other fates:** organisation and fibrosis, propagation, or embolisation to another site.',
+          ],
+          conclusion: 'Understanding the triad guides prevention of deep vein thrombosis and pulmonary embolism.',
+          examTip: 'Name the three triad factors, then list lysis, organisation, propagation and embolisation.',
+        },
+      },
+      {
+        q: 'Define shock. Explain the types and stages of shock.',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'Shock is acute circulatory failure with inadequate tissue perfusion, cellular hypoxia and organ dysfunction.',
+          points: [
+            '**Hypovolaemic shock** — haemorrhage, burns or dehydration reduce circulating volume.',
+            '**Cardiogenic shock** — myocardial infarction or arrhythmia reduces cardiac output.',
+            '**Distributive shock** — septic, anaphylactic or neurogenic vasodilation with maldistribution.',
+            '**Obstructive shock** — tension pneumothorax, cardiac tamponade or pulmonary embolism obstruct filling or outflow.',
+            '**Compensated stage:** tachycardia, cool peripheries, oliguria and normal blood pressure from vasoconstriction.',
+            '**Decompensated stage:** falling blood pressure, worsening oliguria, metabolic acidosis and altered consciousness.',
+            '**Irreversible stage:** multi-organ failure and death despite treatment.',
+            '**Nursing priorities:** oxygen, IV access, fluids or blood as ordered, vasopressors, monitoring of urine output and mental status.',
+          ],
+          conclusion: 'Early recognition in the compensated stage and rapid restoration of perfusion prevent irreversible organ failure.',
+          examTip: 'Define shock, classify four types, then describe three stages with nursing priorities.',
+        },
+      },
+      {
+        q: 'Define oedema and explain its mechanisms.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Oedema is abnormal accumulation of fluid in the interstitial space or body cavities.',
+          points: [
+            '**Increased hydrostatic pressure** — heart failure and venous obstruction push fluid out of capillaries.',
+            '**Reduced plasma oncotic pressure** — hypoalbuminaemia in nephrotic syndrome, liver disease and malnutrition.',
+            '**Lymphatic obstruction** — filariasis or tumour blocks drainage.',
+            '**Increased capillary permeability** — inflammation and allergy leak protein and fluid.',
+            '**Sodium and water retention** — renal failure and hyperaldosteronism expand extracellular fluid.',
+          ],
+          conclusion: 'Identifying the mechanism guides treatment — diuretics for heart failure, albumin and steroids for nephrotic syndrome.',
+          examTip: 'List five mechanisms with one example each.',
+        },
+      },
+    ],
+  },
 ];

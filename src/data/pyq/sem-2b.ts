@@ -1912,4 +1912,63 @@ export const sem2b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-2/nursing-foundation-ii/wound-care',
+    questions: [
+      {
+        q: 'Define wound. Classify wounds and explain the phases of wound healing.',
+        marks: 10,
+        type: 'essay',
+        answer: {
+          intro: 'A wound is a break in the continuity of skin or underlying tissue caused by injury or surgery.',
+          points: [
+            '**Classification by cause:** incised, laceration, abrasion, puncture, burn, pressure ulcer and surgical wound.',
+            '**By skin integrity:** open wound (skin broken) or closed wound (bruise, haematoma).',
+            '**By contamination:** clean, clean-contaminated, contaminated and infected.',
+            '**Haemostasis:** platelets and fibrin form a clot within minutes.',
+            '**Inflammatory phase (1-5 days):** redness, warmth, swelling and pain; white cells clear debris and bacteria.',
+            '**Proliferative phase (3-24 days):** granulation tissue, collagen and new capillaries fill the wound and epithelium grows in.',
+            '**Maturation (weeks to months):** collagen remodels and the scar gains strength.',
+            '**Types of healing:** primary intention (approximated edges), secondary intention (gaping wound) and tertiary intention (delayed closure).',
+          ],
+          conclusion: 'Classifying the wound and understanding the healing phases guide dressing choice and early detection of delayed healing.',
+          examTip: 'Write the definition, then classification, then the four phases in order.',
+        },
+      },
+      {
+        q: 'Describe the aseptic technique of dressing a wound.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Aseptic dressing prevents microorganisms from entering the wound during dressing change.',
+          points: [
+            '**Prepare:** explain the procedure, provide privacy, position the patient and wash hands.',
+            '**Prepare field:** open a sterile pack, add required solutions and wear sterile gloves.',
+            '**Remove old dressing** gently and note the amount, colour and smell of exudate.',
+            '**Clean from clean to dirty** — from the wound centre outwards, using a new swab for each stroke.',
+            '**Apply dressing**, secure without tension, dispose of waste correctly and document the wound appearance.',
+          ],
+          conclusion: 'Strict asepsis from hand hygiene to dressing disposal prevents wound infection.',
+          examTip: 'List the steps in sequence — preparation, removal, cleaning, dressing and documentation.',
+        },
+      },
+      {
+        q: 'List the complications of wound healing.',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Wound healing may fail or produce excessive tissue; recognising complications early prevents serious harm.',
+          points: [
+            '**Infection** — increasing pain, redness, purulent discharge and fever.',
+            '**Haemorrhage** — bleeding from the wound; apply pressure and report.',
+            '**Dehiscence** — separation of wound edges, often after coughing or straining.',
+            '**Evisceration** — protrusion of bowel through a dehisced abdominal wound; a surgical emergency.',
+            '**Keloid, hypertrophic scar or contracture** — excessive or tight scar limiting movement.',
+          ],
+          conclusion: 'Infection, dehiscence and evisceration need immediate reporting and management.',
+          examTip: 'Give five complications with one line each.',
+        },
+      },
+    ],
+  },
 ];
