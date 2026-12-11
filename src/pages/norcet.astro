@@ -451,7 +451,8 @@ const faqSchema = {
 
   .norcet-body {
     display: grid;
-    gap: 28px;
+    gap: 30px;
+    align-items: start;
   }
 
   .toc {
@@ -459,6 +460,24 @@ const faqSchema = {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px 20px;
+  }
+
+  @media (min-width: 980px) {
+    .norcet-body {
+      grid-template-columns: minmax(0, 1fr) 250px;
+    }
+
+    .norcet-body .prose {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .norcet-body .toc {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 82px;
+    }
   }
 
   .toc-title {
