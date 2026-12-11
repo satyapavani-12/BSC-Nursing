@@ -1,0 +1,565 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { MOCK_EXAMS, getAvailableQuestionCount } from '@data/mock-exams';
+import { SITE } from '../consts';
+
+const norcet = MOCK_EXAMS.norcet;
+const questionPool = getAvailableQuestionCount('norcet');
+
+const pageUrl = `${SITE.url}/norcet/`;
+
+const keywords = [
+  'NORCET',
+  'NORCET exam',
+  'NORCET free coaching',
+  'NORCET free mock test',
+  'NORCET exam pattern',
+  'NORCET syllabus',
+  'AIIMS nursing officer exam',
+  'NORCET stage 1 and stage 2',
+  'NORCET previous year questions',
+  'nursing officer recruitment exam',
+];
+
+const faqs = [
+  {
+    q: 'Is there a free NORCET mock test on this site?',
+    a: `Yes. The NORCET mock test is completely free and needs no login, email or payment. You can choose 10, 25 or 50 questions, set a timer, and review every answer with an explanation. The current practice pool has ${questionPool} answerable nursing MCQs.`,
+  },
+  {
+    q: 'What is the difference between NORCET Stage I and Stage II?',
+    a: 'Stage I is the preliminary screening test: 100 MCQs (80 nursing + 20 general knowledge and aptitude) in 90 minutes. Stage II is the main exam: 160 nursing MCQs in 180 minutes, with case-based questions. Only Stage II marks are used to prepare the final merit list.',
+  },
+  {
+    q: 'Is there negative marking in NORCET?',
+    a: 'Yes, as per the recent NORCET pattern, one-third of a mark is deducted for every wrong answer in both stages. Unattempted questions carry no penalty, so blind guessing on questions you cannot eliminate usually costs marks.',
+  },
+  {
+    q: 'Can GNM candidates apply for NORCET?',
+    a: 'Yes. Candidates who have completed GNM (Diploma in General Nursing and Midwifery) or B.Sc. Nursing and hold valid registration as a nurse and midwife with a State or Indian Nursing Council are generally eligible. Always confirm the exact eligibility clause in the current AIIMS notification.',
+  },
+  {
+    q: 'Is this NORCET free coaching or only study material?',
+    a: 'It is free self-study coaching material, not a live class. You get structured chapter notes, previous year questions, revision sheets and a full mock test engine — the same things most paid NORCET batches give you, except you study at your own pace and pay nothing.',
+  },
+  {
+    q: 'How many NORCET questions should I practise before the exam?',
+    a: 'Aim for at least 3,000 to 4,000 practice MCQs across the full syllabus, plus 15 to 20 full-length timed tests. Accuracy above speed matters more in NORCET because of the one-third negative marking.',
+  },
+];
+
+const articleSchema = {
+  '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  headline: 'NORCET Exam: What It Is, Exam Pattern and What Is Asked',
+  description:
+    'A complete guide to the NORCET nursing officer exam — what it is, Stage I and Stage II pattern, marking scheme, subject-wise syllabus and free NORCET mock tests.',
+  url: pageUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  image: new URL(SITE.ogImage, SITE.url).href,
+  articleSection: 'Nursing exams',
+  keywords: keywords.join(', '),
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: 'NORCET nursing officer recruitment exam' },
+  audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="NORCET Exam 2026: Pattern, Syllabus & Free Mock Test"
+  description="What is NORCET? Full guide to the AIIMS nursing officer exam — Stage I and Stage II pattern, marking scheme, what is asked, and a free NORCET mock test with no login."
+  keywords={keywords}
+  type="article"
+  section="Nursing exams"
+  jsonLd={[articleSchema, faqSchema]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'NORCET' }]} />
+
+    <article class="norcet-page">
+      <header class="norcet-hero">
+        <span class="eyebrow">NORCET exam guide</span>
+        <h1>NORCET exam: what it is, how it is conducted, and what is asked</h1>
+        <p class="lede">
+          NORCET is the gateway to a Nursing Officer job in AIIMS and other central government hospitals.
+          This guide explains the two stages, the exact pattern and marking scheme, the subjects that carry
+          the most questions, and how to practise with a free NORCET mock test.
+        </p>
+
+        <ul class="fact-strip">
+          <li><strong>Conducting body</strong>AIIMS, New Delhi</li>
+          <li><strong>Mode</strong>Computer-based test</li>
+          <li><strong>Stages</strong>Stage I + Stage II</li>
+          <li><strong>Merit</strong>Based on Stage II only</li>
+        </ul>
+      </header>
+
+      <div class="norcet-body">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ul>
+            <li><a href="#what-is-norcet">What is NORCET?</a></li>
+            <li><a href="#selection">Selection process</a></li>
+            <li><a href="#pattern">Exam pattern (Stage I and II)</a></li>
+            <li><a href="#what-is-asked">What is asked in NORCET</a></li>
+            <li><a href="#free-coaching">Free NORCET coaching</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </nav>
+
+        <div class="prose">
+          <h2 id="what-is-norcet">What is NORCET?</h2>
+          <p>
+            NORCET stands for the <strong>Nursing Officer Recruitment Common Eligibility Test</strong>. It is the
+            single entrance exam used by AIIMS, New Delhi to recruit Nursing Officers for AIIMS institutes and
+            associated central government hospitals across the country. Instead of each hospital running its own
+            recruitment, one common test produces a merit list that is used to fill Nursing Officer posts
+            group-wise.
+          </p>
+          <p>
+            In simple terms: if you are a registered nurse and you want a central government Nursing Officer post,
+            NORCET is the exam you write. It is conducted online as a computer-based test, and the entire paper is
+            multiple-choice.
+          </p>
+
+          <div class="callout callout-note">
+            <p class="callout-title">Who can apply</p>
+            <p>
+              Candidates who have completed <strong>B.Sc. Nursing</strong> or <strong>GNM</strong> and hold valid
+              registration as a nurse and midwife with a State Nursing Council or the Indian Nursing Council are
+              generally eligible. Age limits and post-wise eligibility change with each notification, so always read
+              the official AIIMS NORCET notice before applying.
+            </p>
+          </div>
+
+          <h2 id="selection">NORCET selection process</h2>
+          <p>
+            NORCET is not a single paper. It runs in two computer-based stages, and the second stage decides your
+            rank.
+          </p>
+          <ol>
+            <li>
+              <strong>Stage I (Preliminary):</strong> a screening test of 100 questions. It only decides who moves
+              forward — Stage I marks are not counted in the final merit.
+            </li>
+            <li>
+              <strong>Stage II (Main):</strong> 160 nursing questions, longer duration, and more clinical. This is
+              the paper that builds the final merit list and the allotment order.
+            </li>
+            <li>
+              <strong>Document verification:</strong> shortlisted candidates are called for verification of
+              qualification, registration and category certificates before the final appointment.
+            </li>
+          </ol>
+          <p>
+            Because Stage I is only a filter, many candidates make the mistake of over-preparing for general
+            knowledge and under-preparing for clinical nursing. The opposite works better: clear Stage I comfortably,
+            then put everything into the Stage II level of nursing depth.
+          </p>
+
+          <h2 id="pattern">NORCET exam pattern</h2>
+          <p>
+            The pattern below reflects the recent NORCET cycles. AIIMS publishes the final numbers in the official
+            notification for each cycle, so treat this as the working pattern to prepare against.
+          </p>
+
+          <h3>Stage I (Preliminary)</h3>
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Total questions</td><td>100 MCQs</td></tr>
+              <tr><td>Nursing questions</td><td>80</td></tr>
+              <tr><td>General knowledge and aptitude</td><td>20</td></tr>
+              <tr><td>Total marks</td><td>100</td></tr>
+              <tr><td>Duration</td><td>90 minutes</td></tr>
+              <tr><td>Section timing</td><td>Yes — each section is timed separately</td></tr>
+              <tr><td>Negative marking</td><td>1/3 mark deducted per wrong answer</td></tr>
+              <tr><td>Purpose</td><td>Qualifying / screening only</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Stage II (Main)</h3>
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Total questions</td><td>160 MCQs</td></tr>
+              <tr><td>Subjects</td><td>Nursing only — full B.Sc. Nursing / GNM syllabus</td></tr>
+              <tr><td>Question style</td><td>Case scenarios and applied nursing situations</td></tr>
+              <tr><td>Total marks</td><td>160</td></tr>
+              <tr><td>Duration</td><td>180 minutes</td></tr>
+              <tr><td>Section timing</td><td>Yes — four sections, roughly 45 minutes each</td></tr>
+              <tr><td>Negative marking</td><td>1/3 mark deducted per wrong answer</td></tr>
+              <tr><td>Purpose</td><td>Decides the final merit list and posting</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-must">
+            <p class="callout-title">Section timing is the real difficulty</p>
+            <p>
+              In both stages the sections are locked once their time ends — you cannot go back. That means a slow
+              start in section one permanently costs you questions later. Practise with the same constraint:
+              fixed time per section, no returning to earlier questions.
+            </p>
+          </div>
+
+          <aside class="norcet-cta" aria-label="Free NORCET mock test">
+            <div class="cta-copy">
+              <span class="pill pill-ready">Free · No login</span>
+              <h2>Try a free NORCET mock test</h2>
+              <p>
+                Questions drawn from previous year papers and chapter MCQs, timed like the real exam, with instant
+                scoring and answer explanations. {questionPool} nursing questions are available to practise right now.
+              </p>
+            </div>
+            <div class="cta-action">
+              <a class="btn btn-brand" href="/mock-exams/norcet/configure/">Start free NORCET mock test</a>
+              <span class="cta-note">{norcet.durationMinutes}-minute timer · 10, 25 or 50 questions</span>
+            </div>
+          </aside>
+
+          <h2 id="what-is-asked">What is asked in NORCET</h2>
+          <p>
+            NORCET does not have a fixed question-by-question blueprint, but previous papers show a very stable
+            pattern. The exam is nursing-heavy at every stage, and Stage II is almost entirely clinical.
+          </p>
+
+          <table>
+            <thead>
+              <tr><th>Subject area</th><th>What is usually asked</th><th>Share of paper</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Medical–surgical nursing</td>
+                <td>Patient assessment, priority action, post-operative care, cardiac and respiratory emergencies, drug monitoring</td>
+                <td>Highest</td>
+              </tr>
+              <tr>
+                <td>Fundamentals of nursing</td>
+                <td>Procedure steps, infection control, vital signs, medication administration, documentation</td>
+                <td>High</td>
+              </tr>
+              <tr>
+                <td>Obstetric and gynaecological nursing</td>
+                <td>Antenatal care, labour stages, postpartum complications, PPH, newborn resuscitation</td>
+                <td>High</td>
+              </tr>
+              <tr>
+                <td>Child health nursing</td>
+                <td>Growth and development, IMNCI, dehydration, immunisation schedule, paediatric emergencies</td>
+                <td>Moderate to high</td>
+              </tr>
+              <tr>
+                <td>Community health nursing</td>
+                <td>National health programmes, epidemiology, family health, immunisation, maternal and child health services</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Mental health nursing</td>
+                <td>Psychiatric emergencies, therapeutic communication, psychotropic drugs and side effects, mental health law</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Pharmacology</td>
+                <td>Drug classification, adverse effects, antidotes, calculations, high-alert medications</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Anatomy, physiology, microbiology, nutrition</td>
+                <td>Applied basics that support clinical decisions rather than stand-alone theory</td>
+                <td>Low to moderate</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>How the questions are framed</h3>
+          <p>
+            Most Stage II questions read like a short ward situation: a patient with a set of observations, and four
+            possible nursing actions. You are expected to pick the <em>first</em> or <em>most appropriate</em> action.
+            The frequently tested skills are:
+          </p>
+          <ul>
+            <li><strong>Priority setting</strong> — which patient do you see first, or what do you do immediately.</li>
+            <li><strong>Safety and infection control</strong> — isolation, sterilisation, needle-stick exposure, biomedical waste.</li>
+            <li><strong>Drug and fluid calculations</strong> — drip rates, dosage by weight, insulin and heparin units.</li>
+            <li><strong>Interpretation</strong> — ABG values, ECG strips, lab reports, partographs and growth charts.</li>
+            <li><strong>Emergency protocols</strong> — CPR sequence, anaphylaxis, shock, seizure and burns management.</li>
+            <li><strong>Nursing procedures</strong> — correct sequence and the reason behind each step.</li>
+          </ul>
+
+          <div class="callout callout-imp">
+            <p class="callout-title">What is not worth over-preparing</p>
+            <p>
+              Deep zoology-style anatomy and rare syndromes rarely decide your rank. NORCET rewards applied clinical
+              judgement. Spend your revision time on what a nurse actually does in the ward, not on facts that never
+              change a nursing decision.
+            </p>
+          </div>
+
+          <h2 id="free-coaching">Free NORCET coaching: how to use this site</h2>
+          <p>
+            Most NORCET batches charge a fee for exactly four things: structured notes, previous year questions,
+            revision material and mock tests. All four are available here free, without a login or a payment page.
+            That is what we mean by <strong>NORCET free coaching</strong> — a complete self-study track you can run
+            on your own schedule.
+          </p>
+
+          <h3>A practical four-phase plan</h3>
+          <ol>
+            <li>
+              <strong>Phase 1 — Build the base (6 to 8 weeks).</strong> Read one subject at a time from the
+              <a href="/#tutorials">semester-wise nursing notes</a>. After each chapter, answer the MCQs at the end
+              before moving on.
+            </li>
+            <li>
+              <strong>Phase 2 — Apply it (4 weeks).</strong> Use the
+              <a href="/important/">most important concepts</a> pages to mark high-yield points, and start
+              <a href="/mock-exams/norcet/configure/">short timed NORCET tests</a> of 10 to 25 questions to get used
+              to the clock.
+            </li>
+            <li>
+              <strong>Phase 3 — Previous year questions (3 weeks).</strong> Work through the
+              <a href="/pyq/">previous year question bank</a> subject by subject. Log every wrong answer and note
+              whether the mistake was knowledge, misreading or time pressure.
+            </li>
+            <li>
+              <strong>Phase 4 — Exam simulation (2 weeks).</strong> Take 50-question timed tests and the
+              <a href="/revision/">revision sheets</a> on alternate days. In the last week, revise only your error
+              log and high-yield points.
+            </li>
+          </ol>
+
+          <h3>What is included for free</h3>
+          <ul>
+            <li>Full B.Sc. Nursing notes across 8 semesters and 31 subjects, in plain English.</li>
+            <li>Previous year questions with answers, sorted by subject and semester.</li>
+            <li>Revision sheets and must-know concept lists for last-minute revision.</li>
+            <li>A timed NORCET mock test engine with instant results and answer review.</li>
+          </ul>
+
+          <p>
+            What you will not find here is a live classroom, a doubt-clearing session or a guaranteed rank. Those
+            need a teacher in real time. Everything that can be learned by reading and practising, you can do here
+            for free.
+          </p>
+
+          <aside class="norcet-cta norcet-cta-alt" aria-label="Free NORCET mock test">
+            <div class="cta-copy">
+              <span class="pill pill-ready">Practice now</span>
+              <h2>Free NORCET mock test — no sign-up</h2>
+              <p>
+                Choose your question count, start the timer and review every answer afterwards. Nothing is locked
+                behind an account, and you can retake the test as many times as you want.
+              </p>
+            </div>
+            <div class="cta-action">
+              <a class="btn btn-brand" href="/mock-exams/norcet/configure/">Take the NORCET mock test</a>
+              <span class="cta-note">Also available: <a href="/mock-exams/rrb/configure/">RRB</a> and <a href="/mock-exams/esic/configure/">ESIC</a> nursing tests</span>
+            </div>
+          </aside>
+
+          <h2 id="faq">NORCET FAQs</h2>
+          <div class="faq-list">
+            {faqs.map((faq) => (
+              <details>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+
+          <p class="note-line mt-3">
+            This guide is study material, not an official notification. NORCET is conducted by AIIMS, New Delhi and
+            this site is not affiliated with AIIMS or any government body. Question counts, marking scheme and
+            eligibility can change — always verify with the latest notice on the official AIIMS exams website.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .norcet-hero {
+    background: linear-gradient(160deg, #e7f4f1 0%, #ffffff 62%);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 30px clamp(18px, 3vw, 34px);
+    margin-bottom: 26px;
+  }
+
+  .norcet-hero h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+    line-height: 1.2;
+    color: var(--brand-dark);
+    max-width: 22ch;
+  }
+
+  .norcet-hero .lede {
+    max-width: 68ch;
+    color: #2f4a44;
+    font-size: 1.02rem;
+    margin: 0;
+  }
+
+  .fact-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+  }
+
+  .fact-strip li {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brand);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .fact-strip strong {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .norcet-body {
+    display: grid;
+    gap: 28px;
+  }
+
+  .toc {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+  }
+
+  .toc-title {
+    margin: 0 0 8px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .prose .callout {
+    max-width: 72ch;
+  }
+
+  .norcet-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    background: #0c6b60;
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 30px 0;
+    box-shadow: 0 16px 40px -22px rgba(12, 107, 96, 0.7);
+  }
+
+  .norcet-cta-alt {
+    background: #123f39;
+  }
+
+  .norcet-cta h2 {
+    color: #fff;
+    margin: 8px 0 6px;
+    font-size: 1.25rem;
+    padding-top: 0;
+  }
+
+  .norcet-cta p {
+    margin: 0;
+    max-width: 56ch;
+    color: #d8ece8;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .norcet-cta .pill {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .cta-action {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 240px;
+  }
+
+  .norcet-cta .btn-brand {
+    background: #fff;
+    color: #0c6b60;
+    border: 1px solid #fff;
+    text-align: center;
+  }
+
+  .norcet-cta .btn-brand:hover {
+    background: #e7f4f1;
+    color: #0a554c;
+  }
+
+  .cta-note {
+    font-size: 0.78rem;
+    color: #c6e2dd;
+    text-align: center;
+  }
+
+  .cta-note a {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 760px) {
+    .fact-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .norcet-cta {
+      padding: 20px 18px;
+    }
+
+    .cta-action {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .norcet-cta .btn-brand {
+      width: 100%;
+      display: block;
+    }
+  }
+</style>
