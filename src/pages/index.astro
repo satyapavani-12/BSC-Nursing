@@ -9,8 +9,8 @@ import { SITE } from '../consts';
 
 const chapters = await getCollection('chapters');
 const ready = chapters.length;
-const exams = EXAM_IDS.map((id) => MOCK_EXAMS[id]);
 const norcet = MOCK_EXAMS.norcet;
+const exams = [norcet];
 
 const faqs = [
   {
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'Which nursing exams can I practise for?',
-    a: 'The mock test section currently covers NORCET (AIIMS Nursing Officer), RRB Staff Nurse and ESIC Nursing. The chapter notes also help with university B.Sc. Nursing exams and state staff nurse recruitment tests.',
+    a: 'The mock test section focuses on NORCET (AIIMS Nursing Officer) with free timed mock tests. The chapter notes also help with university B.Sc. Nursing exams, RRB Staff Nurse, ESIC Nursing and state staff nurse recruitment tests.',
   },
   {
     q: 'Is the content based on the INC B.Sc. Nursing syllabus?',
@@ -136,6 +136,30 @@ const examListSchema = {
     </div>
   </section>
 
+  <section class="section-bg">
+    <div class="section-head">
+      <h2>Free NORCET mock test options</h2>
+      <p>Choose the test length that fits your revision. All tests are timed, scored instantly and include answer explanations.</p>
+    </div>
+    <ul class="grid grid-3 norcet-options">
+      <li class="card">
+        <h3>10 Questions</h3>
+        <p class="norcet-duration">15 minutes · Quick practice</p>
+        <a class="btn" href={`/mock-exams/${norcet.id}/configure/?count=10`}>Start 10-question test →</a>
+      </li>
+      <li class="card">
+        <h3>25 Questions</h3>
+        <p class="norcet-duration">40 minutes · Standard practice</p>
+        <a class="btn" href={`/mock-exams/${norcet.id}/configure/?count=25`}>Start 25-question test →</a>
+      </li>
+      <li class="card">
+        <h3>50 Questions</h3>
+        <p class="norcet-duration">75 minutes · Full practice</p>
+        <a class="btn" href={`/mock-exams/${norcet.id}/configure/?count=50`}>Start 50-question test →</a>
+      </li>
+    </ul>
+  </section>
+
   <div class="wrap">
     <section id="tutorials" class="section-bg">
       <div class="section-head">
@@ -231,8 +255,8 @@ const examListSchema = {
           <p>Each tutorial tells you what to write, what examiners repeat, and which points earn marks.</p>
         </li>
         <li class="card">
-          <h3>Free mock tests with explanations</h3>
-          <p>Take a timed NORCET, RRB or ESIC nursing mock test and review every answer afterwards.</p>
+          <h3>Free NORCET mock tests with explanations</h3>
+          <p>Take a timed free NORCET nursing mock test and review every answer afterwards. Choose 10, 25 or 50 questions.</p>
         </li>
         <li class="card">
           <h3>Simple English and clear diagrams</h3>
