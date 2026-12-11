@@ -7,7 +7,7 @@ export const SITE = {
   shortName: 'Nursing Prep',
   url: 'https://thenursingprep.com',
   domain: 'thenursingprep.com',
-  homeTitle: 'The Nursing Prep — Free Nursing Tutorials, Notes & Mock Tests',
+  homeTitle: 'The Nursing Prep - Free Nursing Tutorials, Notes & Mock Tests',
   description:
     'Free nursing tutorials, B.Sc. Nursing notes, previous year questions and free nursing mock tests for NORCET, RRB Staff Nurse and ESIC exams. Clear explanations, diagrams, mnemonics and MCQs.',
   shortDescription:
