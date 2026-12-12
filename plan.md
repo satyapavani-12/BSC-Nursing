@@ -668,11 +668,11 @@ node scripts/audit-pyq.mjs   # duplicate + count check (to be added)
 
 ### 8.9 Acceptance checklist
 
-- [ ] All P1 topics above have a heading in their chapter.
+- [x] All P1 topics above have a heading in their chapter.
 - [x] Every MHN chapter has ≥ 6 PYQs (ECT included); total ≥ 172.
 - [ ] Every topic in 8.3 has at least one PYQ in its chapter.
 - [x] 0 duplicate question text across the 16 chapters (exact or > 0.75 similarity).
-- [ ] Eating disorders has one canonical chapter (personality-sexual) + cross-link.
+- [x] Eating disorders has one canonical chapter (personality-sexual) + cross-link, with full topic explanation.
 - [ ] New answers follow the 4-part model-answer format, with correct marks/type.
 - [x] Build passes; 373 pages; no literal `**`; sitemap 366 URLs.
 - [ ] `dist/` rebuilt and ready for upload.
