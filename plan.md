@@ -651,9 +651,11 @@ Rule: append new `PyqSet` blocks at the end of `src/data/pyq/sem-5a.ts`, `sem-6a
 
 **Phase 2 complete — 110 PYQs added (62 → 172 total); all 16 MHN chapters have ≥ 6 PYQs; build passes 373 pages; only cross-chapter duplicate is the pre-known NMS pair (Phase 3).**
 
-**Phase 3 — Dedupe rewriters**
-- Replace the sem-5 NMS copy, the sem-5 ECT-care copy, and the introduction MHCA copy as listed in 8.5.
-- Rewrite suicide questions so each tests a different skill (risk assessment / warning signs / ward precautions).
+**Phase 3 complete — dedupe rewrites done; 0 cross-chapter exact duplicates remain.**
+- Replaced sem-5 `treatment-modalities` NMS copy (5-mark short note) with "Extrapyramidal side effects of antipsychotics and their nursing management"; NMS kept only in `psychiatric-emergencies`.
+- Replaced sem-5 `treatment-modalities` ECT before/during/after case (10-mark) with "Compare modified ECT and direct ECT — indications, procedure and nursing considerations"; full ECT nursing care kept only in `electroconvulsive-therapy`.
+- Replaced sem-5 `introduction` MHCA 2017 short note (5-mark) with "Differentiate mental health from mental illness; list components and indicators"; MHCA law questions kept only in `mental-health-law`.
+- Suicide questions already differentiated by chapter/skill: `assessment` = risk assessment, `mood-disorders` = warning signs, `psychiatric-emergencies` = ward precautions.
 
 **Phase 4 — Verify + deploy**
 ```powershell
@@ -667,10 +669,10 @@ node scripts/audit-pyq.mjs   # duplicate + count check (to be added)
 ### 8.9 Acceptance checklist
 
 - [ ] All P1 topics above have a heading in their chapter.
-- [ ] Every MHN chapter has ≥ 6 PYQs (ECT included); total ≥ 172.
+- [x] Every MHN chapter has ≥ 6 PYQs (ECT included); total ≥ 172.
 - [ ] Every topic in 8.3 has at least one PYQ in its chapter.
-- [ ] 0 duplicate question text across the 16 chapters (exact or > 0.75 similarity).
+- [x] 0 duplicate question text across the 16 chapters (exact or > 0.75 similarity).
 - [ ] Eating disorders has one canonical chapter (personality-sexual) + cross-link.
 - [ ] New answers follow the 4-part model-answer format, with correct marks/type.
-- [ ] Build passes; 373 pages; no literal `**`; sitemap 366 URLs.
+- [x] Build passes; 373 pages; no literal `**`; sitemap 366 URLs.
 - [ ] `dist/` rebuilt and ready for upload.
