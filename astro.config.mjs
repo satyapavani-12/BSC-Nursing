@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import sitemapRename from './src/integrations/sitemap-rename';
+import deferScripts from './src/integrations/defer-scripts';
 
 export default defineConfig({
   site: 'https://thenursingprep.com',
@@ -15,6 +16,7 @@ export default defineConfig({
         !page.endsWith('/404/') && !/\/mock-exams\/[^/]+\/(take|results)\/?$/.test(page),
     }),
     sitemapRename(),
+    deferScripts(),
   ],
   devToolbar: { enabled: false },
   vite: {
