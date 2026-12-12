@@ -624,6 +624,26 @@ Rule: append new `PyqSet` blocks at the end of `src/data/pyq/sem-5a.ts`, `sem-6a
 15. `src/content/chapters/sem-6/mental-health-nursing-ii/substance-use.mdx` — drug classification, opioid/cannabis/cocaine/barbiturate, detoxification, agencies.
 16. `src/content/chapters/sem-6/mental-health-nursing-ii/electroconvulsive-therapy.mdx` — mechanism/types, special situations, memory effects, legal aspects.
 
+**Phase 1 progress** (done)
+- [x] `introduction.mdx` — prevention levels, mental health team, roles, prevalence
+- [x] `concepts-principles.mdx` — four models in detail, psychopathology, qualities/standards
+- [x] `assessment.mdx` — methods/interview stages, psychological tests, neuro exam, EEG/MRI
+- [x] `therapeutic-communication.mdx` — impasse, Johari, process recording, self-understanding/contract
+- [x] `treatment-modalities.mdx` — OT, milieu/TC, psychodrama, behaviour/group/family therapy
+- [x] `mood-disorders.mdx` — mania stages, BPAD, dysthymia/cyclothymia, grief
+- [x] `neurotic-disorders.mdx` — dissociative disorders, pseudoseizures, phobia types
+- [x] `schizophrenia.mdx` — ICD-10/DSM, Schneider, Bleuler, thought/perception
+- [x] `childhood-adolescent.mdx` — MR causes/prevention, autism, ADHD, tics, enuresis, PDD
+- [x] `personality-sexual.mdx` — eating disorders section, gender dysphoria, paraphilias
+- [x] `organic-brain.mdx` — classification, dementia stages, delirium, neuro assessment
+- [x] `psychiatric-emergencies.mdx` — crisis types/phases, stress adaptation, grief, aggression
+- [x] `mental-health-law.mdx` — Lunacy Act 1912, MHA 1987, admission/discharge, forensic
+- [x] `community-mental-health.mdx` — facilities, nurse's role, deinstitutionalization
+- [x] `substance-use.mdx` — drug classification, opioid/cannabis/cocaine, detoxification
+- [x] `electroconvulsive-therapy.mdx` — mechanism/types, special situations
+
+**Phase 1 complete — all 16 chapters updated.**
+
 **Phase 2 — PYQ bank (2 batches of 8 chapters)**
 - Batch A: introduction, concepts-principles, assessment, therapeutic-communication, treatment-modalities, schizophrenia, mood-disorders, neurotic-disorders (sem-5a).
 - Batch B: substance-use, personality-sexual, childhood-adolescent, organic-brain, psychiatric-emergencies, mental-health-law, community-mental-health, ECT (sem-6a + sem-6b).
