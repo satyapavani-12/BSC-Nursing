@@ -1875,4 +1875,103 @@ export const sem6b: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/electroconvulsive-therapy',
+    questions: [
+      {
+        q: 'Define ECT and enumerate its indications and contraindications. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'ECT is a procedure in which a brief electric current induces a controlled seizure under anaesthesia to treat severe mental illness.',
+          points: [
+            '**Definition:** Electrically induced therapeutic seizure under anaesthesia and muscle relaxant.',
+            '**Indications:** Severe depression with suicide risk, treatment-resistant depression, catatonia, severe mania and life-threatening refusal of food.',
+            '**Contraindications:** Recent myocardial infarction, intracranial lesion, recent stroke and uncontrolled hypertension.',
+            '**Modern practice:** Modified ECT with anaesthesia is safe and routine.',
+          ],
+          conclusion: 'ECT is safe and effective when indications and contraindications are respected.',
+          examTip: 'Define ECT, list three indications and two contraindications.',
+        },
+      },
+      {
+        q: 'Explain the role of the nurse before, during and after ECT. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'The nurse supports the patient through all phases of ECT.',
+          points: [
+            '**Before:** Obtain informed consent, ensure NPO 6–8 hours, baseline assessment, remove dentures and jewellery, reassure the patient.',
+            '**During:** Assist the anaesthesia team, monitor airway, breathing and circulation, observe the seizure.',
+            '**After:** Monitor vital signs, orientation and memory; manage headache and confusion; reorient the patient.',
+            '**Documentation:** Record consent, procedure, seizure duration and post-ECT response.',
+          ],
+          conclusion: 'Continuous nursing care makes ECT safe and comfortable.',
+          examTip: 'State two nursing actions for each phase.',
+        },
+      },
+      {
+        q: 'Explain types of ECT (direct, modified, unilateral, bilateral) and its mechanism. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'ECT differs by how the current is applied and whether anaesthesia is used.',
+          points: [
+            '**Direct ECT:** Older, unmodified method without anaesthesia — now rarely used.',
+            '**Modified ECT:** With anaesthesia and muscle relaxant; standard practice.',
+            '**Unilateral:** Electrodes on one side; fewer memory effects.',
+            '**Bilateral:** Electrodes on both sides; faster effect.',
+            '**Mechanism:** A controlled seizure changes brain chemistry and improves severe symptoms.',
+          ],
+          conclusion: 'Modified bilateral or unilateral ECT is chosen based on need.',
+          examTip: 'Name modified ECT and one difference between unilateral and bilateral.',
+        },
+      },
+      {
+        q: 'Write short notes on side effects and complications of ECT. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'ECT is generally safe but has predictable short-term effects.',
+          points: [
+            '**Side effects:** Short-term memory loss, retrograde amnesia, confusion, headache and muscle aches.',
+            '**Complications:** Rare; cardiac stress or prolonged seizure.',
+            '**Nursing:** Monitor memory and orientation, give analgesia for headache and reassure that memory usually recovers.',
+          ],
+          conclusion: 'Most side effects are short-term and manageable.',
+          examTip: 'List three side effects.',
+        },
+      },
+      {
+        q: 'Explain informed consent and legal aspects of ECT. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'ECT requires informed consent and legal safeguards.',
+          points: [
+            '**Consent:** The patient or nominated representative understands the procedure, risks and benefits and agrees voluntarily.',
+            '**Legal:** Consent must be documented; treatment without consent is permitted only in emergencies under the law.',
+            '**Records:** Consent form, procedure and response are documented.',
+          ],
+          conclusion: 'Valid consent protects patient autonomy and the treating team.',
+          examTip: 'State who may give consent and why documentation matters.',
+        },
+      },
+      {
+        q: 'Describe ECT in special situations — pregnancy, elderly and cardiac disease. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'ECT can be used in special situations with extra precautions.',
+          points: [
+            '**Pregnancy:** Generally safe with obstetric monitoring and foetal protection.',
+            '**Elderly:** Safe; useful when medicines are poorly tolerated.',
+            '**Cardiac disease:** Assess cardiac risk; ECT is relatively contraindicated after recent MI.',
+          ],
+          conclusion: 'Individual risk assessment guides ECT in special groups.',
+          examTip: 'State one precaution each for pregnancy and elderly.',
+        },
+      },
+    ],
+  },
 ];

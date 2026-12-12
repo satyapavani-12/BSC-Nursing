@@ -649,6 +649,8 @@ Rule: append new `PyqSet` blocks at the end of `src/data/pyq/sem-5a.ts`, `sem-6a
 - Batch B: substance-use, personality-sexual, childhood-adolescent, organic-brain, psychiatric-emergencies, mental-health-law, community-mental-health, ECT (sem-6a + sem-6b).
 - Keep the existing 62; only add. Target ≥ 6 per chapter.
 
+**Phase 2 complete — 110 PYQs added (62 → 172 total); all 16 MHN chapters have ≥ 6 PYQs; build passes 373 pages; only cross-chapter duplicate is the pre-known NMS pair (Phase 3).**
+
 **Phase 3 — Dedupe rewriters**
 - Replace the sem-5 NMS copy, the sem-5 ECT-care copy, and the introduction MHCA copy as listed in 8.5.
 - Rewrite suicide questions so each tests a different skill (risk assessment / warning signs / ward precautions).

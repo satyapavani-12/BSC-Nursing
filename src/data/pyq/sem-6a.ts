@@ -1635,4 +1635,759 @@ export const sem6a: PyqSet[] = [
       },
     ],
   },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/substance-use',
+    questions: [
+      {
+        q: 'Define alcohol dependence syndrome; explain features, management and family education. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Alcohol dependence syndrome is a maladaptive pattern of drinking with tolerance, withdrawal and continued use despite harm.',
+          points: [
+            '**Features:** Craving, loss of control, tolerance, withdrawal and drinking despite harm.',
+            '**Management:** Detoxification, medicines (disulfiram, naltrexone, acamprosate), counselling and relapse prevention.',
+            '**Family education:** Explain the illness, avoid enabling, support treatment and join groups such as Al-Anon.',
+            '**Nursing:** Monitor withdrawal, give thiamine before glucose, watch for delirium tremens.',
+          ],
+          conclusion: 'Dependence needs medical treatment plus family and community support.',
+          examTip: 'Define dependence, list features and state two family education points.',
+        },
+      },
+      {
+        q: 'Explain acute alcohol withdrawal and its nursing management. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Withdrawal appears within hours of stopping heavy drinking and can progress to seizures and delirium tremens.',
+          points: [
+            '**Features:** Tremor, sweating, agitation, anxiety, nausea and insomnia within 6–24 hours.',
+            '**Severe:** Delirium tremens with confusion, hallucinations and fever within 72 hours.',
+            '**Nursing:** Monitor vital signs, give thiamine before glucose, benzodiazepines as prescribed, prevent injury.',
+            '**Safety:** Low-stimulation room and seizure precautions.',
+          ],
+          conclusion: 'Close monitoring prevents withdrawal from becoming fatal.',
+          examTip: 'State onset timing and three nursing actions.',
+        },
+      },
+      {
+        q: 'Write short notes on disulfiram — action and contraindications. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Disulfiram causes unpleasant effects when alcohol is taken, discouraging drinking.',
+          points: [
+            '**Action:** Blocks aldehyde dehydrogenase; alcohol causes flushing, nausea, vomiting and palpitations.',
+            '**Use:** For motivated patients committed to abstinence, after detox.',
+            '**Contraindications:** Pregnancy, severe heart disease, liver failure, psychosis and allergy.',
+            '**Nursing:** Ensure informed consent and warn never to take alcohol during therapy.',
+          ],
+          conclusion: 'Disulfiram works only if the patient avoids alcohol completely.',
+          examTip: 'State the action and two contraindications.',
+        },
+      },
+      {
+        q: 'Explain opioid, cannabis and cocaine use disorders. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Opioids, cannabis and cocaine are dependence-producing drugs with different effects and risks.',
+          points: [
+            '**Opioids:** Euphoria, pinpoint pupils, slow breathing; overdose reversed with naloxone.',
+            '**Cannabis:** Euphoria, anxiety, dependence and amotivation.',
+            '**Cocaine:** Euphoria, agitation, paranoia and possible psychosis.',
+            '**Nursing:** Monitor breathing, manage withdrawal and refer for rehabilitation.',
+          ],
+          conclusion: 'Each substance needs specific monitoring and treatment.',
+          examTip: 'Name one effect and one risk for each substance.',
+        },
+      },
+      {
+        q: 'Classify dependence-producing drugs and list complications of drug abuse. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Dependence-producing drugs are grouped by their effect on the central nervous system.',
+          points: [
+            '**Depressants:** Alcohol, opioids, sedatives and barbiturates slow the CNS.',
+            '**Stimulants:** Cocaine and amphetamines speed up the CNS.',
+            '**Hallucinogens/cannabis:** Alter perception and mood.',
+            '**Inhalants:** Glue, petrol and solvents cause a quick but damaging high.',
+            '**Complications:** Overdose, infections, organ damage, accidents, family breakdown and mental illness.',
+          ],
+          conclusion: 'Classification guides assessment and treatment.',
+          examTip: 'Name two classes and two complications.',
+        },
+      },
+      {
+        q: 'Explain detoxification and rehabilitation in substance use. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Detoxification is safe withdrawal; rehabilitation restores functioning and prevents relapse.',
+          points: [
+            '**Detox:** Medically supervised withdrawal with thiamine, fluids, electrolyte correction and seizure monitoring.',
+            '**Rehabilitation:** Counselling, group therapy, skills training and relapse prevention.',
+            '**Aftercare:** Follow-up, support groups and family involvement.',
+          ],
+          conclusion: 'Detox is only the first step; rehabilitation sustains recovery.',
+          examTip: 'State the purpose of detox and two rehab components.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/personality-sexual',
+    questions: [
+      {
+        q: 'Classify personality disorders and explain nursing management. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Personality disorders are enduring, inflexible patterns of behaviour causing distress and impairment.',
+          points: [
+            '**Cluster A (odd/eccentric):** Paranoid, schizoid, schizotypal.',
+            '**Cluster B (dramatic/emotional):** Antisocial, borderline, histrionic, narcissistic.',
+            '**Cluster C (anxious/fearful):** Avoidant, dependent, obsessive-compulsive.',
+            '**Nursing management:** Set firm limits, stay calm, avoid power struggles, suicide watch for borderline, objective records.',
+            '**Therapy:** DBT is especially useful for borderline personality disorder.',
+          ],
+          conclusion: 'Consistent boundaries and a non-judgemental approach improve outcomes.',
+          examTip: 'Name the three clusters and two nursing actions.',
+        },
+      },
+      {
+        q: 'Write short notes on antisocial and borderline personality disorder. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Antisocial and borderline are Cluster B personality disorders with different presentations.',
+          points: [
+            '**Antisocial:** Disregard for others, no guilt, lying, aggression and rule-breaking.',
+            '**Borderline:** Unstable relationships, self-harm, fear of abandonment and mood swings.',
+            '**Nursing:** Firm limits for antisocial; suicide watch and validation for borderline.',
+          ],
+          conclusion: 'Both need clear boundaries and careful risk management.',
+          examTip: 'State one feature and one nursing point for each.',
+        },
+      },
+      {
+        q: 'Classify sexual disorders and explain nursing management. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Sexual disorders are problems of desire, arousal, orgasm or pain that cause distress.',
+          points: [
+            '**Types:** Desire, arousal, orgasm and pain disorders.',
+            '**Examples:** Low desire, erectile dysfunction, premature ejaculation, dyspareunia.',
+            '**Nursing:** Privacy, non-judgemental history, confidentiality, sex education and referral.',
+          ],
+          conclusion: 'Most sexual problems respond to accurate information and treatment.',
+          examTip: 'Name two sexual disorder types.',
+        },
+      },
+      {
+        q: 'Explain gender dysphoria and homosexuality. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Gender dysphoria is distress from mismatch between experienced and assigned sex; homosexuality is a normal variation.',
+          points: [
+            '**Gender dysphoria:** Respect chosen name and pronouns, privacy, counselling and referral to gender services.',
+            '**Homosexuality:** Not an illness; provide non-judgemental care and do not try to change orientation.',
+          ],
+          conclusion: 'Respectful, affirming care protects dignity and mental health.',
+          examTip: 'State one nursing action for gender dysphoria.',
+        },
+      },
+      {
+        q: 'Explain anorexia nervosa and bulimia nervosa — causes, features and management. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Eating disorders involve distorted body image and unhealthy eating behaviours.',
+          points: [
+            '**Anorexia nervosa:** Low weight, intense fear of weight gain, distorted body image, self-starvation.',
+            '**Bulimia nervosa:** Repeated binge eating followed by vomiting, laxatives or fasting.',
+            '**Causes:** Low self-esteem, thin-ideal pressure, biological and family factors.',
+            '**Management:** Build trust, monitor weight and vitals, supervise meals, restore nutrition, family involvement and psychotherapy.',
+          ],
+          conclusion: 'Eating disorders need medical, nutritional and psychological care together.',
+          examTip: 'State one feature of each and two management steps.',
+        },
+      },
+      {
+        q: 'Write short notes on sleep disorders — insomnia and narcolepsy. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'Sleep disorders disturb the amount, quality or timing of sleep.',
+          points: [
+            '**Insomnia:** Difficulty falling or staying asleep.',
+            '**Narcolepsy:** Excessive daytime sleepiness and sudden sleep attacks.',
+          ],
+          conclusion: 'Sleep hygiene and referral improve sleep disorders.',
+          examTip: 'Define both disorders.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/childhood-adolescent',
+    questions: [
+      {
+        q: 'Define mental retardation; classify, state causes, diagnostic measures and prevention. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Mental retardation (intellectual disability) is significantly below-average intellectual functioning with impaired adaptive behaviour, onset before age 18.',
+          points: [
+            '**Classification (IQ):** Mild 50–69, moderate 35–49, severe 20–34, profound under 20.',
+            '**Causes:** Prenatal (infection, malnutrition, drugs), perinatal (birth asphyxia, prematurity), postnatal (meningitis, head injury), chromosomal and genetic.',
+            '**Diagnostic measures:** Developmental history, IQ testing (Binet, WISC), adaptive behaviour scales and clinical examination.',
+            '**Prevention:** Antenatal care, safe delivery, immunisation, newborn screening, good nutrition and preventing head injury.',
+          ],
+          conclusion: 'Early identification and support improve the child\u2019s functioning.',
+          examTip: 'State the IQ bands and three causes.',
+        },
+      },
+      {
+        q: 'Explain nursing management and rehabilitation of a child with mental retardation. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Management aims to maximise the child\u2019s potential and independence.',
+          points: [
+            '**Nursing:** Teach daily-living skills, use simple communication, involve parents and protect from abuse.',
+            '**Rehabilitation:** Special education, vocational training, family counselling and community integration.',
+            '**Support:** Support groups and referral to specialists.',
+          ],
+          conclusion: 'Training and family support help the child reach maximum independence.',
+          examTip: 'List three nursing actions and two rehabilitation components.',
+        },
+      },
+      {
+        q: 'Discuss the nursing management of a child with autism. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Autism spectrum disorder involves social-communication deficits, restricted interests and need for sameness.',
+          points: [
+            '**Nursing management:** Structured routine, clear communication, visual supports, social-skills teaching and sensory management.',
+            '**Therapies:** Speech therapy and occupational therapy help communication and daily living.',
+            '**Family:** Parent guidance, early intervention and respite care.',
+            '**Screening:** Tools such as MCHAT help early identification.',
+          ],
+          conclusion: 'Early, structured intervention improves outcomes for children with autism.',
+          examTip: 'State two nursing actions and two therapies.',
+        },
+      },
+      {
+        q: 'Explain ADHD or hyperkinetic disorder — etiology, features and management. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'ADHD is inattention, hyperactivity and impulsivity across settings, starting in childhood.',
+          points: [
+            '**Etiology:** Genetic, neurochemical and prenatal factors.',
+            '**Features:** Inattention, hyperactivity and impulsivity in more than one setting.',
+            '**Management:** Behaviour therapy, parent training, school support and stimulant medicines when prescribed.',
+            '**Nursing:** Clear instructions, short tasks, praise for desired behaviour and parent counselling.',
+          ],
+          conclusion: 'ADHD is managed with behaviour strategies, school support and sometimes medicine.',
+          examTip: 'Name two features and two management methods.',
+        },
+      },
+      {
+        q: 'Write short notes on enuresis, encopresis and tic disorders. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'These are childhood elimination and movement disorders.',
+          points: [
+            '**Enuresis:** Involuntary urination after age five.',
+            '**Encopresis:** Involuntary passing of stool after toilet-training age.',
+            '**Tic disorders:** Sudden, rapid, repeated movements or sounds, including Tourette syndrome.',
+            '**Management:** Reassurance, behaviour therapy and treating underlying causes.',
+          ],
+          conclusion: 'Most improve with reassurance and behavioural help.',
+          examTip: 'Define enuresis and encopresis.',
+        },
+      },
+      {
+        q: 'Explain conduct disorder and juvenile delinquency. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Conduct disorder is repeated aggression, rule-breaking and violation of others\u2019 rights.',
+          points: [
+            '**Features:** Bullying, fighting, cruelty, lying, theft and property destruction.',
+            '**Juvenile delinquency:** Illegal behaviour by adolescents, often linked to conduct disorder.',
+            '**Management:** Family therapy, behaviour management, school involvement and clear limits.',
+          ],
+          conclusion: 'Early family and school intervention reduces later antisocial behaviour.',
+          examTip: 'State two features.',
+        },
+      },
+      {
+        q: 'Write short notes on Asperger syndrome, Rett syndrome and PDD. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'These are pervasive developmental disorders within the autism spectrum.',
+          points: [
+            '**Asperger syndrome:** Social difficulty with intact language.',
+            '**Rett syndrome:** Regression in girls after normal early development.',
+            '**PDD:** Pervasive developmental disorder not otherwise specified.',
+          ],
+          conclusion: 'All need early developmental support.',
+          examTip: 'Name one feature each.',
+        },
+      },
+      {
+        q: 'Explain separation anxiety disorder and school refusal. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'Separation anxiety is excessive fear of being apart from caregivers; school refusal may be its sign.',
+          points: [
+            '**Separation anxiety:** Distress when away from home or parents.',
+            '**School refusal:** Avoiding school due to anxiety, not truancy.',
+            '**Management:** Gradual separation practice, reassurance and working with parents.',
+          ],
+          conclusion: 'Gentle, consistent support helps the child separate.',
+          examTip: 'State one management approach.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/organic-brain',
+    questions: [
+      {
+        q: 'Differentiate delirium from dementia. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Delirium is sudden and usually reversible; dementia is slow and progressive.',
+          points: [
+            '**Delirium:** Sudden onset over hours to days, fluctuates, reduced consciousness, usually reversible.',
+            '**Dementia:** Slow onset over months to years, persistent, normal consciousness, progressive.',
+          ],
+          conclusion: 'Delirium is a medical emergency; dementia needs long-term support.',
+          examTip: 'State two differences.',
+        },
+      },
+      {
+        q: 'Explain the stages of dementia and nursing management. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Dementia progresses from mild forgetfulness to severe dependence.',
+          points: [
+            '**Stages:** Mild (forgetfulness), moderate (needs help with daily living), severe (total dependence).',
+            '**Types:** Alzheimer, vascular, Lewy body, frontotemporal and mixed.',
+            '**Nursing:** Orientation cues, familiar people, safety, good nutrition and activities.',
+            '**Family:** Education, respite and support.',
+          ],
+          conclusion: 'A safe, familiar environment reduces confusion and distress.',
+          examTip: 'Name three stages and two nursing actions.',
+        },
+      },
+      {
+        q: 'Define delirium; explain causes, clinical features and management. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Delirium is acute, fluctuating confusion with reduced consciousness.',
+          points: [
+            '**Causes:** Infection, dehydration, fever, medicines, drug withdrawal and head injury.',
+            '**Features:** Sudden confusion, restlessness, hallucinations and sleep-wake reversal.',
+            '**Management:** Find and treat the cause; good lighting, familiar people, reassurance and safety.',
+            '**Nursing:** Reorient frequently and prevent falls and injury.',
+          ],
+          conclusion: 'Always rule out delirium first in sudden confusion.',
+          examTip: 'List two causes and two features.',
+        },
+      },
+      {
+        q: 'Describe neurological assessment and investigations of organic brain disorders. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Neurological assessment finds organic causes of confusion or behaviour change.',
+          points: [
+            '**Assessment:** Consciousness, pupils, reflexes, gait, coordination, speech, memory and orientation.',
+            '**Investigations:** CT/MRI, EEG and blood tests (glucose, electrolytes, B12, thyroid).',
+            '**Nursing:** Prepare the patient, ensure safety during tests and report results.',
+          ],
+          conclusion: 'Assessment and tests distinguish organic from psychiatric causes.',
+          examTip: 'Name two assessment items and two investigations.',
+        },
+      },
+      {
+        q: 'Write short notes on amnestic disorders, Wernicke\u2013Korsakoff and multi-infarct dementia. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'These are memory disorders with organic causes.',
+          points: [
+            '**Amnestic disorders:** Memory loss without general intellectual decline.',
+            '**Wernicke\u2013Korsakoff:** Confusion, ataxia, eye signs and confabulation due to thiamine deficiency; give thiamine immediately.',
+            '**Multi-infarct dementia:** Stepwise decline after repeated strokes.',
+          ],
+          conclusion: 'Thiamine treatment is urgent in Wernicke encephalopathy.',
+          examTip: 'Name two conditions and one key feature.',
+        },
+      },
+      {
+        q: 'List causes and clinical features of dementia. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'Dementia results from brain disease and causes progressive cognitive decline.',
+          points: [
+            '**Causes:** Alzheimer disease, vascular disease, Lewy body, frontotemporal changes.',
+            '**Features:** Memory loss, confusion, disorientation, language difficulty and apathy.',
+          ],
+          conclusion: 'Memory loss that worsens over time suggests dementia.',
+          examTip: 'Name two causes and two features.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/psychiatric-emergencies',
+    questions: [
+      {
+        q: 'Explain the types of psychiatric emergencies and their management. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Psychiatric emergencies need immediate action to protect life and safety.',
+          points: [
+            '**Types:** Suicide attempt, violence and rage, catatonia, neuroleptic malignant syndrome, serotonin syndrome, severe withdrawal and puerperal psychosis.',
+            '**First priority:** Safety — airway, breathing and circulation, then mental state.',
+            '**Suicide:** Remove means, continuous observation, never leave alone.',
+            '**Violence:** Keep distance, calm speech, clear limits, restraint only as last resort.',
+            '**NMS/serotonin syndrome:** Stop the offending drug, cool the patient, treat as medical emergency.',
+            '**Referral:** Arrange urgent medical and psychiatric care.',
+          ],
+          conclusion: 'Safety comes first in every psychiatric emergency.',
+          examTip: 'Name four emergency types and the first priority in each.',
+        },
+      },
+      {
+        q: 'Explain crisis — types, phases and principles of crisis intervention. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Crisis is a temporary state of upset when usual coping fails.',
+          points: [
+            '**Types:** Situational (loss, accident), developmental (puberty, marriage) and adventitious (disaster, violence).',
+            '**Phases:** Hazardous event, rising anxiety, usual coping fails, tension peaks — resolved or overwhelming.',
+            '**Principles:** Act quickly, ensure safety, reduce anxiety, support coping and link to follow-up.',
+          ],
+          conclusion: 'Prompt crisis intervention restores functioning and prevents deterioration.',
+          examTip: 'Name two types and three phases.',
+        },
+      },
+      {
+        q: 'Explain nursing management of an aggressive patient and signs of an impending attack. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Early warning signs allow de-escalation before aggression becomes dangerous.',
+          points: [
+            '**Warning signs:** Pacing, clenched jaw or fists, staring, raised voice, threats, invading personal space.',
+            '**Management:** Keep distance, calm speech, clear limits, escape routes, remove objects, call for help.',
+            '**Restraint:** Last resort, with monitoring and regular release.',
+          ],
+          conclusion: 'Calm, respectful de-escalation prevents injury.',
+          examTip: 'List three warning signs and two de-escalation steps.',
+        },
+      },
+      {
+        q: 'Explain suicide prevention, at-risk groups and management of a suicidal client. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Suicide prevention identifies risk and protects the client.',
+          points: [
+            '**At-risk groups:** Previous attempt, mental illness, substance use, recent loss and hopelessness.',
+            '**Management:** Ask directly, remove means, one-to-one observation, never promise secrecy, refer for care.',
+            '**After discharge:** Risk is high; ensure follow-up.',
+          ],
+          conclusion: 'Direct questioning and removing means save lives.',
+          examTip: 'Name two at-risk groups and three prevention actions.',
+        },
+      },
+      {
+        q: 'Explain grief — types, stages, nursing management and counselling. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Grief is the natural response to loss and needs sensitive support.',
+          points: [
+            '**Types:** Normal, anticipatory, complicated and disenfranchised grief.',
+            '**Stages:** Denial, anger, bargaining, depression, acceptance (not always in order).',
+            '**Nursing:** Listen, allow expression, do not rush, support rituals and refer if prolonged.',
+          ],
+          conclusion: 'Grieving is individual; the nurse supports rather than hurries it.',
+          examTip: 'Name two types and three stages.',
+        },
+      },
+      {
+        q: 'Explain stress, the stress adaptation model and coping mechanisms. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Stress is the body\u2019s response to demands; adaptation depends on appraisal and coping.',
+          points: [
+            '**Model:** Appraisal of the stressor, use of coping resources, then adaptation or distress.',
+            '**Coping:** Problem-focused (tackle the cause) and emotion-focused (manage feelings).',
+            '**Nurse\u2019s role:** Assess coping and teach healthy strategies.',
+          ],
+          conclusion: 'Healthy coping prevents stress from becoming illness.',
+          examTip: 'State the two coping types.',
+        },
+      },
+      {
+        q: 'Write short notes on restraint and seclusion. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Restraint and seclusion restrict freedom and are used only when there is immediate danger.',
+          points: [
+            '**Use:** Last resort when all else fails and safety is at risk.',
+            '**Monitoring:** Document reason, type, time; check circulation, breathing, skin and needs every 15 minutes.',
+            '**Release:** As soon as safe.',
+          ],
+          conclusion: 'Restraint is never punishment and must be minimised.',
+          examTip: 'State two monitoring requirements.',
+        },
+      },
+      {
+        q: 'Define debriefing and catharsis. (2)',
+        marks: 2,
+        type: 'short-answer',
+        answer: {
+          intro: 'Debriefing and catharsis help process emotions after stressful events.',
+          points: [
+            '**Debriefing:** Structured discussion after an incident to reflect and learn.',
+            '**Catharsis:** Release of strong pent-up emotion.',
+          ],
+          conclusion: 'Both reduce emotional burden and support recovery.',
+          examTip: 'Define both terms.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/mental-health-law',
+    questions: [
+      {
+        q: 'Explain the Mental Healthcare Act 2017 — rights and admission. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'MHCA 2017 replaced the 1987 Act and is rights-based, guaranteeing access to mental health care.',
+          points: [
+            '**Rights:** Access to care, equality, community living, freedom from cruelty, property, advance directive, confidentiality and legal aid.',
+            '**Admission:** Independent, supported and emergency (up to 72 hours).',
+            '**Advance directive:** The patient\u2019s written treatment preference.',
+            '**Nurse\u2019s role:** Consent, records, humane care and respecting rights.',
+          ],
+          conclusion: 'The Act protects dignity and access to care.',
+          examTip: 'Name three rights and two admission types.',
+        },
+      },
+      {
+        q: 'Compare the Indian Lunacy Act 1912 with the Mental Health Act 1987. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Both Acts preceded the rights-based MHCA 2017.',
+          points: [
+            '**Lunacy Act 1912:** Focused on custody and protection of society; detention in asylums with few rights.',
+            '**Mental Health Act 1987:** Shifted toward treatment and care but still allowed admission without full consent.',
+            '**Similarity:** Both were replaced by MHCA 2017.',
+          ],
+          conclusion: 'The law moved from custody to rights-based care.',
+          examTip: 'State one feature of each Act.',
+        },
+      },
+      {
+        q: 'Explain admission and discharge procedures in a psychiatric hospital. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Admission and discharge follow legal steps under MHCA 2017.',
+          points: [
+            '**Admission:** Assess capacity, obtain consent or nominee consent, emergency admission up to 72 hours, register and inform the Review Board.',
+            '**Discharge:** Review by the treating team, family involvement for supported patients, follow-up plan and medicines.',
+          ],
+          conclusion: 'Proper procedure protects patient rights and continuity of care.',
+          examTip: 'State one admission step and one discharge step.',
+        },
+      },
+      {
+        q: 'Define forensic psychiatry; explain legal responsibilities of the mentally ill and the nurse. (10)',
+        marks: 10,
+        type: 'short-note',
+        answer: {
+          intro: 'Forensic psychiatry is the interface of mental health and law.',
+          points: [
+            '**Scope:** Fitness to stand trial, criminal responsibility and care of mentally ill offenders.',
+            '**Nurse\u2019s legal role:** Safe custody, treatment within legal limits, accurate records and reporting abuse.',
+            '**Responsibility:** The mentally ill are treated with care, not punishment.',
+          ],
+          conclusion: 'Forensic care balances treatment with legal duties.',
+          examTip: 'State one forensic issue and one nurse responsibility.',
+        },
+      },
+      {
+        q: 'Write short notes on the NDPS Act, nursing malpractice and rights of the mentally ill. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'These legal topics affect psychiatric nursing practice.',
+          points: [
+            '**NDPS Act:** Regulates narcotic and psychotropic substances; nurses keep records of controlled medicines.',
+            '**Nursing malpractice:** Negligence, poor observation, restraint abuse or breach of confidentiality can lead to liability.',
+            '**Rights of the mentally ill:** Care, dignity, community living and freedom from cruel treatment.',
+          ],
+          conclusion: 'Lawful, careful practice protects patients and nurses.',
+          examTip: 'State one point each for NDPS, malpractice and rights.',
+        },
+      },
+      {
+        q: 'Define asylum, criminal lunatic, mentally ill prisoner and parole. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'These are older legal terms for people with mental illness in the justice system.',
+          points: [
+            '**Asylum:** A place where people with mental illness were detained.',
+            '**Criminal lunatic:** A person found not fit to stand trial due to mental illness.',
+            '**Mentally ill prisoner:** A prisoner with mental illness needing care.',
+            '**Parole:** Conditional release from custody.',
+          ],
+          conclusion: 'Modern law uses rights-based terms instead of these.',
+          examTip: 'Define asylum and parole.',
+        },
+      },
+    ],
+  },
+  {
+    chapter: 'sem-6/mental-health-nursing-ii/community-mental-health',
+    questions: [
+      {
+        q: 'Explain community mental health nursing and the role of the nurse. (15)',
+        marks: 15,
+        type: 'essay',
+        answer: {
+          intro: 'Community mental health nursing brings care to people in their homes and communities.',
+          points: [
+            '**Scope:** Promotion, prevention, early identification, treatment support, rehabilitation and stigma reduction.',
+            '**Nurse\u2019s role:** Find cases early, support adherence, prevent relapse, rehabilitate, educate the community and train ASHA workers.',
+            '**Settings:** Homes, schools, clinics and community outreach.',
+            '**Linkage:** DMHP, NGOs and referral services.',
+          ],
+          conclusion: 'Community care maintains dignity and family life better than long hospital stays.',
+          examTip: 'State the scope and four nurse roles.',
+        },
+      },
+      {
+        q: 'Write short notes on the National Mental Health Programme and DMHP. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'NMHP and DMHP are India\u2019s community mental health programmes.',
+          points: [
+            '**NMHP:** Launched 1982 to provide mental health care integrated with general health services.',
+            '**DMHP:** District-level outpatient and outreach services since 1996.',
+            '**Services:** Early detection, treatment, follow-up and rehabilitation.',
+          ],
+          conclusion: 'NMHP/DMHP take mental health care to the district and community.',
+          examTip: 'State NMHP year and DMHP level.',
+        },
+      },
+      {
+        q: 'Explain institutionalization versus deinstitutionalization. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Institutionalization means long hospital stays; deinstitutionalization moves care to the community.',
+          points: [
+            '**Institutionalization:** Can cause dependence, skill loss and stigma.',
+            '**Deinstitutionalization:** Short hospital care for acute illness plus community and family support.',
+            '**Goal:** Treatment in the least restrictive setting.',
+          ],
+          conclusion: 'Community-based care is preferred where safe.',
+          examTip: 'State one harm of institutionalization and the goal of deinstitutionalization.',
+        },
+      },
+      {
+        q: 'Write short notes on halfway homes, quarter-way homes, long-stay homes and day-care centres. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'These are community facilities between hospital and home.',
+          points: [
+            '**Halfway home:** Transition from hospital to independent or family life.',
+            '**Quarter-way / long-stay home:** Longer stay for those who cannot yet return home.',
+            '**Day-care centre:** Daytime activity, therapy and meals; patient returns home at night.',
+          ],
+          conclusion: 'Step-down facilities support gradual reintegration.',
+          examTip: 'Describe two facility types.',
+        },
+      },
+      {
+        q: 'Explain psychiatric and vocational rehabilitation. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Rehabilitation restores the person\u2019s role and independence.',
+          points: [
+            '**Psychiatric rehabilitation:** Skills training, social skills and community integration.',
+            '**Vocational rehabilitation:** Sheltered work, supported employment and return to school or job.',
+            '**Goal:** Confidence, income and social role.',
+          ],
+          conclusion: 'Vocational rehabilitation gives the person a productive role.',
+          examTip: 'State one psychiatric and one vocational rehab component.',
+        },
+      },
+      {
+        q: 'Explain mental health issues of elderly victims of violence and abuse. (5)',
+        marks: 5,
+        type: 'short-note',
+        answer: {
+          intro: 'Older adults face loneliness, bereavement, illness and abuse.',
+          points: [
+            '**Issues:** Neglect, financial abuse and mistreatment.',
+            '**Nursing:** Protect dignity, support caregivers and refer to elder-care services.',
+            '**Prevention:** Awareness and safe reporting channels.',
+          ],
+          conclusion: 'Elder abuse is under-reported and must be acted on.',
+          examTip: 'Name two abuse types and one nursing action.',
+        },
+      },
+      {
+        q: 'List the mental health agencies in India. (3)',
+        marks: 3,
+        type: 'short-answer',
+        answer: {
+          intro: 'Government and non-government agencies support mental health care.',
+          points: [
+            '**Government:** NMHP, DMHP and psychiatric hospitals.',
+            '**NGOs and professional bodies:** Indian Psychiatric Society and trained nurses\u2019 associations.',
+            '**Community workers:** ASHA and ANM.',
+          ],
+          conclusion: 'Multiple agencies work together for mental health.',
+          examTip: 'Name two agencies.',
+        },
+      },
+    ],
+  },
 ];
