@@ -50,17 +50,25 @@ const clamp = (value: string, max: number) => {
 };
 
 const isHome = title === 'Home';
-const brandSuffix = ` | ${SITE.name}`;
-const brandedTitle = `${title}${brandSuffix}`;
+/** Browser tabs must show one plain hyphen separator, never em/en dashes or pipes. */
+const cleanTitle = title
+  .replace(/\s+[—–|]\s+/g, ' - ')
+  .replace(/\s+-\s+/g, ' - ')
+  .replace(/[—–]/g, '-')
+  .replace(/\|/g, '-')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
+const hasSeparator = cleanTitle.includes(' - ');
+const brandedTitle = hasSeparator ? cleanTitle : `${cleanTitle} - ${SITE.name}`;
 const fullTitle = isHome
   ? SITE.homeTitle
   : absoluteTitle
-    ? clamp(title, 65)
+    ? clamp(cleanTitle, 65)
     : brandedTitle.length <= 65
       ? brandedTitle
-      : title.length <= 65
-        ? title
-        : clamp(title, 62);
+      : cleanTitle.length <= 65
+        ? cleanTitle
+        : clamp(cleanTitle, 62);
 const metaDescription = clamp(description, 158);
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(pathname, SITE.url).href;
