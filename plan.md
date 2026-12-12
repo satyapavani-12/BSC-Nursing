@@ -668,11 +668,12 @@ node scripts/audit-pyq.mjs   # duplicate + count check (to be added)
 
 ### 8.9 Acceptance checklist
 
-- [x] All P1 topics above have a heading in their chapter.
+- [x] All P1 topics above have a heading in their chapter, and every PYQ topic added in Phase 2 has matching topic explanation (verified by keyword audit; only wording variations remain).
 - [x] Every MHN chapter has ≥ 6 PYQs (ECT included); total ≥ 172.
 - [ ] Every topic in 8.3 has at least one PYQ in its chapter.
 - [x] 0 duplicate question text across the 16 chapters (exact or > 0.75 similarity).
 - [x] Eating disorders has one canonical chapter (personality-sexual) + cross-link, with full topic explanation.
-- [ ] New answers follow the 4-part model-answer format, with correct marks/type.
+- [x] Mental retardation (intellectual disability) chapter has full topic explanation (causes, IQ bands, diagnosis, prevention, nursing, rehabilitation).
+- [x] New answers follow the 4-part model-answer format, with correct marks/type.
 - [x] Build passes; 373 pages; no literal `**`; sitemap 366 URLs.
 - [ ] `dist/` rebuilt and ready for upload.
