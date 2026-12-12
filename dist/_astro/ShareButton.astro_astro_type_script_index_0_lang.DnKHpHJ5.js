@@ -1,0 +1,4 @@
+(function(){var e=document.getElementById(`wa-share`);if(!e)return;var t=window.location.href,n=document.title.replace(/\s*\|\s*The Nursing Prep\s*$/,``).trim()+`
+`+t+`
+
+Free nursing notes and mock tests from The Nursing Prep.`;e.setAttribute(`href`,`https://wa.me/?text=`+encodeURIComponent(n));var r=document.getElementById(`cookie-consent`);function i(){var t=window.matchMedia(`(max-width: 640px)`).matches?14:18,n=r&&!r.hidden?r.getBoundingClientRect().height:0;e.style.bottom=(n?n+t:t)+`px`}i(),window.addEventListener(`resize`,i),window.addEventListener(`tnp:consent`,i),r&&`MutationObserver`in window&&new MutationObserver(i).observe(r,{attributes:!0,attributeFilter:[`hidden`]})})();

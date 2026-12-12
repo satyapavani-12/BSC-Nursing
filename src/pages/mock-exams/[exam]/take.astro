@@ -94,7 +94,7 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
       <div class="exam-overlay-content">
         <h2>⏰ Time's Up!</h2>
         <p>The exam time has ended. Your answers will be submitted automatically.</p>
-        <button class="btn btn-brand" onclick="submitExam()">View Results</button>
+        <button class="btn btn-brand" data-exam-action="submit">View Results</button>
       </div>
     </div>
   </div>
@@ -168,8 +168,8 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
             `).join('')}
           </div>
           <div class="question-nav" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center">
-            ${index > 0 ? `<button type="button" class="btn btn-ghost btn-nav" onclick="goToQuestion(${index - 1})">← Previous</button>` : '<span style="padding:8px 16px; color:var(--muted); font-size:0.9rem">—</span>'}
-            ${index < QUESTION_COUNT - 1 ? `<button type="button" class="btn btn-brand btn-nav" onclick="goToQuestion(${index + 1})">Next →</button>` : `<button type="button" class="btn btn-brand btn-nav" onclick="submitExam()">Finish Exam →</button>`}
+            ${index > 0 ? `<button type="button" class="btn btn-ghost btn-nav" data-goto="${index - 1}">← Previous</button>` : '<span style="padding:8px 16px; color:var(--muted); font-size:0.9rem">—</span>'}
+            ${index < QUESTION_COUNT - 1 ? `<button type="button" class="btn btn-brand btn-nav" data-goto="${index + 1}">Next →</button>` : `<button type="button" class="btn btn-brand btn-nav" data-exam-action="submit">Finish Exam →</button>`}
           </div>
         `;
         mockExamForm.appendChild(card);
@@ -319,6 +319,19 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' && currentQuestionIndex < QUESTION_COUNT - 1) goToQuestion(currentQuestionIndex + 1);
       else if (e.key === 'ArrowLeft' && currentQuestionIndex > 0) goToQuestion(currentQuestionIndex - 1);
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const nav = target.closest<HTMLElement>('[data-goto]');
+      if (nav) {
+        const index = Number(nav.dataset.goto);
+        if (Number.isFinite(index)) goToQuestion(index);
+        return;
+      }
+      const action = target.closest<HTMLElement>('[data-exam-action]');
+      if (action && action.dataset.examAction === 'submit') submitExam();
     });
 
     window.goToQuestion = goToQuestion;

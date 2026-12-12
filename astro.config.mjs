@@ -20,6 +20,11 @@ export default defineConfig({
   ],
   devToolbar: { enabled: false },
   vite: {
+    build: {
+      // Keep every hoisted script in its own cacheable file instead of inlining
+      // small bundles into the HTML (better caching and CSP support).
+      assetsInlineLimit: 0,
+    },
     resolve: {
       alias: {
         '@components': new URL('./src/components/', import.meta.url).pathname,

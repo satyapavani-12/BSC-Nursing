@@ -186,7 +186,7 @@ const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
     <script type="application/ld+json" set:html={serialise(schemaGraph)} />
 
     <!-- Microsoft Clarity (non-critical analytics: loaded after the page is interactive) -->
-    <script type="text/javascript">
+    <script>
       (function (c, l, a, r, i) {
         function load() {
           c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -234,15 +234,19 @@ const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
     <CookieConsent />
     <ShareButton />
     {SITE.adsenseClient && (
-      <script is:inline define:vars={{ adsenseClient: SITE.adsenseClient }}>
+      <script>
         (function () {
           function loadAdSense() {
             if (document.querySelector('script[data-adsense-loader]')) return;
+            var meta = document.querySelector('meta[name="google-adsense-account"]');
+            var client = meta && meta.getAttribute('content');
+            if (!client) return;
             var script = document.createElement('script');
             script.async = true;
             script.crossOrigin = 'anonymous';
             script.src =
-              'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + adsenseClient;
+              'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
+              encodeURIComponent(client);
             script.setAttribute('data-adsense-loader', 'true');
             document.head.appendChild(script);
           }

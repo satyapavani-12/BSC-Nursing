@@ -78,7 +78,7 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
 
       <div class="result-actions" style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap">
         <a href="/mock-exams/" class="btn btn-ghost">← Back to Exams</a>
-        <button class="btn btn-brand" onclick="reviewAnswers()">Review Answers</button>
+        <button class="btn btn-brand" data-result-action="review">Review Answers</button>
         <a href={`/mock-exams/${examParam}/configure`} class="btn btn-ghost">Retake Test</a>
       </div>
 
@@ -89,7 +89,7 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
         </div>
         <div class="review-list" id="reviewList"></div>
         <div class="review-actions" style="margin-top:20px">
-          <button class="btn btn-ghost" onclick="hideReview()">Hide Review</button>
+          <button class="btn btn-ghost" data-result-action="hide">Hide Review</button>
         </div>
       </section>
     </section>
@@ -100,7 +100,7 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
       <a href="/mock-exams/" class="btn btn-brand">Start a Mock Test</a>
     </div>
 
-    <script is:inline>
+    <script>
       const result = JSON.parse(sessionStorage.getItem('mockExamResult') || 'null');
       if (!result) {
         document.getElementById('noResult').style.display = 'block';
@@ -177,6 +177,14 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
       function hideReview() {
         document.getElementById('reviewSection').style.display = 'none';
       }
+
+      document.querySelectorAll('[data-result-action]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const action = button.getAttribute('data-result-action');
+          if (action === 'review') reviewAnswers();
+          else if (action === 'hide') hideReview();
+        });
+      });
     </script>
 
     <style>

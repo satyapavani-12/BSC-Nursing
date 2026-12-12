@@ -1,0 +1,1 @@
+window.dataLayer=window.dataLayer||[];function e(){dataLayer.push(arguments)}e(`js`,new Date);

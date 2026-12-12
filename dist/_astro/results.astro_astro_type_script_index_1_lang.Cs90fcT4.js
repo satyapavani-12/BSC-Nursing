@@ -1,0 +1,12 @@
+var e=JSON.parse(sessionStorage.getItem(`mockExamResult`)||`null`);if(!e)document.getElementById(`noResult`).style.display=`block`;else{document.getElementById(`resultsHeader`).style.display=`block`,document.getElementById(`resultsContent`).style.display=`block`,document.getElementById(`scorePercentage`).textContent=e.percentage+`%`,document.getElementById(`statCorrect`).textContent=e.correct,document.getElementById(`statIncorrect`).textContent=e.incorrect,document.getElementById(`statUnattempted`).textContent=e.unattempted;let t=Math.floor(e.timeTakenSeconds/60),n=e.timeTakenSeconds%60;document.getElementById(`statTime`).textContent=t+` min `+n+` sec`;let r=document.getElementById(`gradeText`),i=e.percentage;i>=80?(r.textContent=`Excellent! Keep it up.`,r.style.color=`var(--brand-dark)`):i>=60?(r.textContent=`Good work. A little more practice.`,r.style.color=`var(--brand)`):i>=40?(r.textContent=`Fair. Review the weak areas.`,r.style.color=`var(--amber)`):(r.textContent=`Needs improvement. Keep studying.`,r.style.color=`var(--red)`);let a=JSON.parse(document.getElementById(`questions-data`).innerHTML),o=document.getElementById(`reviewList`);a.filter(t=>t.id in e.correctAnswers).forEach(t=>{let n=e.answers[t.id],r=n===t.correctAnswer,i=n!==void 0,a=document.createElement(`div`);a.className=`review-item `+(r?`correct-item`:i?`incorrect-item`:`unattempted-item`),a.innerHTML=`
+            <div class="review-header">
+              <span class="q-number">Q. ${t.question}</span>
+              <span class="review-status ${r?`correct`:i?`incorrect`:`unattempted`}">
+                ${r?`✓ Correct`:i?`✗ Incorrect`:`○ Unattempted`}
+              </span>
+            </div>
+            <div class="review-options">
+              ${t.options.map((e,r)=>{let i=r===t.correctAnswer,a=n===r,o=`review-option`;return i&&(o+=` correct`),a&&!i&&(o+=` incorrect`),`<div class="${o}">${String.fromCharCode(65+r)}. ${e}</div>`}).join(``)}
+            </div>
+            ${t.explanation?`<div class="review-explanation"><strong>Explanation:</strong> ${t.explanation}</div>`:``}
+          `,o.appendChild(a)})}function t(){document.getElementById(`reviewSection`).style.display=`block`,document.getElementById(`reviewSection`).scrollIntoView({behavior:`smooth`})}function n(){document.getElementById(`reviewSection`).style.display=`none`}document.querySelectorAll(`[data-result-action]`).forEach(e=>{e.addEventListener(`click`,()=>{let r=e.getAttribute(`data-result-action`);r===`review`?t():r===`hide`&&n()})});

@@ -122,7 +122,7 @@ const quizSchema = {
     </section>
   </div>
 
-  <script is:inline>
+  <script>
     document.getElementById('startBtn').addEventListener('click', () => {
       const btn = document.getElementById('startBtn');
       const qCount = document.querySelector('input[name="questionCount"]:checked')?.value || btn.dataset.defaultQuestions;
