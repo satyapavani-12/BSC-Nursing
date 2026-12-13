@@ -10,4 +10,4 @@ Disallow: /mock-exams/*/results/
 Disallow: /search-index.json
 
 # Sitemap
-Sitemap: https://thenursingprep.com/sitemap-index.xml
+Sitemap: https://thenursingprep.com/sitemap.xml

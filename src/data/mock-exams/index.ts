@@ -1,7 +1,7 @@
-import type { ExamConfig } from './types';
+import type { ExamConfig, MockQuestion } from './types';
 import { EXTRACTED_PDF_QUESTIONS } from './extracted_questions';
 
-export const MOCK_EXAMS: Record<string, any> = {
+export const MOCK_EXAMS: Record<string, ExamConfig> = {
   norcet: {
     id: 'norcet',
     name: 'NORCET',
@@ -34,11 +34,9 @@ export const MOCK_EXAMS: Record<string, any> = {
   },
 };
 
-export const EXAM_CONFIGS: Record<string, any> = MOCK_EXAMS;
-
 export const EXAM_IDS = Object.keys(MOCK_EXAMS);
 
-export function getExamConfig(examId: string): any | undefined {
+export function getExamConfig(examId: string): ExamConfig | undefined {
   return MOCK_EXAMS[examId];
 }
 
@@ -47,51 +45,8 @@ export function getQuestionCountOptions(totalQuestions: number): number[] {
   return options.filter((n) => n <= totalQuestions && n <= 50);
 }
 
-export function getQuestionsForExam(examId: string, count: number, shuffle = true): any[] {
-  const pdfPool = EXTRACTED_PDF_QUESTIONS.filter(
-    (q: any) => q.source.startsWith('pdf_') && q.correctAnswer !== -1
-  );
-  const chapterPool = EXTRACTED_PDF_QUESTIONS.filter(
-    (q: any) => q.source.startsWith('chapter_') && q.correctAnswer !== -1
-  );
-
-  // 70% from PDF (previous year questions), 30% from chapter questions
-  const pdfTake = Math.ceil(count * 0.7);
-  const chapterTake = count - pdfTake;
-
-  const pdfAvailable = Math.min(pdfTake, pdfPool.length);
-  const chapterAvailable = Math.min(chapterTake, chapterPool.length);
-
-  let pdfSelected = [...pdfPool];
-  let chapterSelected = [...chapterPool];
-
-  if (shuffle) {
-    pdfSelected = pdfSelected.sort(() => Math.random() - 0.5);
-    chapterSelected = chapterSelected.sort(() => Math.random() - 0.5);
-  }
-
-  const result = [...pdfSelected.slice(0, pdfAvailable), ...chapterSelected.slice(0, chapterAvailable)];
-
-  if (shuffle) {
-    return result.sort(() => Math.random() - 0.5);
-  }
-  return result;
-}
-
-export function getAvailableQuestionCount(examId: string): number {
+export function getAvailableQuestionCount(_examId: string): number {
   return EXTRACTED_PDF_QUESTIONS.filter(
-    (q: any) => q.correctAnswer !== -1
-  ).length;
-}
-
-export function getPDFQuestionCount(): number {
-  return EXTRACTED_PDF_QUESTIONS.filter(
-    (q: any) => q.source.startsWith('pdf_') && q.correctAnswer !== -1
-  ).length;
-}
-
-export function getChapterQuestionCount(): number {
-  return EXTRACTED_PDF_QUESTIONS.filter(
-    (q: any) => q.source.startsWith('chapter_') && q.correctAnswer !== -1
+    (q: MockQuestion) => q.correctAnswer !== -1,
   ).length;
 }

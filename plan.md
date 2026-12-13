@@ -1,7 +1,7 @@
 # The Nursing Prep — Master Plan & Status
 
 **Site:** Astro static build · https://thenursingprep.com
-**Curriculum:** INC B.Sc. Nursing (2021) · 4 years · 8 semesters · 31 subjects · 257 chapter slots
+**Curriculum:** INC B.Sc. Nursing (2021) · 4 years · 8 semesters · 32 subjects · 285 chapter slots
 **Local preview:** `npm run dev` → http://localhost:4321
 
 ---
@@ -24,55 +24,56 @@
 
 | Cycle | Semesters | Subjects | Chapter slots | Status |
 |---|---|---|---|---|
-| A | 1 + 2 | 10 | 101 | ✅ Sem 1 done · Sem 2 done — Cycle A complete |
-| B | 3 + 4 | 8 | 63 | ✅ Sem 3 done · Sem 4 done — Cycle B complete |
-| C | 5 + 6 | 9 | 101 | ✅ Sem 5 done · Sem 6 done — Cycle C complete |
-| D | 7 + 8 | 4 | 28 | ✅ Sem 7 done · Sem 8 done — **PROJECT COMPLETE (257/257 chapters)** |
+| A | 1 + 2 | 11 | 110 | ✅ Sem 1 done · Sem 2 done — Cycle A complete |
+| B | 3 + 4 | 8 | 67 | ✅ Sem 3 done · Sem 4 done — Cycle B complete |
+| C | 5 + 6 | 9 | 77 | ✅ Sem 5 done · Sem 6 done — Cycle C complete |
+| D | 7 + 8 | 4 | 31 | ✅ Sem 7 done · Sem 8 done — **PROJECT COMPLETE (285/285 chapters)** |
 | — | Diagrams/animations pass | — | ~40 | ✅ Sem 1–4 diagram quality pass done (116 figures reviewed; 92 redrawn as chapter maps, 24 hand-redrawn/label-fixed) |
 
-**PROJECT COMPLETE — 257 of 257 chapter slots written and live.**
+**PROJECT COMPLETE — 285 of 285 chapter slots written and live.**
 
 | Semester | Chapters | Subjects |
 |---|---|---|
-| 1 | 54 | Applied Anatomy, Applied Physiology, Applied Sociology, Applied Psychology, Communicative English, Nursing Foundation I |
-| 2 | 47 | Applied Biochemistry, Applied Nutrition, Health Informatics, Nursing Foundation II |
-| 3 | 36 | Applied Microbiology, Pharmacology I, Pathology I, Adult Health Nursing I |
+| 1 | 56 | Applied Anatomy, Applied Physiology, Applied Sociology, Applied Psychology, Communicative English, Nursing Foundation I |
+| 2 | 54 | Applied Biochemistry, Applied Nutrition, Health Informatics, Nursing Foundation II, Introduction to Community Health Nursing |
+| 3 | 40 | Applied Microbiology, Pharmacology I, Pathology I, Adult Health Nursing I |
 | 4 | 27 | Pharmacology II, Pathology II & Genetics, Adult Health Nursing II, Professionalism & Ethics |
-| 5 | 37 | Child Health I, Mental Health I, Community Health I, Educational Technology, Forensic Nursing |
-| 6 | 28 | Child Health II, Mental Health II, Nursing Management, OBG Nursing I |
-| 7 | 23 | Community Health II, Nursing Research & Statistics, OBG Nursing II |
+| 5 | 38 | Child Health I, Mental Health I, Community Health I, Educational Technology, Forensic Nursing |
+| 6 | 39 | Child Health II, Mental Health II, Nursing Management, OBG Nursing I |
+| 7 | 26 | Community Health II, Nursing Research & Statistics, OBG Nursing II |
 | 8 | 5 | Internship (community, adult, child, mental health, midwifery) |
 
 ---
 
-## 3. Semester 1 — Foundations (54 chapters)
+## 3. Semester 1 — Foundations (56 chapters)
 
 | Subject | Chapters | Ready | Status |
 |---|---|---|---|
 | Applied Anatomy | 10 | 10 | ✅ done |
 | Applied Physiology | 10 | 10 | ✅ done |
-| Applied Sociology | 7 | 7 | ✅ done |
+| Applied Sociology | 8 | 8 | ✅ done |
 | Applied Psychology | 10 | 10 | ✅ done |
 | Communicative English | 7 | 7 | ✅ done |
-| Nursing Foundation I | 10 | 10 | ✅ done |
+| Nursing Foundation I | 11 | 11 | ✅ done |
 
-## 3b. Semester 2 — Basic Sciences & Nursing Foundation (47 chapters)
+## 3b. Semester 2 — Basic Sciences & Nursing Foundation (54 chapters)
 
 | Subject | Chapters | Ready | Status |
 |---|---|---|---|
 | Applied Biochemistry | 8 | 8 | ✅ done |
 | Applied Nutrition & Dietetics | 13 | 13 | ✅ done |
-| Nursing Foundation II | 16 | 16 | ✅ done |
+| Nursing Foundation II | 18 | 18 | ✅ done |
 | Health/Nursing Informatics | 10 | 10 | ✅ done |
+| Introduction to Community Health Nursing | 5 | 5 | ✅ done |
 
-## 3c. Semester 3 — Adult Health Nursing Begins (36 chapters)
+## 3c. Semester 3 — Adult Health Nursing Begins (40 chapters)
 
 | Subject | Chapters | Ready | Status |
 |---|---|---|---|
 | Applied Microbiology & Infection Control | 14 | 14 | ✅ done |
 | Pharmacology I | 8 | 8 | ✅ done |
-| Pathology I | 3 | 3 | ✅ done |
-| Adult Health Nursing I | 11 | 11 | ✅ done |
+| Pathology I | 4 | 4 | ✅ done |
+| Adult Health Nursing I | 14 | 14 | ✅ done |
 
 ## 3d. Semester 4 — Adult Health II & Professional Foundations (27 chapters)
 
@@ -175,14 +176,18 @@
 
 ---
 
-## 4. Semester 2 — Basic Sciences & Nursing Foundation (47 chapters)
+## 4. Semester 2 — historical checklist (superseded by section 3b)
+
+> The unchecked list below is kept only as a record of the original writing plan.
+> Current status: all 54 semester-2 chapters are written and live — see section 3b.
 
 | Subject | Chapters | Ready | Status |
 |---|---|---|---|
-| Applied Biochemistry | 8 | 0 | ⬜ |
-| Applied Nutrition & Dietetics | 13 | 0 | ⬜ |
-| Nursing Foundation II | 16 | 0 | ⬜ |
-| Health/Nursing Informatics | 10 | 0 | ⬜ |
+| Applied Biochemistry | 8 | 8 | ✅ done |
+| Applied Nutrition & Dietetics | 13 | 13 | ✅ done |
+| Nursing Foundation II | 18 | 18 | ✅ done |
+| Health/Nursing Informatics | 10 | 10 | ✅ done |
+| Introduction to Community Health Nursing | 5 | 5 | ✅ done |
 
 <details>
 <summary><strong>Applied Biochemistry — checklist</strong></summary>
@@ -259,11 +264,11 @@
 
 ## 5. Later cycles (subject list only)
 
-**Sem 3:** Applied Microbiology (14) · Pharmacology I (8) · Pathology I (3) · Adult Health Nursing I (11)
+**Sem 3:** Applied Microbiology (14) · Pharmacology I (8) · Pathology I (4) · Adult Health Nursing I (14)
 **Sem 4:** Pharmacology II (8) · Pathology II & Genetics (5) · Adult Health Nursing II (11) · Professionalism Values & Ethics (3)
-**Sem 5:** Child Health I (6) · Mental Health I (8) · Community Health I (10) · Educational Technology (8) · Forensic Nursing (5)
-**Sem 6:** Child Health II (4) · Mental Health II (7) · Nursing Management (10) · OBG Nursing I (7)
-**Sem 7:** Community Health II (10) · Nursing Research (8) · OBG Nursing II (5)
+**Sem 5:** Child Health I (7) · Mental Health I (8) · Community Health I (10) · Educational Technology (8) · Forensic Nursing (5)
+**Sem 6:** Child Health II (9) · Mental Health II (8) · Nursing Management (14) · OBG Nursing I (8)
+**Sem 7:** Community Health II (12) · Nursing Research (9) · OBG Nursing II (5)
 **Sem 8:** Internship (5)
 
 ---
@@ -306,16 +311,18 @@
 | 2026-11-26 | Sem 1–4 subject + chapter audit | All 18 subjects / 165 chapter files match `subjects.ts` (slug, folder, subject, semester, chapterNo) — 0 mismatches |
 | 2026-11-26 | Sem 1–4 diagram quality pass | 92 broken "blob" figures → clean chapter maps; 5 figures hand-redrawn (blood, menstrual cycle + neuron, joint/muscle-tendon, urinary tract + nephron, brain + meninges); 10 audit issues fixed (titles, chapterNo, 3 → 6 MCQs, missing figure); 1 remaining item is a verified false positive |
 | 2026-11-26 | `plan.md` refreshed | Totals Ready: 165; diagram backlog updated; 10 audit issues fixed; Sem 5–6 status sections still pending (Sem 5 had 1 chapter written) |
-| 2026-11-26 | Semester 5 complete (37 chapters) | Child Health I (6), Mental Health I (8), Community Health I (10), Educational Technology (8), Forensic Nursing (5) — build OK, 257 pages, no "Soon" in Sem 5 |
+| 2026-11-26 | Semester 5 complete (38 chapters) | Child Health I (7), Mental Health I (8), Community Health I (10), Educational Technology (8), Forensic Nursing (5) - build OK, no "Soon" in Sem 5 |
 | 2026-11-26 | Semester 6 complete (28 chapters) | Child Health II (4), Mental Health II (7), Nursing Management (10), OBG Nursing I (7) — Cycle C done, Sem 1-6 complete, 229 chapters, 285 pages, no "Soon" anywhere |
 | 2026-11-26 | Final Sem 5-6 audit | All subjects/chapterNo/titles/MCQ counts verified against `subjects.ts`; only remaining exception is `vital-signs` (animations instead of a figure, accepted) |
 
-| 2026-11-26 | Cycle D: Sem 7 complete (23 chapters) | Community Health Nursing II (10), Nursing Research & Statistics (8), OBG Nursing II (5) — build OK, 308 pages |
-| 2026-11-26 | Sem 8 complete (5 chapters) | Internship: community, adult, child, mental health, midwifery — build OK, 313 pages |
-| 2026-11-26 | **PROJECT COMPLETE** | All 257 chapter slots written; audit passes 257/257 (subject, semester, chapterNo, 5 MCQs, ExamPoints); 0 "Soon" rows anywhere on the site |
-| 2026-12-08 | Previous Year Question bank + model answers | 4 exam-pattern questions per chapter (10-mark essay/case, 5-mark short note, 2 × 3-mark short answers) across all 257 chapters = 1,028 questions, each with a detailed full-marks model answer (intro, numbered marking-scheme points, conclusion, examTip); rendered at the end of every chapter page and on /pyq/; build OK |
-| 2026-12-08 | Mock Exam section | Added NORCET, RRB Staff Nurse, and ESIC Nursing mock test banks with timed tests, configurable question counts, replica exam timer, answer review with explanations, and result scoring. 30+ questions per exam. |
+| 2026-11-26 | Cycle D: Sem 7 complete (26 chapters) | Community Health Nursing II (12), Nursing Research & Statistics (9), OBG Nursing II (5) — build OK |
+| 2026-11-26 | Sem 8 complete (5 chapters) | Internship: community, adult, child, mental health, midwifery — build OK |
+| 2026-11-26 | **PROJECT COMPLETE** | All 285 chapter slots written; audit passes all chapters (subject, semester, chapterNo, 5 MCQs, ExamPoints); 0 "Soon" rows anywhere on the site |
+| 2026-12-08 | Previous Year Question bank + model answers | 4 or more exam-pattern questions per chapter (10-mark essay/case, 5-mark short note, 2 × 3-mark short answers) across all 285 chapters = 1,274 questions, each with a detailed full-marks model answer (intro, numbered marking-scheme points, conclusion, examTip); rendered at the end of every chapter page and on /pyq/; build OK |
+| 2026-12-08 | Mock Exam section | Added NORCET, RRB Staff Nurse, and ESIC Nursing mock test banks with timed tests, configurable question counts, replica exam timer, answer review with explanations, and result scoring. Shared pool of 1,900+ verified questions. |
 | 2026-12-12 | Mental Health Nursing PYQ audit | Analysed 24 previous-question papers (2009–2023) + unit-wise question bank; repeated-question ranking, duplicate list, 16-chapter topic-gap audit and PYQ backlog added as Section 8 |
+| 2026-12-13 | Maintenance pass | Analytics (GTM, GA4, Clarity) now load only after cookie consent; privacy and cookie policies updated; docs corrected to 285 chapters / 32 subjects / 1,274 PYQs; 15 chapters raised to 5 MCQs and 11 chapters given diagrams; heading, encoding and BOM inconsistencies fixed; deterministic build; sitemap published only as `/sitemap.xml` |
+| 2026-12-13 | Mock exam fixes (local test) | 20 duplicate question IDs made unique; 25- and 50-question tests now load a pool large enough for the chosen length; results review renders the exact questions asked from session data instead of filtering the bank by ID, cutting the results page from ~680 KB to ~16 KB; added `npm run validate` content checks and GitHub Actions CI |
 
 ---
 

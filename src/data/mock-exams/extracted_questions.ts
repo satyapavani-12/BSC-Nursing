@@ -182,7 +182,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9"
   },
   {
-    id: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9_q3",
+    id: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9_q3_2",
     question: "mEq/L. What is the most appropriate initial management for this patient?",
     options: ["Administer 3% hypertonic saline", "Initiate intravenous 5% dextrose in water (D5W)", "Begin intravenous 0.9% normal saline with potassium chloride supplementation", "Restrict fluid intake"],
     correctAnswer: 2,
@@ -222,7 +222,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9"
   },
   {
-    id: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9_q9",
+    id: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9_q9_2",
     question: "Ligamentum flavum Previous Year Papers",
     options: ["1, 4, 2, 6, 5, 9, 8, 7, 3", "6, 5, 3, 1, 4, 8, 7, 2, 9", "9, 7, 8, 5, 6, 1, 3, 4, 2", "1, 6, 3, 4, 9, 2, 7, 8, 5"],
     correctAnswer: 1,
@@ -412,7 +412,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9"
   },
   {
-    id: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9_q12",
+    id: "pdf_262143a9-36d2-4bc3-9e60-4ebe4673c6a9_q12_2",
     question: "5 gm. According to the Anemia Mukt Bharat program, which of the following nursing interventions is most appropriate by the on duty nursing officer?",
     options: ["This is normal hemoglobin, no need for any intervention", "Advice for 60 mg elemental iron and 500 mcg folic acid- daily 1 tablet", "Advice for 100 mg elemental iron and 500 mcg folic acid- daily 1 tablet", "Advice for 60 mg elemental iron and 500 mcg folic acid- daily 2 tablets"],
     correctAnswer: 0,
@@ -942,7 +942,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107"
   },
   {
-    id: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107_q3",
+    id: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107_q3_2",
     question: "Nursing the patient different strategies or alternatives for changing their drinking behaviour?",
     options: ["Motivation", "Modification", "Menu", "Monitoring"],
     correctAnswer: 2,
@@ -952,7 +952,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107"
   },
   {
-    id: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107_q29",
+    id: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107_q29_2",
     question: "A patient develops hypertension, bradycardia, and irregular respirations following trauma. What should the nurse do next?",
     options: ["Administer a rapid intravenous fluid bolus", "Give a sedative and reassess after 30 minutes", "Initiate measures to reduce increased intracranial pressure", "Administer an antihypertensive to reduce blood pressure"],
     correctAnswer: -1,
@@ -1022,7 +1022,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107"
   },
   {
-    id: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107_q4",
+    id: "pdf_3efa6d20-83a2-42b1-8e00-2fced1051107_q4_2",
     question: "Nursing A chest X-ray shows a characteristic \u201cfigure-of- eight\u201d or \u201csnowman\u201d appearance. Which congenital heart defect is classically associated with this finding?",
     options: ["Tetralogy of Fallot", "Ebstein\u2019s anomaly", "Transposition of the great arterie", "Total anomalous pulmonary venous connection (TAPVC)"],
     correctAnswer: 0,
@@ -1652,7 +1652,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q1",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q1_2",
     question: "Nursing Identification of a placental abnormality:",
     options: ["Circumvallate placenta", "Succenturiate placenta", "Bilobed placenta", "Battledore placenta"],
     correctAnswer: 2,
@@ -1912,7 +1912,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q4",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q4_2",
     question: "Nursing the nurse expect?",
     options: ["Blood pressure is higher in the lower limbs than in the upper limbs", "Blood pressure is higher in the upper limbs than in the lower limbs", "Equal blood pressure in upper and lower limbs with bradycardia", "Lower-limb hypertension"],
     correctAnswer: 2,
@@ -2012,7 +2012,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q5",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q5_2",
     question: "Nursing gastroesophageal reflux disease (GERD) requires surgical intervention. Which procedure is commonly performed?",
     options: ["Nissen fundoplication", "Heller myotomy", "Appendectomy", "Cholecystectomy"],
     correctAnswer: 1,
@@ -2312,7 +2312,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q15",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q15_2",
     question: "during the year. Of these women, 5,000 are married women of reproductive age who give birth to 500 live births during the same year. Calculate the general fertility rate (GFR) and general marital fertility rate (GMFR), respectively.",
     options: ["GFR = 30 per 1,000; GMFR = 100 per 1,000", "GFR = 30 per 1,000; GMFR = 50 per 1,000", "GFR = 40 per 1,000; GMFR = 100 per 1,000", "GFR = 40 per 1,000; GMFR = 50 per 1,000"],
     correctAnswer: -1,
@@ -2482,7 +2482,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q11",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q11_2",
     question: "Nursing prescribed potassium chloride and insulin. Which treatment should be initiated first?",
     options: ["Administer potassium chloride first and delay insulin until potassium is corrected to a safe level.", "Administer insulin and potassium chloride simultaneously regardless of the potassium level.", "Administer insulin first to lower blood glucose as rapidly as possible.", "Withhold both treatments until an oral glucose tolerance test is completed."],
     correctAnswer: 0,
@@ -2492,7 +2492,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q95",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q95_2",
     question: "A pregnant woman is prescribed a beta- adrenergic agonist to suppress preterm uterine contractions. In which patient should the nurse be particularly concerned about the prescription?",
     options: ["A woman with significant cardiovascular disease", "A woman with well-controlled asthma", "A woman with uncomplicated hypothyroidism", "A woman with seasonal allergic rhinitis"],
     correctAnswer: -1,
@@ -2562,7 +2562,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q12",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q12_2",
     question: "Nursing carditis, chorea, erythema marginatum, or subcutaneous nodules. Which interpretation is most appropriate?",
     options: ["Acute rheumatic fever is confirmed because all three findings are major criteria.", "The available findings are insufficient to establish acute rheumatic fever because no major criterion is present.", "Acute rheumatic fever is confirmed because one major criterion and two minor criteria are present.", "Acute rheumatic fever is excluded because a previous streptococcal infection is irrelevant."],
     correctAnswer: -1,
@@ -2632,7 +2632,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q13",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q13_2",
     question: "Nursing checks for disconnection, circuit leakage, inadequate endotracheal cuff inflation, and tube displacement, but finds no obvious cause. What is the most appropriate immediate action if effective ventilation cannot be assured?",
     options: ["Disconnect the patient from the ventilator and provide manual ventilation with an appropriate resuscitation bag while urgently escalating care.", "Increase the ventilator's pressure setting without reassessing the patient.", "Perform endotracheal suctioning regardless of the assessment findings.", "Continue ventilation and observe until the next routine assessment."],
     correctAnswer: -1,
@@ -2742,7 +2742,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7"
   },
   {
-    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q14",
+    id: "pdf_6bfd1f5e-ae66-4146-beaf-a4c0fb0bbca7_q14_2",
     question: "Nursing to Tanner staging, what is the correct sequence of pubertal events in girls?",
     options: ["Pubarche \u2013 Thelarche \u2013 Growth spurt \u2013 Menarche", "Thelarche \u2013 Pubarche \u2013 Growth spurt \u2013 Menarche", "Growth spurt \u2013 Thelarche \u2013 Pubarche \u2013 Menarche", "Thelarche \u2013 Growth spurt \u2013 Pubarche \u2013 Menarche"],
     correctAnswer: -1,
@@ -3772,7 +3772,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f"
   },
   {
-    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q5",
+    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q5_2",
     question: "days later he has developed skin necrosis platelet drop from 220000/mm3 to 20000/mm3 what will be the immediate nursing management",
     options: ["Wait and watch", "Platelet transfusion", "Continue", "Stop all heparin product and inform surgeon"],
     correctAnswer: 1,
@@ -3842,7 +3842,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f"
   },
   {
-    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q80",
+    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q80_2",
     question: "You have been called to assess log rolling. What does log rolling mean?",
     options: ["To maintain spinal alignment and airway protection", "Hemorrhage control", "Spinal rigid board", "Pelvic stabilization"],
     correctAnswer: -1,
@@ -3872,7 +3872,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f"
   },
   {
-    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q83",
+    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q83_2",
     question: "A patient with pneumonia requires nasogastric suctioning. Arrange a sequence of suctioning in proper nursing order? A. Sitting position B. Give o2 with face mask C. Perform suctioning D. Place the suction in trachea",
     options: ["BCAD", "CDAB", "DABC", "BADC"],
     correctAnswer: -1,
@@ -4062,7 +4062,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f"
   },
   {
-    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q9",
+    id: "pdf_8c6773a9-75ab-40e5-9c0d-43b64d9c6b4f_q9_2",
     question: "Nursing patterns associated with a decrease in fetal heart rate. Which type of deceleration is indicated?",
     options: ["Early deceleration with cord compression", "Variable deceleration", "Late deceleration", "Acceleration"],
     correctAnswer: 2,
@@ -5762,7 +5762,7 @@ export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
     source: "pdf_ee93de46-1abd-4603-a26b-411e4d46105a"
   },
   {
-    id: "pdf_ee93de46-1abd-4603-a26b-411e4d46105a_q12",
+    id: "pdf_ee93de46-1abd-4603-a26b-411e4d46105a_q12_2",
     question: "many units will the patient receive per hour?",
     options: ["600 units/hr", "900 units/hr", "800 units/hr", "1100 units/hr"],
     correctAnswer: -1,

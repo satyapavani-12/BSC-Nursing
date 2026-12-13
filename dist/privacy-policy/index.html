@@ -18,7 +18,7 @@
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
     <meta name="theme-color" content="#0c6b60">
     <meta name="format-detection" content="telephone=no">
 
@@ -45,16 +45,58 @@
 
     
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thenursingprep.com/#organization","name":"The Nursing Prep","legalName":"The Nursing Prep","url":"https://thenursingprep.com","logo":{"@type":"ImageObject","url":"https://thenursingprep.com/icon-512x512.png","width":512,"height":512},"description":"Free nursing tutorials, exam-focused B.Sc. Nursing notes and free nursing mock tests for NORCET, RRB and ESIC.","email":"hello@thenursingprep.com","foundingDate":"2026","sameAs":[]},{"@type":"WebSite","@id":"https://thenursingprep.com/#website","url":"https://thenursingprep.com","name":"The Nursing Prep","description":"Free nursing tutorials, exam-focused B.Sc. Nursing notes and free nursing mock tests for NORCET, RRB and ESIC.","inLanguage":"en-IN","publisher":{"@id":"https://thenursingprep.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thenursingprep.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://thenursingprep.com/privacy-policy/#webpage","url":"https://thenursingprep.com/privacy-policy/","name":"Privacy Policy - The Nursing Prep","description":"How The Nursing Prep handles personal data, cookies and advertising. Read our privacy policy, including Google AdSense and your data rights.","isPartOf":{"@id":"https://thenursingprep.com/#website"},"inLanguage":"en-IN"}]}</script><!-- Microsoft Clarity (non-critical analytics: loaded after the page is interactive) -->
-    <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.dx--YI1P.js" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thenursingprep.com/#organization","name":"The Nursing Prep","legalName":"The Nursing Prep","url":"https://thenursingprep.com","logo":{"@type":"ImageObject","url":"https://thenursingprep.com/icon-512x512.png","width":512,"height":512},"description":"Free nursing tutorials, exam-focused B.Sc. Nursing notes and free nursing mock tests for NORCET, RRB and ESIC.","email":"hello@thenursingprep.com","foundingDate":"2026","contactPoint":{"@type":"ContactPoint","contactType":"Customer support","email":"hello@thenursingprep.com","url":"https://thenursingprep.com/contact/","availableLanguage":["en","hi"]},"sameAs":["mailto:hello@thenursingprep.com"]},{"@type":"WebSite","@id":"https://thenursingprep.com/#website","url":"https://thenursingprep.com","name":"The Nursing Prep","description":"Free nursing tutorials, exam-focused B.Sc. Nursing notes and free nursing mock tests for NORCET, RRB and ESIC.","inLanguage":"en-IN","publisher":{"@id":"https://thenursingprep.com/#organization"},"sameAs":["mailto:hello@thenursingprep.com"],"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thenursingprep.com/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://thenursingprep.com/privacy-policy/#webpage","url":"https://thenursingprep.com/privacy-policy/","name":"Privacy Policy - The Nursing Prep","description":"How The Nursing Prep handles personal data, cookies and advertising. Read our privacy policy, including Google AdSense and your data rights.","isPartOf":{"@id":"https://thenursingprep.com/#website"},"inLanguage":"en-IN"}]}</script><!--
+      Analytics (Google Tag Manager, Google Analytics 4 and Microsoft Clarity) are
+      non-essential. Nothing is loaded until the visitor accepts in the cookie
+      banner, keeping the page consistent with the Privacy and Cookie policies.
+    -->
+    <script>
+      (function () {
+        var GTM_ID = 'GTM-5R4KLBX3';
+        var GA_ID = 'G-8E1TSL0MWE';
+        var CLARITY_ID = 'zqaxn6tdr4';
+        var loaded = false;
 
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8E1TSL0MWE"></script>
-    <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.CW4al7E_.js" defer></script>
+        function addScript(src) {
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = src;
+          document.head.appendChild(script);
+        }
 
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R4KLBX3"></script>
-    <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_2_lang.DMJE2BPz.js" defer></script>
+        function loadAnalytics() {
+          if (loaded) return;
+          loaded = true;
+
+          // Google Tag Manager
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          addScript('https://www.googletagmanager.com/gtm.js?id=' + GTM_ID);
+
+          // Google Analytics 4 (gtag.js)
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', GA_ID);
+          addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+
+          // Microsoft Clarity
+          (window.clarity = window.clarity || function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          });
+          addScript('https://www.clarity.ms/tag/' + CLARITY_ID);
+        }
+
+        try {
+          if (localStorage.getItem('tnp-cookie-consent') === 'accepted') loadAnalytics();
+        } catch (error) {
+          /* Ignore storage errors. */
+        }
+
+        window.addEventListener('tnp:consent', function (event) {
+          if (event.detail === 'accepted') loadAnalytics();
+        });
+      })();
+    </script>
   <link rel="stylesheet" href="/_astro/BaseLayout.D5Y6G1Pp.css"></head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -112,7 +154,7 @@
         </span>
         <h1>Privacy Policy</h1>
         <p class="lede">This policy explains what information The Nursing Prep collects, why, and how you can control it.</p>
-        <p class="legal-meta">Effective date: 9 December 2026 · Last updated: 9 December 2026</p>
+        <p class="legal-meta">Effective date: 9 December 2026 · Last updated: 13 December 2026</p>
       </header>
 
       <div class="prose">
@@ -142,13 +184,20 @@
             under the key <code>tnp-cookie-consent</code>. Mock test answers and results are kept in your
             browser’s session storage and are not sent to us.
           </li>
+          <li>
+            <strong>Analytics information (only with consent).</strong> If you accept non-essential cookies,
+            our analytics providers may collect aggregated usage data such as pages viewed, approximate
+            location (country or city level), device and browser type, referring page, and interactions with
+            page elements. We use this only to understand how the site is used and to improve it.
+          </li>
         </ul>
 
         <h2>3. Cookies and similar technologies</h2>
         <p>
           Cookies are small text files stored by your browser. We use essential storage to remember your
-          cookie choice. If advertising or analytics is enabled in future, those providers may also set
-          cookies. For a full explanation, read our <a href="/cookie-policy/">Cookie Policy</a>.
+          cookie choice. Non-essential analytics and advertising scripts are loaded only after you choose
+          “Accept all”; they stay off when you choose “Reject non-essential” or before you make a choice.
+          For a full explanation, read our <a href="/cookie-policy/">Cookie Policy</a>.
         </p>
 
         <h2>4. Advertising and Google AdSense</h2>
@@ -182,8 +231,18 @@
 
         <h2>5. Analytics</h2>
         <p>
-          We do not currently use third-party analytics that profile individual visitors. If we add analytics
-          in future, we will update this policy and, where required, ask for consent first.
+          When you accept non-essential cookies, we use Google Analytics 4 to measure page views and
+          aggregated traffic, and Microsoft Clarity to understand how pages are used through heatmaps and
+          session replays. Both are loaded through Google Tag Manager. Clarity session replays are
+          configured to mask sensitive input, and we do not use these tools to identify you personally or
+          to build advertising profiles.
+        </p>
+        <p>
+          These tools may set first-party cookies such as <code>_ga</code>, <code>_gid</code>,
+          <code>_clck</code> and <code>_clsk</code>. They are not loaded at all if you reject
+          non-essential cookies or before you make a choice. You can withdraw consent at any time using the
+          “Cookie settings” link in the footer; you can also delete existing cookies in your browser
+          settings. Withdrawing consent stops future loading but does not remove cookies already stored.
         </p>
 
         <h2>6. How we use information</h2>
@@ -204,9 +263,9 @@
         <h2>8. Sharing information</h2>
         <p>
           We do not sell your personal information. We may share limited information with service providers
-          that help us run the site (for example, hosting and email providers), with advertising partners only
-          as described above, or when required by law. These providers are expected to protect the information
-          they process.
+          that help us run the site (for example, hosting and email providers, Google for analytics and tag
+          management, and Microsoft for Clarity), with advertising partners only as described above, or when
+          required by law. These providers are expected to protect the information they process.
         </p>
 
         <h2>9. Data retention and security</h2>
@@ -311,8 +370,9 @@
   <div class="cookie-inner">
     <p>
       <strong>Cookies and privacy.</strong>
-      We use essential storage to remember this choice. If advertising is enabled in future, Google
-      and its partners may use cookies to show relevant ads. Read our
+      We use essential storage to remember this choice. If you accept, we also load analytics
+      (Google Analytics and Microsoft Clarity) and any advertising cookies, which help us improve
+      the site and keep it free. Read our
       <a href="/privacy-policy/">Privacy Policy</a> and <a href="/cookie-policy/">Cookie Policy</a>.
     </p>
     <div class="cookie-actions">
@@ -333,6 +393,6 @@
 
 <script type="module" src="/_astro/ShareButton.astro_astro_type_script_index_0_lang.DnKHpHJ5.js" defer></script>
     
-    <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_4_lang.jQLrd_oS.js" defer></script>
+    <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_1_lang.jQLrd_oS.js" defer></script>
   </body>
 </html>

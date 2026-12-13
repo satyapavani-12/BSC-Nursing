@@ -22,6 +22,34 @@ import { Callout, ExamPoints, Figure, MCQ } from '../../../../components/mdx';
 
 The Safe Delivery App is a clinical decision-support tool that guides skilled birth attendants through normal and complicated childbirth. It covers normal delivery, active management of the third stage, newborn resuscitation, and when to refer — helping nurses and midwives deliver safe care in any setting.
 
+<Figure caption="Partograph: cervical dilatation plotted against time. Crossing the alert line prompts reassessment; crossing the action line requires active management or referral.">
+  <svg viewBox="0 0 640 260" role="img" aria-label="Partograph with alert and action lines">
+    <rect x="10" y="10" width="620" height="240" rx="14" fill="#fbfdfc" stroke="#d9e6e2" />
+    <text x="30" y="40" font-size="15" font-weight="700" fill="#12211d">Partograph — dilatation over time</text>
+
+    <line x1="70" y1="200" x2="600" y2="200" stroke="#7c8b87" stroke-width="2" />
+    <line x1="70" y1="200" x2="70" y2="62" stroke="#7c8b87" stroke-width="2" />
+    <text x="300" y="228" text-anchor="middle" font-size="11" fill="#556">time in labour (hours)</text>
+    <text x="30" y="140" transform="rotate(-90 30 140)" text-anchor="middle" font-size="11" fill="#556">dilatation (cm)</text>
+
+    <line x1="110" y1="180" x2="350" y2="82" stroke="#b7791f" stroke-width="2.5" stroke-dasharray="6 4" />
+    <text x="360" y="82" font-size="10" font-weight="700" fill="#8a5a14">alert line</text>
+
+    <line x1="170" y1="200" x2="410" y2="102" stroke="#a92c22" stroke-width="2.5" stroke-dasharray="6 4" />
+    <text x="420" y="104" font-size="10" font-weight="700" fill="#a92c22">action line</text>
+
+    <polyline points="110,192 170,170 230,138 290,108 330,92" fill="none" stroke="#0c6b60" stroke-width="3" />
+    <circle cx="110" cy="192" r="4" fill="#0c6b60" />
+    <circle cx="170" cy="170" r="4" fill="#0c6b60" />
+    <circle cx="230" cy="138" r="4" fill="#0c6b60" />
+    <circle cx="290" cy="108" r="4" fill="#0c6b60" />
+    <circle cx="330" cy="92" r="4" fill="#0c6b60" />
+
+    <text x="450" y="152" font-size="10" fill="#556">plot every 30 minutes</text>
+    <text x="450" y="168" font-size="10" fill="#556">in active labour</text>
+  </svg>
+</Figure>
+
 ## Stages of labour
 
 <ExamPoints
@@ -121,8 +149,7 @@ The Safe Delivery App is a clinical decision-support tool that guides skilled bi
 **Refer immediately for:** heavy bleeding (>500 mL), convulsions, severe headache/visual changes, foul discharge, baby not crying or breathing, severe prematurity.
 </Callout>
 
-## Quick review
-
+## 60-second revision
 <MCQ
   q="What is the first drug given in AMTSL?"
   options={['Oxytocin 10 IU IM', 'Ergometrine', 'Misoprostol', 'None']}
@@ -138,6 +165,17 @@ The Safe Delivery App is a clinical decision-support tool that guides skilled bi
   options={['After 24 hours', 'Within 1 hour', 'After placenta delivery', 'After 6 hours']}
   answer={1}
   explain="Initiate breastfeeding within the first hour of birth for bonding and colostrum."/>
+
+<MCQ
+  q="Which action is part of active management of the third stage of labour?"
+  options={['Give oxytocin 10 IU IM after birth', 'Wait 30 minutes before any action', 'Pull the cord before the baby is born', 'Massage the fundus before delivery']}
+  answer={0}
+  explain="AMTSL includes a uterotonic such as oxytocin 10 IU IM within one minute of birth, controlled cord traction and uterine massage."/>
+<MCQ
+  q="What does crossing the action line on a partograph indicate?"
+  options={['Labour is normal', 'Active management or referral is needed', 'The baby has already been born', 'No action is required']}
+  answer={1}
+  explain="Crossing the action line means labour is prolonged and the mother needs active management or referral to prevent obstructed labour."/>
 
 ## Exam focus
 

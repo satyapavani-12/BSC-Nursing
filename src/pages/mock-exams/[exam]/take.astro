@@ -18,7 +18,10 @@ if (!examConfig) {
   return new Response(null, { status: 404 });
 }
 
-// All questions for this exam, shuffled once at build time
+// Questions embedded in the page. The order here is intentional and stable so
+// rebuilding the site does not churn committed dist files. The browser picks
+// the final random subset for each test at runtime, so the pool must be at
+// least as large as the longest test (50 questions) plus some variety.
 const extractedQuestions = EXTRACTED_PDF_QUESTIONS.map(q => ({
   id: q.id,
   question: q.question,
@@ -35,18 +38,18 @@ const pdfQuestions = [...extractedQuestions].filter((q) => q.source.startsWith('
 const chapterQuestions = [...extractedQuestions].filter((q) => q.source.startsWith('chapter_') && q.correctAnswer !== -1);
 
 const defaultQuestionCount = Math.min(examConfig.defaultQuestions, pdfQuestions.length + chapterQuestions.length, 50);
-const pdfTake = Math.ceil(defaultQuestionCount * 0.7);
-const chapterTake = defaultQuestionCount - pdfTake;
 
-const pdfAvailable = Math.min(pdfTake, pdfQuestions.length);
-const chapterAvailable = Math.min(chapterTake, chapterQuestions.length);
+// The page must be able to serve every question count the configure screen
+// offers (up to 50), so embed a pool larger than the longest test.
+const POOL_PDF_QUESTIONS = 168;
+const POOL_CHAPTER_QUESTIONS = 72;
 
-const pdfShuffled = pdfQuestions.sort(() => Math.random() - 0.5).slice(0, pdfAvailable);
-const chapterShuffled = chapterQuestions.sort(() => Math.random() - 0.5).slice(0, chapterAvailable);
+const pdfSelected = pdfQuestions.slice(0, Math.min(POOL_PDF_QUESTIONS, pdfQuestions.length));
+const chapterSelected = chapterQuestions.slice(0, Math.min(POOL_CHAPTER_QUESTIONS, chapterQuestions.length));
 
-let allQuestions = [...pdfShuffled, ...chapterShuffled].sort(() => Math.random() - 0.5);
+const allQuestions = [...pdfSelected, ...chapterSelected];
 const defaultMinutesPerQuestion = 1;
-const defaultTimerMode = 'none';
+const defaultTimerMode = 'timed';
 const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 60;
 ---
 <BaseLayout title={`Free ${examConfig.name} Mock Test — In Progress`} noindex>
@@ -113,7 +116,7 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
     const urlParams = new URLSearchParams(window.location.search);
     const QUESTION_COUNT = Math.min(parseInt(urlParams.get('q') || String(config.questionCount), 10) || config.questionCount, ALL_QUESTIONS.length, 50);
     const MINUTES_PER_QUESTION = Math.min(Math.max(parseInt(urlParams.get('mpq') || '1', 10) || 1, 1), 3);
-    const TIMER_MODE = urlParams.get('t') || 'none';
+    const TIMER_MODE = urlParams.get('t') || config.timerMode || 'timed';
 
     const DURATION_SECONDS = QUESTION_COUNT * MINUTES_PER_QUESTION * 60;
 
@@ -309,6 +312,9 @@ const durationSecondsBuild = defaultQuestionCount * defaultMinutesPerQuestion * 
         timeTakenSeconds: timeTaken,
         durationMinutes: DURATION_SECONDS / 60,
         answers, correctAnswers,
+        // Keep the exact questions asked so the results page can build the
+        // review without shipping the whole question bank to every visitor.
+        questions: QUESTIONS,
         date: new Date().toISOString(),
       };
       sessionStorage.setItem('mockExamResult', JSON.stringify(result));

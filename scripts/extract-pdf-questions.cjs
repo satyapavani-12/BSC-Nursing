@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 const inputDir = path.join(__dirname, '..', 'extracted_questions');
-const outputFile = path.join(__dirname, '..', '..', 'src', 'data', 'mock-exams', 'extracted-pdf-questions.ts');
+// Staging output: review these questions and merge the verified ones into
+// extracted_questions.ts. This file is not imported by the site.
+const outputFile = path.join(__dirname, '..', 'src', 'data', 'mock-exams', 'extracted-pdf-questions.ts');
 
 // Read all text files
 const files = fs.readdirSync(inputDir).filter(f => f.endsWith('_raw.txt'));
@@ -93,9 +95,9 @@ for (const file of files) {
 console.log(`Parsed ${allQuestions.length} questions from PDF extracts.`);
 
 // Write TypeScript file
-const tsContent = `import type { PyqQuestion } from './types';
+const tsContent = `import type { MockQuestion } from './types';
 
-export const EXTRACTED_PDF_QUESTIONS: PyqQuestion[] = [
+export const EXTRACTED_PDF_QUESTIONS: MockQuestion[] = [
 ${allQuestions.map(q => `  {
     id: '${q.id}',
     question: ${JSON.stringify(q.question)},

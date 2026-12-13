@@ -2,7 +2,6 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { getExamConfig } from '@data/mock-exams';
-import { EXTRACTED_PDF_QUESTIONS } from '../../../data/mock-exams/extracted_questions';
 
 export async function getStaticPaths() {
   return ['norcet', 'rrb', 'esic'].map((examId) => ({
@@ -18,8 +17,6 @@ if (!examConfig) {
   return new Response(null, { status: 404 });
 }
 
-// Filter questions for this exam for the results review page
-const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer !== -1);
 ---
 
 <BaseLayout title={`${examConfig.name} Mock Test Results`} description={`Your ${examConfig.fullName} mock test score and answer review.`} noindex>
@@ -31,15 +28,6 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
         { label: 'Results' },
       ]}
     />
-
-    <script>
-      const result = JSON.parse(sessionStorage.getItem('mockExamResult') || 'null');
-      if (!result) {
-        window.location.href = '/mock-exams/';
-      }
-    </script>
-
-    <div id="questions-data" style="display:none" set:html={JSON.stringify(examQuestions)}></div>
 
     <header class="page-head" id="resultsHeader" style="display:none">
       <span class="eyebrow">Mock Test Result · {examConfig.name}</span>
@@ -79,7 +67,7 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
       <div class="result-actions" style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap">
         <a href="/mock-exams/" class="btn btn-ghost">← Back to Exams</a>
         <button class="btn btn-brand" data-result-action="review">Review Answers</button>
-        <a href={`/mock-exams/${examParam}/configure`} class="btn btn-ghost">Retake Test</a>
+        <a href={`/mock-exams/${examParam}/configure/`} class="btn btn-ghost">Retake Test</a>
       </div>
 
       <section id="reviewSection" style="display:none; margin-top:36px">
@@ -133,11 +121,14 @@ const examQuestions = EXTRACTED_PDF_QUESTIONS.filter((q: any) => q.correctAnswer
           gradeEl.style.color = 'var(--red)';
         }
 
-        const questions = JSON.parse(document.getElementById('questions-data').innerHTML);
         const reviewList = document.getElementById('reviewList');
+        const testQuestions = Array.isArray(result.questions) ? result.questions : [];
 
-        // Only show questions that were in the test taken
-        const testQuestions = questions.filter(q => q.id in result.correctAnswers);
+        if (testQuestions.length === 0) {
+          const note = document.createElement('p');
+          note.textContent = 'Review details are only available for tests finished in this browser session. Please retake the test to see the answer review.';
+          reviewList.appendChild(note);
+        }
 
         testQuestions.forEach((q) => {
           const userAns = result.answers[q.id];

@@ -78,6 +78,11 @@ const robots = noindex
   ? 'noindex, nofollow'
   : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
+// `sameAs` lists the organisation's public profiles; the contact email is
+// included so the property is always present even before social accounts
+// exist. Both the Organization and WebSite nodes use the same list.
+const sameAsLinks = [...SITE.social, `mailto:${SITE.email}`];
+
 const organisationSchema = {
   '@type': 'Organization',
   '@id': `${SITE.url}/#organization`,
@@ -93,7 +98,14 @@ const organisationSchema = {
   description: SITE.shortDescription,
   email: SITE.email,
   foundingDate: String(SITE.foundedYear),
-  sameAs: SITE.social,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'Customer support',
+    email: SITE.email,
+    url: new URL('/contact/', SITE.url).href,
+    availableLanguage: ['en', 'hi'],
+  },
+  sameAs: sameAsLinks,
 };
 
 const websiteSchema = {
@@ -104,6 +116,7 @@ const websiteSchema = {
   description: SITE.shortDescription,
   inLanguage: 'en-IN',
   publisher: { '@id': `${SITE.url}/#organization` },
+  sameAs: sameAsLinks,
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -156,7 +169,7 @@ const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta name="theme-color" content={SITE.themeColor} />
     <meta name="format-detection" content="telephone=no" />
 
@@ -185,43 +198,57 @@ const serialise = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u00
 
     <script type="application/ld+json" set:html={serialise(schemaGraph)} />
 
-    <!-- Microsoft Clarity (non-critical analytics: loaded after the page is interactive) -->
-    <script>
-      (function (c, l, a, r, i) {
-        function load() {
-          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-          var t = l.createElement(r);
-          t.async = 1;
-          t.src = 'https://www.clarity.ms/tag/' + i;
-          var y = l.getElementsByTagName(r)[0];
-          y.parentNode.insertBefore(t, y);
+    <!--
+      Analytics (Google Tag Manager, Google Analytics 4 and Microsoft Clarity) are
+      non-essential. Nothing is loaded until the visitor accepts in the cookie
+      banner, keeping the page consistent with the Privacy and Cookie policies.
+    -->
+    <script is:inline>
+      (function () {
+        var GTM_ID = 'GTM-5R4KLBX3';
+        var GA_ID = 'G-8E1TSL0MWE';
+        var CLARITY_ID = 'zqaxn6tdr4';
+        var loaded = false;
+
+        function addScript(src) {
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = src;
+          document.head.appendChild(script);
         }
-        if (l.readyState === 'complete') {
-          load();
-        } else {
-          c.addEventListener('load', function () {
-            if ('requestIdleCallback' in c) c.requestIdleCallback(load, { timeout: 2000 });
-            else load();
+
+        function loadAnalytics() {
+          if (loaded) return;
+          loaded = true;
+
+          // Google Tag Manager
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          addScript('https://www.googletagmanager.com/gtm.js?id=' + GTM_ID);
+
+          // Google Analytics 4 (gtag.js)
+          window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', GA_ID);
+          addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+
+          // Microsoft Clarity
+          (window.clarity = window.clarity || function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
           });
+          addScript('https://www.clarity.ms/tag/' + CLARITY_ID);
         }
-      })(window, document, 'clarity', 'script', 'zqaxn6tdr4');
-    </script>
 
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8E1TSL0MWE"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-8E1TSL0MWE');
-    </script>
+        try {
+          if (localStorage.getItem('tnp-cookie-consent') === 'accepted') loadAnalytics();
+        } catch (error) {
+          /* Ignore storage errors. */
+        }
 
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5R4KLBX3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+        window.addEventListener('tnp:consent', function (event) {
+          if (event.detail === 'accepted') loadAnalytics();
+        });
+      })();
     </script>
   </head>
   <body>

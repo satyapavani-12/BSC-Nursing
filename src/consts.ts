@@ -21,7 +21,11 @@ export const SITE = {
    * "ca-pub-1234567890123456") to enable ads. Leave empty to keep the site ad-free.
    */
   adsenseClient: '',
-  /** Optional: add your social profile URLs for Organization structured data. */
+  /**
+   * Optional: public profile URLs (YouTube, Instagram, Telegram, X, LinkedIn…).
+   * They are added to the Organization `sameAs` list, which always includes
+   * `mailto:${email}`.
+   */
   social: [] as string[],
 } as const;
 

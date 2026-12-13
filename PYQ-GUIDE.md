@@ -18,7 +18,7 @@ The browser page is `/pyq/` (linked in the header as **PYQs**).
 A chapter id looks like `sem-1/nursing-foundation-i/vital-signs`. It must match the folder path
 under `src/content/chapters/` exactly.
 
-## Answer format (already complete for all 1,028 questions)
+## Answer format (already complete for all 1,274 questions)
 
 Every question has an `answer` object with:
 
@@ -49,7 +49,7 @@ npm run build
 
 ## Status
 
-- **257 chapters** across semesters 1–8
-- **1,028 questions** (4 per chapter)
-- **1,028 detailed model answers** (one per question)
-- Build passes cleanly (314 pages)
+- **285 chapters** across semesters 1–8
+- **1,274 questions** in 326 question sets (4 or more per chapter)
+- **1,274 detailed model answers** (one per question)
+- Build passes cleanly (373 pages)

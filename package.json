@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "validate": "node scripts/validate-content.cjs",
     "astro": "astro"
   },
   "dependencies": {

@@ -1,1 +1,0 @@
-JSON.parse(sessionStorage.getItem(`mockExamResult`)||`null`)||(window.location.href=`/mock-exams/`);

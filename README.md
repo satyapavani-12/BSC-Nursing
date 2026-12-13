@@ -9,11 +9,11 @@ Built with Astro (static HTML). No database, no login, no runtime framework.
 
 ## What the site includes
 
-- **Free nursing tutorials** — 257 chapter notes following the INC B.Sc. Nursing curriculum (2021),
-  8 semesters and 31 subjects.
+- **Free nursing tutorials** — 285 chapter notes following the INC B.Sc. Nursing curriculum (2021),
+  8 semesters and 32 subjects.
 - **Free nursing mock tests** — timed NORCET, RRB Staff Nurse and ESIC practice tests with instant
   results and answer review.
-- **Previous year questions** — 1,000+ exam-pattern questions with model answers.
+- **Previous year questions** — 1,200+ exam-pattern questions with model answers.
 - **Revision sheets** — one-page recaps for each semester.
 - **Career guides** — higher education, government jobs, private hospitals and more.
 - **Trust pages** — About, Contact, Editorial Policy, Privacy Policy, Terms, Disclaimer and Cookie Policy,
@@ -59,12 +59,12 @@ public/
   *free nursing mock test*).
 - JSON-LD structured data: Organisation, WebSite + SearchAction, BreadcrumbList, Article, CollectionPage,
   Quiz and FAQPage.
-- Automatic XML sitemap via `@astrojs/sitemap` (`/sitemap-index.xml`).
+- Automatic XML sitemap via `@astrojs/sitemap`, published as a single `/sitemap.xml`.
 - `public/llms.txt` for AI search and answer engines.
 - Private mock-test pages (`/take/`, `/results/`) are `noindex` and excluded from the sitemap.
 - Mock-test results and search-index files are disallowed in `robots.txt`.
 
-After deploying, submit `https://thenursingprep.com/sitemap-index.xml` in Google Search Console and
+After deploying, submit `https://thenursingprep.com/sitemap.xml` in Google Search Console and
 Bing Webmaster Tools.
 
 ## Enable Google AdSense later

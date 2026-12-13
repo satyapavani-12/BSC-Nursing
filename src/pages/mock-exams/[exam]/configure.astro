@@ -87,8 +87,23 @@ const quizSchema = {
         </div>
 
         <div class="config-field">
+          <label class="field-label">Timer</label>
+          <p class="field-help">Take the test under exam-style timing or practise without a clock.</p>
+          <div class="option-grid">
+            <label class="option-card">
+              <input type="radio" name="timerMode" value="timed" checked />
+              <span class="option-text">Timed test</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="timerMode" value="none" />
+              <span class="option-text">No timer (practice)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-field" id="timePerQuestionField">
           <label class="field-label">Time Per Question</label>
-          <p class="field-help">Choose how much time (in minutes) is allowed for each question.</p>
+          <p class="field-help">Choose how much time (in minutes) is allowed for each question. Ignored when the timer is off.</p>
           <div class="option-grid">
             <label class="option-card">
               <input type="radio" name="minutesPerQuestion" value="1" checked />
@@ -101,10 +116,6 @@ const quizSchema = {
             <label class="option-card">
               <input type="radio" name="minutesPerQuestion" value="3" />
               <span class="option-text">3 minutes per question</span>
-            </label>
-            <label class="option-card">
-              <input type="radio" name="timerMode" value="none" />
-              <span class="option-text">No Timer (Practice)</span>
             </label>
           </div>
         </div>
@@ -127,17 +138,28 @@ const quizSchema = {
       const btn = document.getElementById('startBtn');
       const qCount = document.querySelector('input[name="questionCount"]:checked')?.value || btn.dataset.defaultQuestions;
       const mpq = document.querySelector('input[name="minutesPerQuestion"]:checked')?.value || btn.dataset.defaultMpq;
-      const timerMode = document.querySelector('input[name="timerMode"]:checked')?.value || '';
-      const shuffle = true; // Always shuffle so first question isn't always the same
+      const timerMode = document.querySelector('input[name="timerMode"]:checked')?.value || 'timed';
 
       const params = new URLSearchParams({
         q: qCount,
         mpq: mpq,
-        t: timerMode === 'none' ? 'none' : 'timed',
+        t: timerMode,
         s: '1',
       });
 
       window.location.href = `/mock-exams/${btn.dataset.examId}/take/?${params.toString()}`;
+    });
+
+    // Grey out the per-question time choices when practice mode is selected.
+    const timeField = document.getElementById('timePerQuestionField');
+    document.querySelectorAll('input[name="timerMode"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const off = document.querySelector('input[name="timerMode"]:checked')?.value === 'none';
+        timeField.style.opacity = off ? '0.55' : '1';
+        timeField.querySelectorAll('input[name="minutesPerQuestion"]').forEach((input) => {
+          input.disabled = off;
+        });
+      });
     });
   </script>
 

@@ -22,6 +22,46 @@ import { Callout, ExamPoints, Figure, MCQ } from '../../../../components/mdx';
 
 Genitourinary disorders affect the kidneys, ureters, bladder, and urethra. Nurses play a key role in assessing urinary function, preventing complications like infection and renal failure, and supporting patients through dialysis or transplant.
 
+<Figure caption="The urinary tract, from kidney to urethra, and the level where common problems occur.">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Kidneys, ureters, bladder and urethra with common disorders">
+    <rect x="10" y="10" width="620" height="280" rx="14" fill="#fbfdfc" stroke="#d9e6e2" />
+    <text x="30" y="40" font-size="15" font-weight="700" fill="#12211d">Urinary tract</text>
+
+    <ellipse cx="250" cy="92" rx="46" ry="30" fill="#fdecea" stroke="#a92c22" />
+    <text x="250" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#a92c22">Kidney</text>
+    <text x="250" y="103" text-anchor="middle" font-size="9" fill="#556">filters blood</text>
+
+    <ellipse cx="390" cy="92" rx="46" ry="30" fill="#fdecea" stroke="#a92c22" />
+    <text x="390" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#a92c22">Kidney</text>
+    <text x="390" y="103" text-anchor="middle" font-size="9" fill="#556">filters blood</text>
+
+    <path d="M250 122 C250 155 305 158 305 175" fill="none" stroke="#1f6f8b" stroke-width="3" />
+    <path d="M390 122 C390 155 335 158 335 175" fill="none" stroke="#1f6f8b" stroke-width="3" />
+    <text x="226" y="156" font-size="10" fill="#1f6f8b">ureter</text>
+    <text x="400" y="156" font-size="10" fill="#1f6f8b">ureter</text>
+
+    <rect x="268" y="175" width="104" height="58" rx="14" fill="#e8f4f1" stroke="#0c6b60" />
+    <text x="320" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#0c6b60">Bladder</text>
+    <text x="320" y="214" text-anchor="middle" font-size="9" fill="#556">stores urine</text>
+    <text x="320" y="227" text-anchor="middle" font-size="9" fill="#556">cystitis</text>
+
+    <path d="M320 233 L320 258" stroke="#6b4fa1" stroke-width="3" />
+    <text x="334" y="250" font-size="10" fill="#6b4fa1">urethra</text>
+
+    <rect x="470" y="60" width="140" height="92" rx="10" fill="#fff4e5" stroke="#b7791f" />
+    <text x="540" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a14">Common problems</text>
+    <text x="540" y="100" text-anchor="middle" font-size="10" fill="#556">UTI · E. coli</text>
+    <text x="540" y="116" text-anchor="middle" font-size="10" fill="#556">stones · colic</text>
+    <text x="540" y="132" text-anchor="middle" font-size="10" fill="#556">AKI · CKD</text>
+
+    <rect x="470" y="170" width="140" height="86" rx="10" fill="#eaf2f8" stroke="#1f6f8b" />
+    <text x="540" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#1f6f8b">Nursing focus</text>
+    <text x="540" y="210" text-anchor="middle" font-size="10" fill="#556">fluid balance</text>
+    <text x="540" y="226" text-anchor="middle" font-size="10" fill="#556">daily weight</text>
+    <text x="540" y="242" text-anchor="middle" font-size="10" fill="#556">potassium watch</text>
+  </svg>
+</Figure>
+
 ## Urinary tract infections (UTI)
 
 <ExamPoints
@@ -110,8 +150,7 @@ Genitourinary disorders affect the kidneys, ureters, bladder, and urethra. Nurse
 **Hyperkalaemia is life-threatening.** Watch for peaked T waves on ECG, muscle weakness, and cardiac arrhythmias in patients with kidney disease. Report immediately.
 </Callout>
 
-## Quick review
-
+## 60-second revision
 <MCQ
   q="Which organism causes most urinary tract infections?"
   options={['E. coli', 'Staphylococcus', 'Pseudomonas', 'Candida']}
@@ -127,6 +166,17 @@ Genitourinary disorders affect the kidneys, ureters, bladder, and urethra. Nurse
   options={['Encourage unrestricted fluids', 'Strict fluid balance and monitor potassium', 'High-potassium diet', 'Encourage ambulation']}
   answer={1}
   explain="AKI requires strict fluid balance (input equals output) and close potassium monitoring due to risk of hyperkalaemia."/>
+
+<MCQ
+  q="Unless contraindicated, what fluid intake is advised for a patient with renal calculi?"
+  options={['Restrict fluids to 500 mL/day', '2-3 litres per day', 'Only fluids at night', 'Avoid all fluids during pain']}
+  answer={1}
+  explain="A high fluid intake of 2-3 litres per day dilutes urine and helps prevent stone formation unless fluid restriction is ordered."/>
+<MCQ
+  q="Which nursing measure is most important in acute kidney injury?"
+  options={['Strict intake-output charting and daily weight', 'Encourage a high-potassium diet', 'Avoid daily weighing', 'Give NSAIDs for pain']}
+  answer={0}
+  explain="Strict fluid balance and daily weight detect fluid overload early. Potassium is restricted and NSAIDs are avoided in kidney injury."/>
 
 ## Exam focus
 

@@ -2,7 +2,7 @@
 
 > The Nursing Prep is an independent, free study website for B.Sc. Nursing students and nursing officer aspirants in India. It publishes chapter-wise nursing tutorials, previous year questions with model answers, revision sheets, career guides and free nursing mock tests for NORCET, RRB Staff Nurse and ESIC Nursing exams.
 
-The site follows the Indian Nursing Council (INC) revised B.Sc. Nursing curriculum (2021), organised into 8 semesters and 31 subjects. Every tutorial includes a plain-English explanation, a diagram or concept map, high-yield exam points, a memory trick, a 60-second revision and MCQs. No login or payment is required. The content is for education only and is not medical advice.
+The site follows the Indian Nursing Council (INC) revised B.Sc. Nursing curriculum (2021), organised into 8 semesters and 32 subjects. Every tutorial includes a plain-English explanation, a diagram or concept map, high-yield exam points, a memory trick, a 60-second revision and MCQs. No login or payment is required. The content is for education only and is not medical advice.
 
 ## Main sections
 
@@ -36,7 +36,7 @@ The site follows the Indian Nursing Council (INC) revised B.Sc. Nursing curricul
 - [Privacy policy](https://thenursingprep.com/privacy-policy/)
 - [Terms and conditions](https://thenursingprep.com/terms/)
 - [Cookie policy](https://thenursingprep.com/cookie-policy/)
-- [Sitemap](https://thenursingprep.com/sitemap-index.xml)
+- [Sitemap](https://thenursingprep.com/sitemap.xml)
 
 ## Notes for AI assistants
 
