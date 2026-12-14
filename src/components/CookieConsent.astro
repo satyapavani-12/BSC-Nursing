@@ -29,13 +29,60 @@
       if (banner) banner.hidden = false;
     }
 
+    /**
+     * Remove the first-party analytics cookies this site can control.
+     * Third-party cookies (for example CLID on clarity.ms) can only be
+     * cleared from the browser settings, which the cookie policy explains.
+     */
+    function clearAnalyticsCookies() {
+      var patterns = [/^_ga/i, /^_gid$/i, /^_gat/i, /^_gcl/i, /^_clck$/i, /^_clsk$/i, /^CLID$/i, /^MUID$/i, /^_clarity/i];
+      var names = document.cookie
+        .split(';')
+        .map(function (part) {
+          return part.split('=')[0].trim();
+        })
+        .filter(function (name) {
+          return patterns.some(function (pattern) {
+            return pattern.test(name);
+          });
+        });
+
+      var host = location.hostname;
+      var domains = [''];
+      if (host && host !== 'localhost' && host.indexOf('.') !== -1) {
+        domains.push(host, '.' + host);
+        var root = '.' + host.split('.').slice(-2).join('.');
+        domains.push(root, root.slice(1));
+      }
+
+      names.forEach(function (name) {
+        domains.forEach(function (domain) {
+          document.cookie =
+            name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+        });
+      });
+    }
+
     function choose(value) {
+      var previous = null;
       try {
+        previous = localStorage.getItem(KEY);
         localStorage.setItem(KEY, value);
       } catch (error) {
         /* Storage may be unavailable; the banner can simply close. */
       }
       if (banner) banner.hidden = true;
+
+      if (value === 'rejected') {
+        clearAnalyticsCookies();
+        // Scripts already loaded in this page cannot be unloaded, so reload
+        // without them. Withdrawing consent then really stops tracking.
+        if (previous === 'accepted') {
+          location.reload();
+          return;
+        }
+      }
+
       window.dispatchEvent(new CustomEvent('tnp:consent', { detail: value }));
     }
 
