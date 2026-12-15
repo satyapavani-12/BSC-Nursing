@@ -8,6 +8,7 @@ The site follows the Indian Nursing Council (INC) revised B.Sc. Nursing curricul
 
 - [Free nursing tutorials](https://thenursingprep.com/#tutorials): all semester-wise B.Sc. Nursing notes and study material.
 - [Free nursing mock tests](https://thenursingprep.com/mock-exams/): timed practice tests with answer explanations.
+- [Daily nursing quiz](https://thenursingprep.com/daily-quiz/): one free nursing MCQ every day, with the answer explained and a local streak.
 - [Nursing previous year questions](https://thenursingprep.com/pyq/): chapter-wise question bank with model answers.
 - [Nursing revision sheets](https://thenursingprep.com/revision/): one-page recaps for each semester.
 - [Most important nursing concepts](https://thenursingprep.com/important/): high-yield topics examiners ask most often.

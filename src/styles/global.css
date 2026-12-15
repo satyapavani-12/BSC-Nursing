@@ -244,6 +244,40 @@ main {
   color: var(--brand-dark);
 }
 
+/* On narrow screens the sticky header must stay short, so the nav scrolls
+   sideways under the brand instead of wrapping into a tall block. */
+@media (max-width: 860px) {
+  .header-inner {
+    gap: 6px;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Signal that the nav row scrolls on phones instead of ending abruptly. */
+@media (max-width: 700px) {
+  .site-nav {
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+}
+
 /* ---------- hero ---------- */
 
 .hero {

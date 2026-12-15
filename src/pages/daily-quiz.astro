@@ -1,0 +1,401 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import DailyQuiz from '@components/DailyQuiz.astro';
+import { DAILY_DECK, optionLetter, pastQuestions, questionForDate } from '@data/daily-quiz';
+import { EXAM_IDS, MOCK_EXAMS } from '@data/mock-exams';
+import { SITE } from '../consts';
+
+const pageUrl = `${SITE.url}/daily-quiz/`;
+const today = new Date();
+const todayQuestion = questionForDate(today);
+const past = pastQuestions(12, today);
+const exams = EXAM_IDS.map((id) => MOCK_EXAMS[id]);
+const deckSize = DAILY_DECK.length;
+
+const keywords = [
+  'daily nursing quiz',
+  'nursing mcq of the day',
+  'question of the day nursing',
+  'free nursing quiz',
+  'nursing quiz online',
+  'nursing mcq practice',
+  'daily mcq for nursing students',
+  'daily quiz for nursing officer exam',
+];
+
+const faqs = [
+  {
+    q: 'Is the daily nursing quiz free?',
+    a: 'Yes. One nursing MCQ is free every day, with the correct option and an explanation. There is no login, email or payment, and the same question is shown to every visitor on a given day.',
+  },
+  {
+    q: 'When does a new question appear?',
+    a: 'At midnight, in your own time zone. The quiz rotates through a deck of questions and repeats it after the last one, so questions you have already seen come back as spaced revision rather than disappearing.',
+  },
+  {
+    q: 'How does the streak work?',
+    a: 'Answer the daily question on two consecutive days and your streak reaches 2. Miss a day and it drops back to 1 the next time you answer. Your streak and best streak are stored in your browser, so clearing site data or switching devices starts a fresh streak.',
+  },
+  {
+    q: 'Do I need an account to keep my streak?',
+    a: 'No. The streak lives in your browser storage only, which is why no sign-up is needed. Nothing about your answers is sent to the server or tied to your identity.',
+  },
+  {
+    q: 'Are these real exam questions?',
+    a: 'The daily questions are drawn from the same practice bank used by the free mock tests, which is built around previous year questions and core B.Sc. Nursing topics. They are practice questions, not official papers.',
+  },
+  {
+    q: 'What should I do after the daily question?',
+    a: 'One MCQ a day is a habit, not a revision plan. Use the free mock tests for timed practice of 10, 25 or 50 questions, and the revision sheets when you need to re-read a topic the question exposed.',
+  },
+];
+
+const quizSchema = {
+  '@type': 'Quiz',
+  '@id': `${pageUrl}#quiz`,
+  name: 'Daily nursing quiz — one MCQ a day',
+  description:
+    'A free daily nursing MCQ with the correct answer and an explanation. Answer today\u2019s question, keep a streak and read the previous days\u2019 questions.',
+  url: pageUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  inLanguage: 'en-IN',
+  learningResourceType: 'Quiz',
+  educationalLevel: 'Undergraduate',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@type': 'Thing', name: 'Nursing multiple choice questions' },
+  numberOfQuestions: deckSize,
+  hasPart: {
+    '@type': 'Question',
+    eduQuestionType: 'Multiple choice',
+    name: todayQuestion.question,
+    learningResourceType: 'Practice problem',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: `${optionLetter(todayQuestion.correctAnswer)}. ${
+        todayQuestion.options[todayQuestion.correctAnswer]
+      }`,
+    },
+    suggestedAnswer: todayQuestion.options.map((option, i) => ({
+      '@type': 'Answer',
+      position: i + 1,
+      text: `${optionLetter(i)}. ${option}`,
+    })),
+  },
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Daily Nursing Quiz: Free MCQ Question of the Day"
+  description="One free nursing MCQ every day, with the answer explained. Keep a streak, read past questions, and practise more with free NORCET, RRB and ESIC mock tests."
+  keywords={keywords}
+  type="website"
+  section="Free nursing quiz"
+  jsonLd={[quizSchema, faqSchema]}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Daily nursing quiz' }]} />
+
+    <header class="page-head">
+      <span class="eyebrow">Free daily nursing quiz</span>
+      <h1>Daily nursing quiz: one MCQ a day</h1>
+      <p class="lede">
+        A single nursing question, every day, with the answer explained. Answer it, keep your streak
+        alive, and check yesterday&rsquo;s questions when you want more practice. Free, no login, and
+        the same question for everyone who visits today.
+      </p>
+    </header>
+
+    <DailyQuiz
+      heading="Today’s question"
+      sub="Answer it to keep your streak — a new question appears at midnight."
+      archiveHref={null}
+    />
+
+    <section aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">How the daily quiz works</h2>
+        <p>Three steps, no account needed.</p>
+      </div>
+      <ol class="grid grid-3">
+        <li class="card">
+          <h3>1. Answer today&rsquo;s MCQ</h3>
+          <p>
+            Pick the option you think is right. You get instant feedback with the correct answer and
+            a short explanation, so a wrong answer still teaches you something.
+          </p>
+        </li>
+        <li class="card">
+          <h3>2. Keep the streak</h3>
+          <p>
+            Answer on consecutive days and the streak counts up. Skip a day and it starts again from
+            one &mdash; the best streak stays on record.
+          </p>
+        </li>
+        <li class="card">
+          <h3>3. Come back at midnight</h3>
+          <p>
+            {deckSize} questions rotate through the calendar, so each day brings a different topic
+            and the deck repeats as spaced revision.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="past-title">
+      <div class="section-head">
+        <h2 id="past-title">Recent daily questions</h2>
+        <p>The last two weeks of the quiz. Tap a question to reveal the answer.</p>
+      </div>
+
+      <ol class="past-list" role="list">
+        {past.map((entry) => (
+          <li class="past-item">
+            <details>
+              <summary>
+                <span class="past-meta">
+                  <time datetime={entry.iso}>{entry.label}</time>
+                  <span class="past-subject">{entry.item.subject}</span>
+                </span>
+                <span class="past-q">{entry.item.question}</span>
+              </summary>
+              <ol class="past-opts" role="list">
+                {entry.item.options.map((option, i) => (
+                  <li class={i === entry.item.correctAnswer ? 'is-correct' : ''}>
+                    <span class="past-key" aria-hidden="true">{optionLetter(i)}</span>
+                    <span>{option}</span>
+                  </li>
+                ))}
+              </ol>
+              {entry.item.explanation && (
+                <p class="past-expl">
+                  <b>Answer: {optionLetter(entry.item.correctAnswer)}.</b> {entry.item.explanation}
+                </p>
+              )}
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="more-title">
+      <div class="section-head">
+        <h2 id="more-title">Practise more than one question a day</h2>
+        <p>Timed mock tests, previous year questions and one-page revision sheets.</p>
+      </div>
+      <ul class="grid grid-3">
+        {exams.map((exam) => (
+          <li class="card">
+            <p class="pill pill-ready">{exam.name}</p>
+            <h3>Free {exam.name} mock test</h3>
+            <p>
+              Choose 10, 25 or 50 questions with a timer, then review every answer. The full paper
+              takes {exam.durationMinutes} minutes.
+            </p>
+            <a class="card-link" href={`/mock-exams/${exam.id}/configure/`}>
+              Start {exam.name} test <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="note-line mt-3">
+        Looking for explanations rather than questions?
+        <a href="/revision/">Revision sheets</a> recap a whole topic in a minute, and
+        <a href="/pyq/">previous year questions</a> show how each topic is actually asked.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Daily quiz FAQs</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <p class="note-line mt-3">
+      The daily quiz is practice material for learning, not medical advice or an official exam paper.
+      Always check the current notification from the recruiting body for exam details.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .card-link {
+    margin-top: auto;
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: var(--brand-dark);
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  .past-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .past-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .past-item details {
+    padding: 0;
+  }
+
+  .past-item summary {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .past-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .past-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .past-meta time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .past-subject {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-weight: 600;
+  }
+
+  .past-q {
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .past-q::after {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.15s ease;
+  }
+
+  .past-item details[open] .past-q::after {
+    transform: rotate(225deg) translateY(-2px);
+  }
+
+  .past-opts {
+    list-style: none;
+    margin: 0;
+    padding: 0 16px 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .past-opts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .past-opts li.is-correct {
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-weight: 600;
+  }
+
+  .past-key {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--bg-sink);
+    color: var(--brand-dark);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .past-opts li.is-correct .past-key {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .past-expl {
+    margin: 12px 16px 16px;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  @media (max-width: 560px) {
+    .past-item summary {
+      padding: 13px 14px;
+    }
+
+    .past-opts {
+      padding: 0 14px;
+    }
+
+    .past-expl {
+      margin: 12px 14px 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .past-q::after {
+      transition: none;
+    }
+  }
+</style>

@@ -1,23 +1,31 @@
 ---
-import { MASTER_QUESTIONS } from '@data/mock-exams/questions';
+import { DAILY_DECK, questionForDate } from '@data/daily-quiz';
+
+interface Props {
+  /** Section heading. */
+  heading?: string;
+  /** Line under the heading. */
+  sub?: string;
+  /** Link to the quiz archive; pass null to hide it (e.g. on the archive page itself). */
+  archiveHref?: string | null;
+}
+
+const {
+  heading = 'Question of the day',
+  sub = 'One nursing MCQ a day. Answer it to keep your streak — a new question appears at midnight.',
+  archiveHref = '/daily-quiz/',
+} = Astro.props;
 
 /**
  * Daily quiz: one curated MCQ per calendar day, plus a local streak.
  *
  * The question is chosen from the curated exam questions that carry an
- * explanation, so every answer can teach something. The pool is rendered
+ * explanation, so every answer can teach something. The deck is rendered
  * for the build day and re-synced in the browser, which keeps the section
  * crawlable and free of a loading state.
  */
-const pool = MASTER_QUESTIONS.filter((q) => q.explanation && q.explanation.trim().length > 0);
-
-const DAY_MS = 86_400_000;
-const buildDay = new Date();
-const dayNumber = Math.floor(
-  Date.UTC(buildDay.getFullYear(), buildDay.getMonth(), buildDay.getDate()) / DAY_MS,
-);
-const startIndex = pool.length ? ((dayNumber % pool.length) + pool.length) % pool.length : 0;
-const first = pool[startIndex];
+const pool = DAILY_DECK;
+const first = questionForDate(new Date());
 
 const payload = pool.map((q) => ({
   q: q.question,
@@ -33,8 +41,8 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
 <section class="dq" id="daily-quiz" aria-labelledby="dq-title">
   <div class="dq-head">
     <div class="dq-intro">
-      <h2 id="dq-title">Question of the day</h2>
-      <p class="dq-sub">One nursing MCQ a day. Answer it to keep your streak — a new question appears at midnight.</p>
+      <h2 id="dq-title">{heading}</h2>
+      <p class="dq-sub">{sub}</p>
     </div>
     <p class="dq-streak" id="dq-streak" data-state="none">
       <span class="dq-flame" aria-hidden="true">🔥</span>
@@ -62,6 +70,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
 
     <p class="dq-after" id="dq-after" hidden>
       Come back tomorrow for the next one.
+      {archiveHref && <a href={archiveHref}>See past questions</a>}
       <a href="/mock-exams/">Take a full mock test →</a>
     </p>
   </div>
@@ -448,6 +457,17 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     margin: 12px 0 0;
     font-size: 0.9rem;
     color: var(--muted);
+  }
+
+  .dq-after a + a {
+    margin-left: 10px;
+  }
+
+  .dq-after a + a::before {
+    content: '·';
+    margin-right: 10px;
+    color: var(--muted);
+    opacity: 0.7;
   }
 
   .dq-noscript {
