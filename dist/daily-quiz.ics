@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Nursing Prep//Daily Quiz//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Nursing Prep — daily quiz
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:daily-quiz@thenursingprep.com
+DTSTAMP:20261215T103102Z
+DTSTART:20261216T013000Z
+DTEND:20261216T014500Z
+RRULE:FREQ=DAILY
+SUMMARY:Daily nursing question
+DESCRIPTION:Answer today\,s nursing MCQ and keep your streak: https://the
+ nursingprep.com/daily-quiz/
+URL:https://thenursingprep.com/daily-quiz/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Daily nursing question is ready
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

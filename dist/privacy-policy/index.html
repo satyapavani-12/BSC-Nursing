@@ -193,13 +193,11 @@
             page elements. We use this only to understand how the site is used and to improve it.
           </li>
           <li>
-            <strong>Push notifications (optional, only if you ask).</strong> If you turn on the daily quiz
-            reminder, your browser creates a push subscription made of a random endpoint URL and two public
-            encryption keys. We store exactly those three values and the date you subscribed, in Cloudflare KV
-            (a key-value store). They cannot be used to identify you, we do not store your IP address or
-            browser details with them, and they are used for one thing only: sending the daily quiz
-            notification. Turning reminders off on the <a href="/daily-quiz/">daily quiz page</a> deletes the
-            record, and browsers also expire subscriptions that go unused.
+            <strong>Calendar reminder (optional, only if you ask).</strong> If you tap “Add 7 am reminder”
+            on the <a href="/daily-quiz/">daily quiz page</a>, your browser downloads a small calendar file
+            (.ics). Your calendar app stores it and reminds you at 7:00 am IST every day. We never receive,
+            store or process any personal data from this — the reminder lives entirely in your own calendar
+            app, and you can delete it from there whenever you like.
           </li>
         </ul>
 
@@ -262,7 +260,7 @@
           <li>To operate, secure and troubleshoot the website.</li>
           <li>To reply to your emails and correction reports.</li>
           <li>To understand which topics are useful so we can improve the site.</li>
-          <li>To send the daily quiz reminder, but only if you turned it on.</li>
+          <li>To provide the calendar reminder file (ics) for download, which your calendar app uses locally.</li>
           <li>To comply with legal obligations and enforce our terms.</li>
         </ul>
 

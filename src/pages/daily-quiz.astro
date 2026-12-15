@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import DailyQuiz from '@components/DailyQuiz.astro';
-import PushReminder from '@components/PushReminder.astro';
+import CalendarReminder from '@components/CalendarReminder.astro';
 import { DAILY_DECK, optionLetter, pastQuestions, questionForDate } from '@data/daily-quiz';
 import { EXAM_IDS, MOCK_EXAMS } from '@data/mock-exams';
 import { SITE } from '../consts';
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Can I get a reminder when the new question is live?',
-    a: 'Yes. Turn on reminders on this page and you get one notification a day at 7:00 am IST, even when the site is closed. It needs no account, and turning it off deletes the subscription. On iPhone and iPad, notifications only work after adding the site to the Home Screen, because iOS requires it for web push.',
+    a: 'Yes. Tap “Add 7 am reminder” on this page and your calendar app will remind you every day at 7:00 am IST. It works on iPhone, Android, Outlook and Google Calendar, needs no account, and you can remove it from your calendar whenever you like.',
   },
 ];
 
@@ -127,7 +127,7 @@ const faqSchema = {
       archiveHref={null}
     />
 
-    <PushReminder />
+    <CalendarReminder />
 
     <section aria-labelledby="how-title">
       <div class="section-head">

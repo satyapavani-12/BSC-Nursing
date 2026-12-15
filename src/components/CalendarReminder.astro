@@ -1,0 +1,105 @@
+---
+/**
+ * Calendar reminder for the daily quiz.
+ *
+ * No script, no permission prompt, no server: the button hands the reader a
+ * one-event .ics file and their own calendar app does the reminding. That
+ * works on iPhone, Android, Outlook and Google Calendar, which is why it
+ * replaced the web push experiment.
+ */
+---
+
+<section class="cr" aria-labelledby="cr-title">
+  <div class="cr-inner">
+    <div class="cr-copy">
+      <h2 id="cr-title">Want a nudge at 7 am?</h2>
+      <p>
+        Add the daily question to your calendar. Your phone reminds you at 7:00 am IST every day,
+        and you can delete it from the calendar app like any other event.
+      </p>
+    </div>
+
+    <div class="cr-actions">
+      <a class="btn cr-add" href="/daily-quiz.ics" download="daily-quiz.ics">
+        Add 7 am reminder
+      </a>
+      <p class="cr-hint">Opens in Google Calendar, Apple Calendar or Outlook.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cr {
+    margin: 26px 0 0;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .cr-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 26px;
+    flex-wrap: wrap;
+  }
+
+  .cr-copy {
+    min-width: 0;
+    flex: 1 1 380px;
+  }
+
+  .cr-copy h2 {
+    margin: 0 0 4px;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+  }
+
+  .cr-copy p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .cr-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .cr-add {
+    white-space: nowrap;
+    background: var(--brand);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .cr-add:hover {
+    background: var(--brand-dark);
+    color: #fff;
+  }
+
+  .cr-hint {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .cr {
+      padding: 18px 16px;
+    }
+
+    .cr-actions,
+    .cr-add {
+      width: 100%;
+    }
+
+    .cr-add {
+      text-align: center;
+    }
+  }
+</style>
