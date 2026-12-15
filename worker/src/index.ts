@@ -53,7 +53,7 @@ function corsHeaders(request: Request, env: Env): Record<string, string> {
   const allow = allowed.includes(origin) ? origin : allowed[0] || 'https://thenursingprep.com';
   return {
     'access-control-allow-origin': allow,
-    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
     'access-control-allow-headers': 'content-type',
     'access-control-max-age': '86400',
     vary: 'Origin',
@@ -254,7 +254,9 @@ export default {
     }
 
     if (url.pathname === '/health') {
-      return json({ ok: true, cron: CRON });
+      // The site reads this from another origin to decide whether to show the
+      // reminder card, so it needs CORS like the POST routes.
+      return json({ ok: true, cron: CRON }, 200, cors);
     }
 
     if (url.pathname === '/subscribe' && request.method === 'POST') {

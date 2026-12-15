@@ -38,6 +38,11 @@ curl https://push.thenursingprep.com/health
 # {"ok":true,"cron":"30 1 * * *"}
 ```
 
+The reminder card on `/daily-quiz/` calls this endpoint before it appears, so if
+the Worker is not deployed (or is down) readers never see a button that cannot
+work. Deploying the Worker is therefore what switches the feature on — no site
+rebuild needed.
+
 If you deploy to a different hostname, update `endpoint` in
 `../src/data/push.ts` and the `pattern` in `wrangler.toml` so they match.
 

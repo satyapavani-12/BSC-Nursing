@@ -9,6 +9,7 @@ import { PUSH } from '@data/push';
   data-endpoint={PUSH.endpoint}
   data-key={PUSH.publicKey}
   data-time={PUSH.sendTimeLabel}
+  hidden
 >
   <div class="pr-inner">
     <div class="pr-copy">
@@ -31,17 +32,10 @@ import { PUSH } from '@data/push';
   </div>
 
   <p class="pr-note" id="pr-note" hidden></p>
-
-  <noscript>
-    <p class="pr-note">
-      Reminders need JavaScript. The quiz itself works without it: every question and answer is on
-      this page.
-    </p>
-  </noscript>
 </section>
 
 <script>
-  (function () {
+  (async function () {
     const root = document.getElementById('reminders');
     if (!root) return;
 
@@ -53,6 +47,30 @@ import { PUSH } from '@data/push';
     const status = document.getElementById('pr-status');
     const note = document.getElementById('pr-note');
     if (!enableButton || !disableButton || !status || !note) return;
+
+    async function reachable() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const response = await fetch(endpoint + '/health', {
+          signal: controller.signal,
+          cache: 'no-store',
+        });
+        if (!response.ok) return false;
+        const body = await response.json();
+        return Boolean(body && body.ok);
+      } catch (error) {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // The card is hidden in the HTML and only revealed once the notifier
+    // Worker answers, so the site never offers a button that cannot work
+    // (for example while the Worker is not deployed yet).
+    if (!(await reachable())) return;
+    root.hidden = false;
 
     const supported =
       'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -252,6 +270,11 @@ import { PUSH } from '@data/push';
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--bg-soft);
+  }
+
+  /* Revealed by the script only when the notifier answers. */
+  .pr[hidden] {
+    display: none;
   }
 
   .pr-inner {
