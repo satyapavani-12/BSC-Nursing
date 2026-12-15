@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroVisual from '@components/HeroVisual.astro';
+import DailyQuiz from '@components/DailyQuiz.astro';
 import { getCollection } from 'astro:content';
 import { SEMESTERS, YEARS, chapterPath, subjects } from '@data/subjects';
 import { CAREER_PATHS } from '@data/careers';
@@ -137,6 +138,8 @@ const examListSchema = {
   </section>
 
   <div class="wrap">
+    <DailyQuiz />
+
     <section id="tutorials" class="section-bg">
       <div class="section-head">
         <h2>Free nursing tutorials, semester by semester</h2>
