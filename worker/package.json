@@ -8,6 +8,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "tail": "wrangler tail",
+    "bundle": "wrangler deploy --dry-run --outdir build",
     "keys": "node scripts/gen-vapid.mjs"
   },
   "dependencies": {
