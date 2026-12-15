@@ -1,0 +1,348 @@
+---
+import { PUSH } from '@data/push';
+---
+
+<section
+  class="pr"
+  id="reminders"
+  aria-labelledby="pr-title"
+  data-endpoint={PUSH.endpoint}
+  data-key={PUSH.publicKey}
+  data-time={PUSH.sendTimeLabel}
+>
+  <div class="pr-inner">
+    <div class="pr-copy">
+      <h2 id="pr-title">Get the question at {PUSH.sendTimeLabel}</h2>
+      <p>
+        One notification a day when the new question is live. It arrives even when this tab is closed,
+        and it stops the moment you turn it off.
+      </p>
+    </div>
+
+    <div class="pr-actions">
+      <button type="button" class="btn pr-enable" id="pr-enable">
+        Remind me at {PUSH.sendTimeLabel}
+      </button>
+      <button type="button" class="btn btn-ghost pr-disable" id="pr-disable" hidden>
+        Turn off reminders
+      </button>
+      <p class="pr-status" id="pr-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <p class="pr-note" id="pr-note" hidden></p>
+
+  <noscript>
+    <p class="pr-note">
+      Reminders need JavaScript. The quiz itself works without it: every question and answer is on
+      this page.
+    </p>
+  </noscript>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('reminders');
+    if (!root) return;
+
+    const endpoint = root.getAttribute('data-endpoint') || '';
+    const publicKey = root.getAttribute('data-key') || '';
+    const sendTime = root.getAttribute('data-time') || '7:00 am IST';
+    const enableButton = document.getElementById('pr-enable');
+    const disableButton = document.getElementById('pr-disable');
+    const status = document.getElementById('pr-status');
+    const note = document.getElementById('pr-note');
+    if (!enableButton || !disableButton || !status || !note) return;
+
+    const supported =
+      'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      /** Safari-only property */
+      window.navigator.standalone === true;
+
+    function setStatus(text, tone) {
+      status.textContent = text || '';
+      if (tone) status.setAttribute('data-tone', tone);
+      else status.removeAttribute('data-tone');
+    }
+
+    function setNote(text) {
+      note.textContent = text;
+      note.hidden = false;
+    }
+
+    function showOnly(hasReminders) {
+      enableButton.hidden = hasReminders;
+      disableButton.hidden = !hasReminders;
+    }
+
+    function hideButtons() {
+      enableButton.hidden = true;
+      disableButton.hidden = true;
+    }
+
+    // iOS only allows push for web apps added to the Home Screen.
+    if (isIOS && !isStandalone) {
+      hideButtons();
+      setNote(
+        'On iPhone and iPad, notifications only work after you add this site to your Home Screen: tap Share, then Add to Home Screen, and open the quiz from that icon.',
+      );
+      return;
+    }
+
+    if (!supported) {
+      hideButtons();
+      setNote(
+        'This browser does not support notifications. Chrome, Edge, Firefox and Samsung Internet on Android and desktop do; Safari needs iOS 16.4 or later.',
+      );
+      return;
+    }
+
+    function keyToBytes(value) {
+      const padding = '='.repeat((4 - (value.length % 4)) % 4);
+      const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const raw = window.atob(base64);
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
+      return bytes;
+    }
+
+    async function registration() {
+      const existing = await navigator.serviceWorker.getRegistration('/');
+      if (existing) return existing;
+      return navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    }
+
+    async function existingSubscription() {
+      const reg = await navigator.serviceWorker.getRegistration('/');
+      if (!reg) return null;
+      return reg.pushManager.getSubscription();
+    }
+
+    function post(path, body) {
+      return fetch(endpoint + path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    }
+
+    function paint(subscription) {
+      if (subscription) {
+        showOnly(true);
+        setStatus('Reminders are on for ' + sendTime + '.', 'ok');
+      } else {
+        showOnly(false);
+      }
+    }
+
+    async function enable() {
+      // Must be called straight from the click, before any await, or Safari drops it.
+      const permissionPromise = Notification.requestPermission();
+
+      enableButton.disabled = true;
+      setStatus('Waiting for your browser…');
+
+      let subscription = null;
+      try {
+        const permission = await permissionPromise;
+
+        if (permission === 'denied') {
+          hideButtons();
+          setStatus('');
+          setNote(
+            'Notifications are blocked for this site. Open the padlock icon in the address bar, allow notifications, then reload this page.',
+          );
+          return;
+        }
+
+        if (permission !== 'granted') {
+          setStatus('No reminder set. You can try again any time.');
+          return;
+        }
+
+        const reg = await registration();
+        subscription = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: keyToBytes(publicKey),
+        });
+
+        const response = await post('/subscribe', { subscription: subscription.toJSON() });
+        if (!response.ok) throw new Error('Subscribe failed with ' + response.status);
+
+        paint(subscription);
+        setStatus('Reminders are on for ' + sendTime + '. A welcome notification is on its way.', 'ok');
+        note.hidden = true;
+      } catch (error) {
+        // Keep the browser and the server in step: drop a subscription the
+        // Worker never stored.
+        if (subscription) {
+          try {
+            await subscription.unsubscribe();
+          } catch (ignored) {
+            /* nothing else to do */
+          }
+        }
+
+        // A denied permission reads the same as a network failure to the
+        // reader, but only one of them is theirs to fix.
+        if (Notification.permission === 'denied') {
+          hideButtons();
+          setStatus('');
+          setNote(
+            'Notifications are blocked for this site. Open the padlock icon in the address bar, allow notifications, then reload this page.',
+          );
+        } else {
+          paint(null);
+          setStatus(
+            'Could not turn reminders on. Check your connection and try again in a minute.',
+            'error',
+          );
+        }
+      } finally {
+        enableButton.disabled = false;
+      }
+    }
+
+    async function disable() {
+      disableButton.disabled = true;
+      setStatus('Turning reminders off…');
+
+      try {
+        const subscription = await existingSubscription();
+        if (subscription) {
+          const endpointUrl = subscription.endpoint;
+          await subscription.unsubscribe();
+          await post('/unsubscribe', { endpoint: endpointUrl });
+        }
+        paint(null);
+        setStatus('Reminders are off. You can turn them back on any time.');
+      } catch (error) {
+        setStatus('Could not turn reminders off automatically. Try again in a minute.', 'error');
+      } finally {
+        disableButton.disabled = false;
+      }
+    }
+
+    enableButton.addEventListener('click', enable);
+    disableButton.addEventListener('click', disable);
+
+    existingSubscription()
+      .then((subscription) => {
+        paint(subscription);
+        if (!subscription && Notification.permission === 'denied') {
+          hideButtons();
+          setNote(
+            'Notifications are blocked for this site. Open the padlock icon in the address bar, allow notifications, then reload this page.',
+          );
+        }
+      })
+      .catch(() => {
+        /* unsupported or blocked storage: leave the default state */
+      });
+  })();
+</script>
+
+<style>
+  .pr {
+    margin: 26px 0 0;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .pr-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 26px;
+    flex-wrap: wrap;
+  }
+
+  .pr-copy {
+    min-width: 0;
+    flex: 1 1 380px;
+  }
+
+  .pr-copy h2 {
+    margin: 0 0 4px;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+  }
+
+  .pr-copy p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .pr-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .pr-enable,
+  .pr-disable {
+    white-space: nowrap;
+  }
+
+  /* `.btn` sets display, which would otherwise beat the `hidden` attribute. */
+  .pr-enable[hidden],
+  .pr-disable[hidden] {
+    display: none;
+  }
+
+  .pr-enable {
+    background: var(--brand);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .pr-enable:hover {
+    background: var(--brand-dark);
+    color: #fff;
+  }
+
+  .pr-status {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .pr-status[data-tone='ok'] {
+    color: var(--brand-dark);
+    font-weight: 600;
+  }
+
+  .pr-status[data-tone='error'] {
+    color: var(--red);
+  }
+
+  .pr-note {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 78ch;
+  }
+
+  @media (max-width: 560px) {
+    .pr {
+      padding: 18px 16px;
+    }
+
+    .pr-actions,
+    .pr-enable,
+    .pr-disable {
+      width: 100%;
+    }
+  }
+</style>
