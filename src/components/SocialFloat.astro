@@ -65,11 +65,9 @@ const INSTAGRAM_URL = 'https://www.instagram.com/thenursingprep';
       var base = window.matchMedia('(max-width: 640px)').matches ? 10 : 12;
 
       // Start above the WhatsApp button with a small tight gap.
+      // WhatsApp's computed bottom already accounts for the cookie banner,
+      // so no extra banner clearance is needed here.
       var bottom = waBottom() + base;
-
-      // Add cookie banner clearance so neither button sits under the banner.
-      var extra = banner && !banner.hidden ? banner.getBoundingClientRect().height : 0;
-      bottom += extra;
 
       link.style.bottom = bottom + 'px';
     }
