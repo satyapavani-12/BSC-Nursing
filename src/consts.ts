@@ -26,7 +26,7 @@ export const SITE = {
    * They are added to the Organization `sameAs` list, which always includes
    * `mailto:${email}`.
    */
-  social: [] as string[],
+  social: ['https://www.instagram.com/thenursingprep'] as string[],
 } as const;
 
 /**
