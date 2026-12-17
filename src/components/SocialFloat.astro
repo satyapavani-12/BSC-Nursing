@@ -62,13 +62,12 @@ const INSTAGRAM_URL = 'https://www.instagram.com/thenursingprep';
     }
 
     function place() {
-      var base = window.matchMedia('(max-width: 640px)').matches ? 14 : 18;
-      var waBase = window.matchMedia('(max-width: 640px)').matches ? 14 : 18;
+      var base = window.matchMedia('(max-width: 640px)').matches ? 10 : 12;
 
-      // Start above the WhatsApp button.
+      // Start above the WhatsApp button with a small tight gap.
       var bottom = waBottom() + base;
 
-      // Add cookie banner clearance.
+      // Add cookie banner clearance so neither button sits under the banner.
       var extra = banner && !banner.hidden ? banner.getBoundingClientRect().height : 0;
       bottom += extra;
 
@@ -90,7 +89,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/thenursingprep';
     position: fixed;
     z-index: 90;
     right: 18px;
-    bottom: 90px;
+    bottom: 75px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -135,7 +134,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/thenursingprep';
   @media (max-width: 640px) {
     .sf {
       right: 14px;
-      bottom: 78px;
+      bottom: 70px;
       padding: 11px 15px 11px 13px;
       gap: 7px;
       font-size: 0.85rem;
