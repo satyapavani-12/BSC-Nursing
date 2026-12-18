@@ -263,7 +263,14 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
   })();
 </script>
 
-<style>
+<!--
+  Global on purpose: the inline script above rebuilds the option buttons when the
+  visitor's day differs from the build day. Astro's scoped styles only match
+  elements carrying the build-time data-astro-cid attribute, so scoped rules
+  silently stop applying after that rebuild. Every selector is prefixed .dq-*
+  and only used by this component's #daily-quiz section, so it cannot leak.
+-->
+<style is:global>
   .dq {
     padding: 34px 0 8px;
   }
@@ -373,6 +380,7 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
     gap: 14px;
     width: 100%;
     padding: 14px 16px;
+    font: inherit;
     font-size: 1rem;
     line-height: 1.5;
     text-align: left;
